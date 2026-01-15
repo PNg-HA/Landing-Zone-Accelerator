@@ -1,0 +1,229 @@
+[Container] 2025/01/19 16:47:28.492668 Running on CodeBuild On-demand
+[Container] 2025/01/19 16:47:28.492678 Waiting for agent ping
+[Container] 2025/01/19 16:47:28.593662 Waiting for DOWNLOAD_SOURCE
+[Container] 2025/01/19 16:47:45.807826 Phase is DOWNLOAD_SOURCE
+[Container] 2025/01/19 16:47:46.276562 CODEBUILD_SRC_DIR=/codebuild/output/src2582/src/s3/00
+[Container] 2025/01/19 16:47:46.276660 CODEBUILD_SRC_DIR_Config=/codebuild/output/src2582/src/s3/01
+[Container] 2025/01/19 16:47:46.277283 YAML location is /codebuild/readonly/buildspec.yml
+[Container] 2025/01/19 16:47:46.277866 No commands found for phase name: install
+[Container] 2025/01/19 16:47:46.279848 Setting HTTP client timeout to higher timeout for S3 source
+[Container] 2025/01/19 16:47:46.279916 Processing environment variables
+[Container] 2025/01/19 16:47:46.564903 Selecting 'nodejs' runtime version '18' based on manual selections...
+[Container] 2025/01/19 16:47:49.022084 Moving to directory /codebuild/output/src2582/src/s3/00
+[Container] 2025/01/19 16:47:49.024292 Unable to initialize cache download: no paths specified to be cached
+[Container] 2025/01/19 16:47:49.125743 Configuring ssm agent with target id: codebuild:b3dd0fee-ae62-4bd9-9d02-3823c32ee3ac
+[Container] 2025/01/19 16:47:49.156104 Successfully updated ssm agent configuration
+[Container] 2025/01/19 16:47:49.156464 Registering with agent
+[Container] 2025/01/19 16:47:49.189523 Phases found in YAML: 3
+[Container] 2025/01/19 16:47:49.189542  INSTALL: 0 commands
+[Container] 2025/01/19 16:47:49.189546  PRE_BUILD: 1 commands
+[Container] 2025/01/19 16:47:49.189549  BUILD: 8 commands
+[Container] 2025/01/19 16:47:49.189797 Phase complete: DOWNLOAD_SOURCE State: SUCCEEDED
+[Container] 2025/01/19 16:47:49.189808 Phase context status code:  Message: 
+[Container] 2025/01/19 16:47:49.257707 Entering phase INSTALL
+[Container] 2025/01/19 16:47:49.333919 Phase complete: INSTALL State: SUCCEEDED
+[Container] 2025/01/19 16:47:49.333940 Phase context status code:  Message: 
+[Container] 2025/01/19 16:47:49.363371 Entering phase PRE_BUILD
+[Container] 2025/01/19 16:47:49.364218 Running command export WORK_DIR=source/packages/@aws-accelerator/accelerator
+               export ARCHIVE_NAME="${ACCELERATOR_STAGE}.tgz"
+               export DIFFS_DIR="s3://aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Diffs"
+               export STAGE_ARTIFACT=$(echo "$ACCELERATOR_STAGE" | sed 's/-/ /g' | awk '{for (i=1; i<=NF; ++i) $i=toupper(substr($i,1,1))tolower(substr($i,2))}1' | sed 's/ /_/g')
+              
+
+[Container] 2025/01/19 16:47:49.486359 Phase complete: PRE_BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:47:49.486377 Phase context status code:  Message: 
+[Container] 2025/01/19 16:47:49.520309 Entering phase BUILD
+[Container] 2025/01/19 16:47:49.521156 Running command env
+PYTHON_312_VERSION=3.12.4
+ACCELERATOR_SSM_PARAM_NAME_PREFIX=/accelerator
+MAVEN_OPTS=-Dmaven.wagon.httpconnectionManager.maxPerRoute=2
+CODEBUILD_LAST_EXIT=0
+CODEBUILD_START_TIME=1737305244302
+NODE_20_VERSION=20.14.0
+PHP_BUILD_EXTRA_MAKE_ARGUMENTS=-j4
+ACCELERATOR_QUALIFIER=aws-accelerator
+CODEBUILD_BMR_URL=https://CODEBUILD_AGENT:3000
+JRE_8_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
+LOG_LEVEL=error
+CODEBUILD_SOURCE_VERSION=arn:aws:s3:::aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Build/TenKgvM
+NODE_22_VERSION=22.2.0
+JDK_17_HOME=/usr/lib/jvm/java-17-amazon-corretto
+CODEBUILD_AGENT_ENDPOINT=http://127.0.0.1:7831
+HOSTNAME=927d7f497f79
+CODEBUILD_BUILD_ID=AWSAccelerator-ToolkitProject:b3dd0fee-ae62-4bd9-9d02-3823c32ee3ac
+CODEBUILD_KMS_KEY_ID=arn:aws:kms:us-east-1:614886374079:key/f6fa004d-0192-4913-899b-5e1f2f70af44
+PIPELINE_ACCOUNT_ID=614886374079
+PYTHON_PIP_VERSION=24.0
+JRE_11_HOME=/usr/lib/jvm/java-11-amazon-corretto
+ACCELERATOR_SKIP_PREREQUISITES=true
+WORK_DIR=source/packages/@aws-accelerator/accelerator
+PHP_BUILD_CONFIGURE_OPTS=--with-curl --with-password-argon2 --with-pdo-pgsql --with-libedit
+JRE_21_HOME=/usr/lib/jvm/java-21-amazon-corretto
+HOME=/root
+OLDPWD=/codebuild/readonly
+STAGE_ARTIFACT=Operations
+JRE_HOME=/usr/lib/jvm/java-17-amazon-corretto
+CODEBUILD_GOPATH=/codebuild/output/src2582
+CODEBUILD_CI=true
+NODE_18_VERSION=18.20.3
+GOENV_DISABLE_GOPATH=1
+CODEBUILD_BUILD_NUMBER=10
+CODEBUILD_BUILD_SUCCEEDING=1
+NODE_OPTIONS=--max_old_space_size=12288 --no-warnings
+AWS_CONTAINER_CREDENTIALS_RELATIVE_URI=/v2/credentials/6777a316-7565-4758-be97-87ef4da1159f
+CODEBUILD_BUILD_ARN=arn:aws:codebuild:us-east-1:614886374079:build/AWSAccelerator-ToolkitProject:b3dd0fee-ae62-4bd9-9d02-3823c32ee3ac
+LC_CTYPE=C.UTF-8
+AWS_EXECUTION_ENV=AWS_ECS_EC2
+JRE_17_HOME=/usr/lib/jvm/java-17-amazon-corretto
+ACCELERATOR_STAGE=operations
+CODEBUILD_ACTION_RUNNER_URL=https://codefactory-us-east-1-prod-default-build-agent-executor.s3.us-east-1.amazonaws.com/cawsrunner.zip
+RUBY_BUILD_SRC_DIR=/usr/local/rbenv/plugins/ruby-build
+CODEPIPELINE_EXECUTION_ID=7cf40c3f-567c-47a4-9a15-6451f6638281
+ACCELERATOR_BUCKET_NAME_PREFIX=aws-accelerator
+CODEBUILD_INITIATOR=codepipeline/AWSAccelerator-Pipeline
+DOTNET_6_SDK_VERSION=6.0.423
+CODEBUILD_SOURCE_REPO_URL_Config=arn:aws:s3:::aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Config/h3JHtT9.zip
+ECS_AGENT_URI=http://169.254.170.2/api/e37fc33f-32d5-432a-b8ea-5cfb38c86487
+DOTNET_6_GLOBAL_JSON_SDK_VERSION=6.0.0
+ACCELERATOR_DATABASE_NAME_PREFIX=aws-accelerator
+DOTNET_8_SDK_VERSION=8.0.301
+ACCELERATOR_SNS_TOPIC_NAME_PREFIX=aws-accelerator
+DIFFS_DIR=s3://aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Diffs
+AWS_DEFAULT_REGION=us-east-1
+DOTNET_8_GLOBAL_JSON_SDK_VERSION=8.0.0
+INSTALLER_STACK_NAME=AWSAccelerator-InstallerStack
+RUBY_31_VERSION=3.1.6
+ECS_CONTAINER_METADATA_URI_V4=http://169.254.170.2/v4/e37fc33f-32d5-432a-b8ea-5cfb38c86487
+RUBY_32_VERSION=3.2.4
+PHP_82_VERSION=8.2.20
+ECS_CONTAINER_METADATA_URI=http://169.254.170.2/v3/e37fc33f-32d5-432a-b8ea-5cfb38c86487
+DOTNET_ROOT=/root/.dotnet
+RUBY_33_VERSION=3.3.2
+PHP_83_VERSION=8.3.8
+CODEBUILD_SRC_DIR_Config=/codebuild/output/src2582/src/s3/01
+CODEBUILD_EXECUTION_ROLE_BUILD=
+ENABLE_DIAGNOSTICS_PACK=Yes
+ACCELERATOR_SECRET_NAME_PREFIX=/accelerator
+CONFIG_REPOSITORY_LOCATION=s3
+PATH=/usr/local/bin/sbt/bin:/root/.goenv/shims:/root/.goenv/bin:/go/bin:/root/.phpenv/shims:/root/.phpenv/bin:/root/.pyenv/shims:/root/.pyenv/bin:/root/.rbenv/shims:/usr/local/rbenv/bin:/usr/local/rbenv/shims:/root/.dotnet/:/root/.dotnet/tools/:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/tools:/codebuild/user/bin
+CODEBUILD_PROJECT_ARN=arn:aws:codebuild:us-east-1:614886374079:project/AWSAccelerator-ToolkitProject
+CODEBUILD_LOG_PATH=b3dd0fee-ae62-4bd9-9d02-3823c32ee3ac
+PYYAML_VERSION=5.4.1
+CDK_OPTIONS=bootstrap
+CODEBUILD_BUILD_IMAGE=aws/codebuild/standard:7.0
+ACCELERATOR_PREFIX=AWSAccelerator
+PYTHON_CONFIGURE_OPTS=--enable-shared --enable-loadable-sqlite-extensions
+GOPATH=/go:/codebuild/output/src2582
+ARCHIVE_NAME=operations.tgz
+AWS_REGION=us-east-1
+CODEBUILD_BUILD_URL=https://us-east-1.console.aws.amazon.com/codebuild/home?region=us-east-1#/builds/AWSAccelerator-ToolkitProject:b3dd0fee-ae62-4bd9-9d02-3823c32ee3ac/view/new
+JAVA_8_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
+CODEBUILD_SRC_DIR=/codebuild/output/src2582/src/s3/00
+ACCELERATOR_ENABLE_APPROVAL_STAGE=Yes
+CODEBUILD_PROJECT_UUID=abcb1b43-9e68-444b-a124-dff757cedd5c
+CDK_NEW_BOOTSTRAP=1
+CODEBUILD_CONTAINER_NAME=default
+CODEBUILD_AUTH_TOKEN=cea30701-59be-4f9c-8b0a-8f81309c0980
+ACCELERATOR_KMS_ALIAS_PREFIX=alias/accelerator
+JAVA_11_HOME=/usr/lib/jvm/java-11-amazon-corretto
+ACCELERATOR_PERMISSION_BOUNDARY=
+JAVA_21_HOME=/usr/lib/jvm/java-21-amazon-corretto
+ACCELERATOR_REPO_NAME_PREFIX=aws-accelerator
+CDK_METHOD=direct
+JDK_8_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
+JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
+PWD=/codebuild/output/src2582/src/s3/00
+ACCELERATOR_TRAIL_LOG_NAME_PREFIX=aws-accelerator
+CODEBUILD_FE_REPORT_ENDPOINT=https://codebuild.us-east-1.amazonaws.com/
+GOLANG_20_VERSION=1.20.14
+PYTHON_39_VERSION=3.9.19
+GOLANG_21_VERSION=1.21.11
+JDK_11_HOME=/usr/lib/jvm/java-11-amazon-corretto
+CONFIG_COMMIT_ID=Rpmqkoi4jo9yY2y_ESRUvC8vtf4KV_dT
+RBENV_SRC_DIR=/usr/local/rbenv
+PYTHON_310_VERSION=3.10.14
+GOLANG_22_VERSION=1.22.4
+JAVA_17_HOME=/usr/lib/jvm/java-17-amazon-corretto
+JDK_21_HOME=/usr/lib/jvm/java-21-amazon-corretto
+NUGET_XMLDOC_MODE=skip
+PYTHON_311_VERSION=3.11.9
+JDK_HOME=/usr/lib/jvm/java-17-amazon-corretto
+
+[Container] 2025/01/19 16:47:49.535464 Running command cd $WORK_DIR
+
+[Container] 2025/01/19 16:47:49.547711 Running command if [ "prepare" = "${ACCELERATOR_STAGE}" ]; then set -e && LOG_LEVEL=info yarn run ts-node ../lza-modules/bin/runner.ts --module control-tower --partition aws --use-existing-role No --config-dir $CODEBUILD_SRC_DIR_Config && if [ -z "${ACCELERATOR_NO_ORG_MODULE}" ]; then LOG_LEVEL=info yarn run ts-node ../lza-modules/bin/runner.ts --module aws-organizations --partition  aws --use-existing-role No --config-dir $CODEBUILD_SRC_DIR_Config; else echo "Module aws-organizations execution skipped by environment settings."; fi ; fi
+
+[Container] 2025/01/19 16:47:49.558386 Running command if [ "prepare" = "${ACCELERATOR_STAGE}" ]; then set -e && yarn run ts-node  ./lib/prerequisites.ts --config-dir $CODEBUILD_SRC_DIR_Config --partition aws --minimal; fi
+
+[Container] 2025/01/19 16:47:49.569084 Running command export FULL_SYNTH="true"
+
+[Container] 2025/01/19 16:47:49.579980 Running command if [ $ASEA_MAPPING_BUCKET ]; then aws s3api head-object --bucket $ASEA_MAPPING_BUCKET --key $ASEA_MAPPING_FILE >/dev/null 2>&1 || export FULL_SYNTH="false"; fi;
+
+[Container] 2025/01/19 16:47:49.589541 Running command if [ "${CDK_OPTIONS}" = "bootstrap" ]; then
+                  if [ $FULL_SYNTH = "true" ]; then 
+                    set -e && yarn run ts-node --transpile-only cdk.ts synth --stage $ACCELERATOR_STAGE --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws;
+                  fi
+                  if [ "${ACCELERATOR_STAGE}" = "bootstrap" ]; then
+                    yarn run ts-node --transpile-only cdk.ts synth --stage $ACCELERATOR_STAGE --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws;
+                    yarn run ts-node --transpile-only cdk.ts $CDK_OPTIONS --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws --app cdk.out;
+                  fi
+                  if [ $FULL_SYNTH = "true" ]; then
+                    set -e && tar -czf cf_$ARCHIVE_NAME -C cdk.out .;
+                  else
+                    touch full-synth-false.txt;
+                  fi
+                  if [ "${ACCELERATOR_ENABLE_APPROVAL_STAGE}" = "Yes" ] && [ "$ACCELERATOR_STAGE" != "bootstrap" ]; then
+                    set -e && yarn run ts-node --transpile-only cdk.ts diff --stage $ACCELERATOR_STAGE --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws --app cdk.out;
+                    tar -czf diff_cdk_out_$ARCHIVE_NAME -C cdk.out .
+                    find cdk.out -type f -name "*.diff" -print0 | tar --transform='s|.*/||' -czf diff_$ARCHIVE_NAME --null -T -
+                    aws s3 cp diff_$ARCHIVE_NAME $DIFFS_DIR/$CODEPIPELINE_EXECUTION_ID/
+                  fi
+               else
+                eval ARTIFACTS='$'CODEBUILD_SRC_DIR_$STAGE_ARTIFACT
+                if [ -f "${ARTIFACTS}/cf_${ARCHIVE_NAME}" ]; then
+                     mkdir -p cdk.out
+                     tar -xzf $ARTIFACTS/cf_$ARCHIVE_NAME -C cdk.out;
+                 else
+                    set -e && yarn run ts-node --transpile-only cdk.ts synth --stage $ACCELERATOR_STAGE --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws;
+                 fi
+                 set -e && yarn run ts-node --transpile-only cdk.ts $CDK_OPTIONS --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws --app cdk.out;
+               fi
+yarn run v1.22.22
+$ /codebuild/output/src2582/src/s3/00/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node --transpile-only cdk.ts synth --stage operations --require-approval never --config-dir /codebuild/output/src2582/src/s3/01 --partition aws
+Done in 19.00s.
+yarn run v1.22.22
+$ /codebuild/output/src2582/src/s3/00/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node --transpile-only cdk.ts diff --stage operations --require-approval never --config-dir /codebuild/output/src2582/src/s3/01 --partition aws --app cdk.out
+Done in 2.71s.
+Completed 2.9 KiB/2.9 KiB (16.9 KiB/s) with 1 file(s) remaining
+upload: ./diff_operations.tgz to s3://aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Diffs/7cf40c3f-567c-47a4-9a15-6451f6638281/diff_operations.tgz
+
+[Container] 2025/01/19 16:48:30.109511 Running command if [ "prepare" = "${ACCELERATOR_STAGE}" ]; then set -e && yarn run ts-node  ./lib/prerequisites.ts --config-dir $CODEBUILD_SRC_DIR_Config --partition aws; fi
+
+[Container] 2025/01/19 16:48:30.115601 Phase complete: BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:48:30.115619 Phase context status code:  Message: 
+[Container] 2025/01/19 16:48:30.158576 Entering phase POST_BUILD
+[Container] 2025/01/19 16:48:30.160870 Phase complete: POST_BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:48:30.160884 Phase context status code:  Message: 
+[Container] 2025/01/19 16:48:30.256832 Expanding base directory path: $WORK_DIR
+[Container] 2025/01/19 16:48:30.258656 Assembling file list
+[Container] 2025/01/19 16:48:30.258670 Expanding source/packages/@aws-accelerator/accelerator
+[Container] 2025/01/19 16:48:30.260293 Expanding file paths for base directory source/packages/@aws-accelerator/accelerator
+[Container] 2025/01/19 16:48:30.260303 Assembling file list
+[Container] 2025/01/19 16:48:30.260306 Expanding cf_$ARCHIVE_NAME
+[Container] 2025/01/19 16:48:30.261828 Expanded to cf_operations.tgz
+[Container] 2025/01/19 16:48:30.261848 Expanding diff_cdk_out_$ARCHIVE_NAME
+[Container] 2025/01/19 16:48:30.263389 Expanded to diff_cdk_out_operations.tgz
+[Container] 2025/01/19 16:48:30.263405 Expanding full-synth-false.txt
+[Container] 2025/01/19 16:48:30.264953 Skipping invalid file path full-synth-false.txt
+[Container] 2025/01/19 16:48:30.264968 Found 2 file(s)
+[Container] 2025/01/19 16:48:30.293100 Set report auto-discover timeout to 5 seconds
+[Container] 2025/01/19 16:48:30.293155 Expanding base directory path:  .
+[Container] 2025/01/19 16:48:30.294931 Assembling file list
+[Container] 2025/01/19 16:48:30.294947 Expanding .
+[Container] 2025/01/19 16:48:30.296628 Expanding file paths for base directory .
+[Container] 2025/01/19 16:48:30.296640 Assembling file list
+[Container] 2025/01/19 16:48:30.296643 Expanding **/*
+[Container] 2025/01/19 16:48:30.603404 Found 7 file(s)
+[Container] 2025/01/19 16:48:30.603457 Report auto-discover file discovery took 0.310357 seconds
+[Container] 2025/01/19 16:48:30.604076 Phase complete: UPLOAD_ARTIFACTS State: SUCCEEDED
+[Container] 2025/01/19 16:48:30.604098 Phase context status code:  Message: 

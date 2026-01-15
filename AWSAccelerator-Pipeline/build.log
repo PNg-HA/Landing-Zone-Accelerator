@@ -1,0 +1,1284 @@
+[Container] 2025/01/19 16:01:01.245391 Running on CodeBuild On-demand
+[Container] 2025/01/19 16:01:01.245401 Waiting for agent ping
+[Container] 2025/01/19 16:01:01.446849 Waiting for DOWNLOAD_SOURCE
+[Container] 2025/01/19 16:01:03.258428 Phase is DOWNLOAD_SOURCE
+[Container] 2025/01/19 16:01:03.305314 CODEBUILD_SRC_DIR=/codebuild/output/src2945/src/s3/00
+[Container] 2025/01/19 16:01:03.305413 CODEBUILD_SRC_DIR_Config=/codebuild/output/src2945/src/s3/01
+[Container] 2025/01/19 16:01:03.305898 YAML location is /codebuild/readonly/buildspec.yml
+[Container] 2025/01/19 16:01:03.306077 No commands found for phase name: install
+[Container] 2025/01/19 16:01:03.307699 Setting HTTP client timeout to higher timeout for S3 source
+[Container] 2025/01/19 16:01:03.307805 Processing environment variables
+[Container] 2025/01/19 16:01:03.310689 Decrypting parameter store environment variables
+[Container] 2025/01/19 16:01:03.589240 Selecting 'nodejs' runtime version '18' based on manual selections...
+[Container] 2025/01/19 16:01:05.113733 Moving to directory /codebuild/output/src2945/src/s3/00
+[Container] 2025/01/19 16:01:05.115197 Unable to initialize cache download: no paths specified to be cached
+[Container] 2025/01/19 16:01:05.241661 Configuring ssm agent with target id: codebuild:108ec06c-cd37-4f3d-99a5-7c3864b7d378
+[Container] 2025/01/19 16:01:05.270458 Successfully updated ssm agent configuration
+[Container] 2025/01/19 16:01:05.270823 Registering with agent
+[Container] 2025/01/19 16:01:05.309816 Phases found in YAML: 3
+[Container] 2025/01/19 16:01:05.309836  BUILD: 6 commands
+[Container] 2025/01/19 16:01:05.309841  INSTALL: 0 commands
+[Container] 2025/01/19 16:01:05.309845  PRE_BUILD: 2 commands
+[Container] 2025/01/19 16:01:05.310088 Phase complete: DOWNLOAD_SOURCE State: SUCCEEDED
+[Container] 2025/01/19 16:01:05.310111 Phase context status code:  Message: 
+[Container] 2025/01/19 16:01:05.382194 Entering phase INSTALL
+[Container] 2025/01/19 16:01:05.451681 Phase complete: INSTALL State: SUCCEEDED
+[Container] 2025/01/19 16:01:05.451700 Phase context status code:  Message: 
+[Container] 2025/01/19 16:01:05.485496 Entering phase PRE_BUILD
+[Container] 2025/01/19 16:01:05.486293 Running command export PACKAGE_VERSION=$(cat source/package.json | grep version | head -1 | awk -F: '{ print $2 }' | sed 's/[",]//g' | tr -d '[:space:]')
+
+[Container] 2025/01/19 16:01:05.559793 Running command if [ "$ACCELERATOR_CHECK_VERSION" = "yes" ]; then
+                if [ "$PACKAGE_VERSION" != "$ACCELERATOR_PIPELINE_VERSION" ]; then
+                  echo "ERROR: Accelerator package version in Source does not match currently installed LZA version. Please ensure that the Installer stack has been updated prior to updating the Source code in CodePipeline."
+                  exit 1
+                fi
+              fi
+
+[Container] 2025/01/19 16:01:05.565410 Phase complete: PRE_BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:01:05.565426 Phase context status code:  Message: 
+[Container] 2025/01/19 16:01:05.600287 Entering phase BUILD
+[Container] 2025/01/19 16:01:05.601175 Running command env
+PYTHON_312_VERSION=3.12.4
+REGION_BY_REGION_DEPLOYMENT_ORDER=
+MAVEN_OPTS=-Dmaven.wagon.httpconnectionManager.maxPerRoute=2
+CODEBUILD_LAST_EXIT=0
+CODEBUILD_START_TIME=1737302456942
+NODE_20_VERSION=20.14.0
+PHP_BUILD_EXTRA_MAKE_ARGUMENTS=-j4
+CODEBUILD_BMR_URL=https://CODEBUILD_AGENT:3000
+JRE_8_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
+CODEBUILD_SOURCE_VERSION=arn:aws:s3:::aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Source/dNzJP1l.zip
+NODE_22_VERSION=22.2.0
+JDK_17_HOME=/usr/lib/jvm/java-17-amazon-corretto
+CODEBUILD_AGENT_ENDPOINT=http://127.0.0.1:7831
+HOSTNAME=79a408227351
+CODEBUILD_KMS_KEY_ID=arn:aws:kms:us-east-1:614886374079:key/f6fa004d-0192-4913-899b-5e1f2f70af44
+CODEBUILD_BUILD_ID=AWSAccelerator-BuildProject:108ec06c-cd37-4f3d-99a5-7c3864b7d378
+PYTHON_PIP_VERSION=24.0
+JRE_11_HOME=/usr/lib/jvm/java-11-amazon-corretto
+PHP_BUILD_CONFIGURE_OPTS=--with-curl --with-password-argon2 --with-pdo-pgsql --with-libedit
+JRE_21_HOME=/usr/lib/jvm/java-21-amazon-corretto
+HOME=/root
+OLDPWD=/codebuild/readonly
+JRE_HOME=/usr/lib/jvm/java-17-amazon-corretto
+CODEBUILD_GOPATH=/codebuild/output/src2945
+CODEBUILD_CI=true
+NODE_18_VERSION=18.20.3
+GOENV_DISABLE_GOPATH=1
+CODEBUILD_RESOLVED_SOURCE_VERSION=c11ceba9cc50199f9348be5a91506347a5d4ea88
+CODEBUILD_BUILD_NUMBER=1
+CODEBUILD_BUILD_SUCCEEDING=1
+NODE_OPTIONS=--max_old_space_size=12288 --no-warnings
+AWS_CONTAINER_CREDENTIALS_RELATIVE_URI=/v2/credentials/b8198226-d066-4efb-a8fa-bd510dc0c173
+CODEBUILD_BUILD_ARN=arn:aws:codebuild:us-east-1:614886374079:build/AWSAccelerator-BuildProject:108ec06c-cd37-4f3d-99a5-7c3864b7d378
+LC_CTYPE=C.UTF-8
+ACCELERATOR_CHECK_VERSION=yes
+AWS_EXECUTION_ENV=AWS_ECS_EC2
+JRE_17_HOME=/usr/lib/jvm/java-17-amazon-corretto
+CODEBUILD_ACTION_RUNNER_URL=https://codefactory-us-east-1-prod-default-build-agent-executor.s3.us-east-1.amazonaws.com/cawsrunner.zip
+RUBY_BUILD_SRC_DIR=/usr/local/rbenv/plugins/ruby-build
+CODEBUILD_INITIATOR=codepipeline/AWSAccelerator-Pipeline
+DOTNET_6_SDK_VERSION=6.0.423
+CODEBUILD_SOURCE_REPO_URL_Config=arn:aws:s3:::aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Config/h3JHtT9.zip
+ECS_AGENT_URI=http://169.254.170.2/api/d775700b-d6f4-484b-8dd8-186b137455a8
+DOTNET_6_GLOBAL_JSON_SDK_VERSION=6.0.0
+DOTNET_8_SDK_VERSION=8.0.301
+AWS_DEFAULT_REGION=us-east-1
+DOTNET_8_GLOBAL_JSON_SDK_VERSION=8.0.0
+RUBY_31_VERSION=3.1.6
+ECS_CONTAINER_METADATA_URI_V4=http://169.254.170.2/v4/d775700b-d6f4-484b-8dd8-186b137455a8
+RUBY_32_VERSION=3.2.4
+PHP_82_VERSION=8.2.20
+ECS_CONTAINER_METADATA_URI=http://169.254.170.2/v3/d775700b-d6f4-484b-8dd8-186b137455a8
+DOTNET_ROOT=/root/.dotnet
+RUBY_33_VERSION=3.3.2
+PHP_83_VERSION=8.3.8
+CODEBUILD_SRC_DIR_Config=/codebuild/output/src2945/src/s3/01
+CODEBUILD_EXECUTION_ROLE_BUILD=
+PATH=/usr/local/bin/sbt/bin:/root/.goenv/shims:/root/.goenv/bin:/go/bin:/root/.phpenv/shims:/root/.phpenv/bin:/root/.pyenv/shims:/root/.pyenv/bin:/root/.rbenv/shims:/usr/local/rbenv/bin:/usr/local/rbenv/shims:/root/.dotnet/:/root/.dotnet/tools/:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/tools:/codebuild/user/bin
+CODEBUILD_PROJECT_ARN=arn:aws:codebuild:us-east-1:614886374079:project/AWSAccelerator-BuildProject
+CODEBUILD_LOG_PATH=108ec06c-cd37-4f3d-99a5-7c3864b7d378
+PYYAML_VERSION=5.4.1
+CODEBUILD_BUILD_IMAGE=aws/codebuild/standard:7.0
+ACCELERATOR_PIPELINE_VERSION=***
+PYTHON_CONFIGURE_OPTS=--enable-shared --enable-loadable-sqlite-extensions
+GOPATH=/go:/codebuild/output/src2945
+AWS_REGION=us-east-1
+CODEBUILD_BUILD_URL=https://us-east-1.console.aws.amazon.com/codebuild/home?region=us-east-1#/builds/AWSAccelerator-BuildProject:108ec06c-cd37-4f3d-99a5-7c3864b7d378/view/new
+JAVA_8_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
+CODEBUILD_SRC_DIR=/codebuild/output/src2945/src/s3/00
+PARTITION=aws
+CODEBUILD_PROJECT_UUID=87589b68-decf-47cb-9db5-72a151966cf5
+CODEBUILD_AUTH_TOKEN=e782e2bc-f4e5-41ee-981d-b875e71a76a6
+CODEBUILD_CONTAINER_NAME=default
+JAVA_11_HOME=/usr/lib/jvm/java-11-amazon-corretto
+JAVA_21_HOME=/usr/lib/jvm/java-21-amazon-corretto
+JDK_8_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
+JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
+PWD=/codebuild/output/src2945/src/s3/00
+CODEBUILD_FE_REPORT_ENDPOINT=https://codebuild.us-east-1.amazonaws.com/
+GOLANG_20_VERSION=1.20.14
+PYTHON_39_VERSION=3.9.19
+GOLANG_21_VERSION=1.21.11
+JDK_11_HOME=/usr/lib/jvm/java-11-amazon-corretto
+RBENV_SRC_DIR=/usr/local/rbenv
+PYTHON_310_VERSION=3.10.14
+GOLANG_22_VERSION=1.22.4
+JAVA_17_HOME=/usr/lib/jvm/java-17-amazon-corretto
+JDK_21_HOME=/usr/lib/jvm/java-21-amazon-corretto
+NUGET_XMLDOC_MODE=skip
+PYTHON_311_VERSION=3.11.9
+JDK_HOME=/usr/lib/jvm/java-17-amazon-corretto
+PACKAGE_VERSION=***
+
+[Container] 2025/01/19 16:01:05.608094 Running command cd source
+
+[Container] 2025/01/19 16:01:05.613595 Running command if [ "aws" = "aws-cn" ]; then
+                  sed -i "s#registry.yarnpkg.com#registry.npmmirror.com#g" yarn.lock;
+                  yarn config set registry https://registry.npmmirror.com
+               fi
+
+[Container] 2025/01/19 16:01:05.618997 Running command if [ -f .yarnrc ]; then yarn install --use-yarnrc .yarnrc; else yarn install; fi
+yarn install v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+warning "workspace-aggregator-6649ccf4-0dd6-4017-b196-3687ee97ef38 > @aws-accelerator/accelerator > cdk-assets > @aws-cdk/cx-api@2.162.1" has incorrect peer dependency "@aws-cdk/cloud-assembly-schema@^38.0.0".
+[4/4] Building fresh packages...
+$ cd ../ && husky install source/.husky && cd source
+fatal: not a git repository (or any parent up to mount point /codebuild)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+husky - git command not found, skipping install
+$ cd ../ && husky install source/.husky
+fatal: not a git repository (or any parent up to mount point /codebuild)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+husky - git command not found, skipping install
+Done in 52.98s.
+
+[Container] 2025/01/19 16:02:00.096555 Running command yarn build
+yarn run v1.22.22
+$ cd packages/@aws-lza && yarn cleanup && yarn install && yarn build
+$ tsc --build ./ --clean && rm -rf node_modules && rm -rf dist
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+[4/4] Building fresh packages...
+$ npm run build
+
+> aws-lza@0.0.0 build
+> tsc
+
+$ tsc
+$ lerna run build --stream
+lerna notice cli v8.1.9
+lerna info ci enabled
+
+ Lerna (powered by Nx)   Running target build for 132 projects:
+
+- @aws-accelerator/accelerator
+- @aws-accelerator/lambdas-attach-quarantine-scp
+- @aws-accelerator/lambdas-control-tower-notifications
+- @aws-accelerator/lambdas-control-tower-notifications-forwarder
+- @aws-accelerator/lambdas-control-tower-ou-events
+- @aws-accelerator/lambdas-detach-quarantine-scp
+- @aws-accelerator/diagnostic-pack-reporter
+- @aws-accelerator/load-config-table
+- @aws-accelerator/lambdas-sns-topic-forwarder
+- @aws-accelerator/lambdas-validate-environment-config
+- @aws-accelerator/config
+- @aws-accelerator/constructs
+- @aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata
+- @aws-accelerator/constructs-aws-auditmanager-create-reports-destination
+- @aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-budgets-cross-region-definition
+- @aws-accelerator/constructs-aws-certificate-manager-create-certificate
+- @aws-accelerator/constructs-aws-cloudformation-get-resource-type
+- @aws-accelerator/constructs-aws-cloudwatch-logs-create-log-groups
+- @aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy
+- @aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter
+- @aws-accelerator/constructs-aws-configservice-config-recorder
+- @aws-accelerator/constructs-aws-configservice-update-tags
+- @aws-accelerator/constructs-aws-control-tower-create-accounts
+- @aws-accelerator/constructs-aws-control-tower-create-accounts-status
+- @aws-accelerator/constructs-aws-cur-cross-region-report-definition
+- @aws-accelerator/constructs-aws-detective-create-members
+- @aws-accelerator/constructs-aws-detective-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-detective-update-graph-config
+- @aws-accelerator/constructs-aws-directconnect-direct-connect-gateway
+- @aws-accelerator/constructs-aws-directconnect-gateway-association
+- @aws-accelerator/constructs-aws-directconnect-gateway-association-proposal
+- @aws-accelerator/constructs-aws-directconnect-virtual-interface
+- @aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation
+- @aws-accelerator/constructs-aws-directory-service-create-log-subscription
+- @aws-accelerator/constructs-aws-directory-service-share-directory
+- @aws-accelerator/constructs-aws-directory-service-update-resolver-role
+- @aws-accelerator/constructs-accept-transit-gateway-peering-attachment
+- @aws-accelerator/constructs-aws-ec2-pre-warm-account
+- @aws-accelerator/constructs-aws-ec2-pre-warm-account-status
+- @aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway
+- @aws-accelerator/constructs-aws-ec2-cross-account-route
+- @aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route
+- @aws-accelerator/constructs-aws-ec2-custom-vpn-connection
+- @aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules
+- @aws-accelerator/constructs-aws-ec2-delete-default-vpc
+- @aws-accelerator/constructs-aws-ec2-enable-ebs-encryption
+- @aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin
+- @aws-accelerator/constructs-firewall-config-replacements
+- @aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr
+- @aws-accelerator/constructs-aws-ec2-get-subnet-id
+- @aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment
+- @aws-accelerator/constructs-aws-ec2-get-vpc-id
+- @aws-accelerator/constructs-aws-ec2-ipam-subnet
+- @aws-accelerator/constructs-aws-ec2-prefix-list-route
+- @aws-accelerator/constructs-aws-ec2-transit-gateway-association
+- @aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference
+- @aws-accelerator/constructs-aws-ec2-transit-gateway-propagation
+- @aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup
+- @aws-accelerator/constructs-aws-events-move-account
+- @aws-accelerator/constructs-aws-events-put-subscription-policy
+- @aws-accelerator/constructs-aws-events-revert-scp-changes
+- @aws-accelerator/constructs-aws-events-security-hub-events-log
+- @aws-accelerator/constructs-aws-firehose-record-processing
+- @aws-accelerator/constructs-aws-fms-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-guardduty-create-members
+- @aws-accelerator/constructs-aws-guardduty-create-publishing-destination
+- @aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-guardduty-update-detector-config
+- @aws-accelerator/constructs-aws-iam-create-service-linked-role
+- @aws-accelerator/constructs-aws-iam-update-account-password-policy
+- @aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments
+- @aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata
+- @aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id
+- @aws-accelerator/constructs-aws-kms-put-key-policy
+- @aws-accelerator/constructs-aws-macie-create-member
+- @aws-accelerator/constructs-aws-macie-enable-macie
+- @aws-accelerator/constructs-aws-macie-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-macie-put-export-config-classification
+- @aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint
+- @aws-accelerator/constructs-enable-opt-in-regions
+- @aws-accelerator/constructs-enable-opt-in-regions-status
+- @aws-accelerator/constructs-aws-organizations-attach-policy
+- @aws-accelerator/constructs-aws-organizations-create-accounts
+- @aws-accelerator/constructs-aws-organizations-create-accounts-status
+- @aws-accelerator/constructs-aws-organizations-create-organizational-units
+- @aws-accelerator/constructs-aws-organizations-create-policy
+- @aws-accelerator/constructs-aws-organizations-enable-aws-service-access
+- @aws-accelerator/constructs-aws-organizations-enable-policy-type
+- @aws-accelerator/constructs-aws-organizations-invite-account-to-organization
+- @aws-accelerator/constructs-aws-organizations-list-policy-for-target
+- @aws-accelerator/constructs-aws-organizations-move-account
+- @aws-accelerator/constructs-aws-organizations-register-delegated-administrator
+- @aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization
+- @aws-accelerator/constructs-aws-ram-get-resource-share
+- @aws-accelerator/constructs-aws-ram-get-resource-share-item
+- @aws-accelerator/constructs-aws-ram-share-subnet-tags
+- @aws-accelerator/constructs-aws-route53-resolver-get-domain-lists
+- @aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses
+- @aws-accelerator/constructs-aws-log-resource-policy
+- @aws-accelerator/constructs-aws-route53-resolver-query-logging-config
+- @aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association
+- @aws-accelerator/constructs-aws-route53-associate-hosted-zones
+- @aws-accelerator/constructs-aws-s3-put-bucket-encryption
+- @aws-accelerator/constructs-aws-s3-put-bucket-policy
+- @aws-accelerator/constructs-aws-s3-create-bucket-prefix
+- @aws-accelerator/constructs-aws-s3-put-bucket-replication
+- @aws-accelerator/constructs-aws-s3-put-public-access-block
+- @aws-accelerator/constructs-aws-s3-validate-bucket-config
+- @aws-accelerator/constructs-aws-securityhub-batch-enable-standards
+- @aws-accelerator/constructs-aws-securityhub-create-members
+- @aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-securityhub-region-aggregation
+- @aws-accelerator/constructs-aws-servicequota-create-limits
+- @aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id
+- @aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations
+- @aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org
+- @aws-accelerator/constructs-aws-ssm-get-param-value
+- @aws-accelerator/constructs-aws-ssm-put-param-value
+- @aws-accelerator/constructs-aws-ssm-session-manager-settings
+- @aws-accelerator/constructs-aws-ssm-share-document
+- @aws-accelerator/constructs-aws-data-perimeter-lambda-handler
+- @aws-accelerator/govcloud-account-vending
+- @aws-accelerator/installer
+- @aws-accelerator/lza-modules
+- @aws-accelerator/tester
+- @aws-accelerator/tester-lambdas
+- @aws-accelerator/tools
+- @aws-accelerator/utils
+- @aws-cdk-extensions/cdk-extensions
+- @aws-cdk-extensions/cdk-plugin-assume-role
+
+
+
+> @aws-accelerator/utils:build
+
+
+> @aws-accelerator/config:build
+
+
+> @aws-cdk-extensions/cdk-plugin-assume-role:build
+
+
+> @aws-cdk-extensions/cdk-extensions:build
+
+
+> @aws-accelerator/govcloud-account-vending:build
+
+
+> @aws-accelerator/constructs-aws-ram-share-subnet-tags:build
+
+
+> @aws-accelerator/constructs-aws-ec2-pre-warm-account:build
+
+
+> @aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata:build
+
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: $ yarn schema:accounts && yarn schema:global && yarn schema:iam && yarn schema:organization && yarn schema:security && yarn schema:replacements && yarn schema:customizations && yarn schema:network && tsc
+@aws-cdk-extensions/cdk-extensions: 
+@aws-cdk-extensions/cdk-extensions: ·[1G@aws-cdk-extensions/cdk-extensions: 
+@aws-cdk-extensions/cdk-extensions: $ tsc
+@aws-accelerator/utils: 
+@aws-accelerator/utils: ·[1G@aws-accelerator/utils: 
+@aws-accelerator/utils: $ tsc
+@aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata: 
+@aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata: ·[1G@aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-cdk-extensions/cdk-plugin-assume-role: 
+@aws-cdk-extensions/cdk-plugin-assume-role: ·[1G@aws-cdk-extensions/cdk-plugin-assume-role: 
+@aws-cdk-extensions/cdk-plugin-assume-role: $ tsc
+@aws-accelerator/constructs-aws-ram-share-subnet-tags: 
+@aws-accelerator/constructs-aws-ram-share-subnet-tags: ·[1G@aws-accelerator/constructs-aws-ram-share-subnet-tags: 
+@aws-accelerator/constructs-aws-ram-share-subnet-tags: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-pre-warm-account: 
+@aws-accelerator/constructs-aws-ec2-pre-warm-account: ·[1G@aws-accelerator/constructs-aws-ec2-pre-warm-account: 
+@aws-accelerator/constructs-aws-ec2-pre-warm-account: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/govcloud-account-vending: 
+@aws-accelerator/govcloud-account-vending: ·[1G@aws-accelerator/govcloud-account-vending: 
+@aws-accelerator/govcloud-account-vending: $ tsc
+@aws-accelerator/config: ·[1G$ ts-json-schema-generator --path lib/models/accounts-config.ts --type IAccountsConfig -o lib/schemas/accounts-config.json
+@aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata:   dist/index.js  1.7mb ⚠️
+
+> @aws-accelerator/diagnostic-pack-reporter:build
+
+@aws-accelerator/constructs-aws-ram-share-subnet-tags:   dist/index.js  2.2mb ⚠️
+
+> @aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter:build
+
+@aws-accelerator/constructs-aws-ec2-pre-warm-account:   dist/index.js      2.2mb ⚠️
+@aws-accelerator/constructs-aws-ec2-pre-warm-account:   dist/index.js.map  8.7mb
+
+> @aws-accelerator/constructs-enable-opt-in-regions:build
+
+@aws-accelerator/diagnostic-pack-reporter: 
+@aws-accelerator/diagnostic-pack-reporter: ·[1G@aws-accelerator/diagnostic-pack-reporter: 
+@aws-accelerator/diagnostic-pack-reporter: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter: 
+@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter: ·[1G@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter: 
+@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/diagnostic-pack-reporter:   dist/index.js      1.3mb ⚠️
+@aws-accelerator/diagnostic-pack-reporter:   dist/index.js.map  4.7mb
+
+> @aws-accelerator/constructs-aws-data-perimeter-lambda-handler:build
+
+@aws-accelerator/constructs-enable-opt-in-regions: 
+@aws-accelerator/constructs-enable-opt-in-regions: ·[1G@aws-accelerator/constructs-enable-opt-in-regions: 
+@aws-accelerator/constructs-enable-opt-in-regions: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter:   dist/index.js  749.0kb
+
+> @aws-accelerator/tester:build
+
+@aws-accelerator/constructs-enable-opt-in-regions:   dist/index.js      984.3kb
+@aws-accelerator/constructs-enable-opt-in-regions:   dist/index.js.map    3.8mb
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler: 
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler: ·[1G@aws-accelerator/constructs-aws-data-perimeter-lambda-handler: 
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler: $ esbuild --minify --bundle --outfile=./dist/detect-resource-policy.js --platform=node --target=node18 ./src/detect-resource-policy/index.ts && esbuild --minify --bundle --outfile=./dist/remediate-resource-policy.js --platform=node --target=node18 ./src/remediate-resource-policy/index.ts
+@aws-accelerator/tester: 
+@aws-accelerator/tester: ·[1G@aws-accelerator/tester: 
+@aws-accelerator/tester: $ tsc
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler:   dist/detect-resource-policy.js  2.4mb ⚠️
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler:   dist/remediate-resource-policy.js  2.4mb ⚠️
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: 
+@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/global-config.ts --type IGlobalConfig -o lib/schemas/global-config.json
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: 
+@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/iam-config.ts --type IIamConfig -o lib/schemas/iam-config.json
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/organization-config.ts --type IOrganizationConfig -o lib/schemas/organization-config.json
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/security-config.ts --type ISecurityConfig -o lib/schemas/security-config.json
+
+> @aws-accelerator/tester-lambdas:build
+
+
+> @aws-accelerator/constructs-aws-ssm-session-manager-settings:build
+
+
+> @aws-accelerator/constructs-aws-ssm-get-param-value:build
+
+
+> @aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations:build
+
+
+> @aws-accelerator/constructs-aws-servicequota-create-limits:build
+
+
+> @aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account:build
+
+
+> @aws-accelerator/constructs-aws-securityhub-batch-enable-standards:build
+
+@aws-accelerator/tester-lambdas: 
+@aws-accelerator/tester-lambdas: ·[1G@aws-accelerator/tester-lambdas: 
+@aws-accelerator/tester-lambdas: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-servicequota-create-limits: 
+@aws-accelerator/constructs-aws-servicequota-create-limits: ·[1G@aws-accelerator/constructs-aws-servicequota-create-limits: 
+@aws-accelerator/constructs-aws-servicequota-create-limits: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ssm-get-param-value: 
+@aws-accelerator/constructs-aws-ssm-get-param-value: ·[1G@aws-accelerator/constructs-aws-ssm-get-param-value: 
+@aws-accelerator/constructs-aws-ssm-get-param-value: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ssm-session-manager-settings: 
+@aws-accelerator/constructs-aws-ssm-session-manager-settings: ·[1G@aws-accelerator/constructs-aws-ssm-session-manager-settings: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-securityhub-batch-enable-standards: 
+@aws-accelerator/constructs-aws-securityhub-batch-enable-standards: ·[1G@aws-accelerator/constructs-aws-securityhub-batch-enable-standards: 
+@aws-accelerator/constructs-aws-securityhub-batch-enable-standards: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations: 
+@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations: ·[1G@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations: 
+@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-servicequota-create-limits:   dist/index.js  684.2kb
+@aws-accelerator/constructs-aws-ssm-get-param-value:   dist/index.js  913.1kb
+@aws-accelerator/constructs-aws-ssm-session-manager-settings:   dist/index.js  913.2kb
+
+> @aws-accelerator/constructs-aws-s3-put-public-access-block:build
+
+
+> @aws-accelerator/constructs-aws-s3-create-bucket-prefix:build
+
+@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations:   dist/index.js  997.2kb
+
+> @aws-accelerator/constructs-aws-s3-put-bucket-encryption:build
+
+
+> @aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association:build
+
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: 
+@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/replacements-config.ts --type IReplacementsConfig -o lib/schemas/replacements-config.json
+@aws-accelerator/constructs-aws-securityhub-batch-enable-standards:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-log-resource-policy:build
+
+@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account:   dist/index.js  9.6mb ⚠️
+@aws-accelerator/tester-lambdas:   dist/index.js       9.3mb ⚠️
+@aws-accelerator/tester-lambdas:   dist/index.js.map  30.9mb
+
+> @aws-accelerator/constructs-aws-route53-resolver-get-domain-lists:build
+
+
+> @aws-accelerator/constructs-aws-ram-get-resource-share:build
+
+@aws-accelerator/constructs-aws-s3-put-public-access-block: 
+@aws-accelerator/constructs-aws-s3-put-public-access-block: ·[1G@aws-accelerator/constructs-aws-s3-put-public-access-block: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-create-bucket-prefix: 
+@aws-accelerator/constructs-aws-s3-create-bucket-prefix: ·[1G@aws-accelerator/constructs-aws-s3-create-bucket-prefix: 
+@aws-accelerator/constructs-aws-s3-create-bucket-prefix: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-put-bucket-encryption: 
+@aws-accelerator/constructs-aws-s3-put-bucket-encryption: ·[1G@aws-accelerator/constructs-aws-s3-put-bucket-encryption: 
+@aws-accelerator/constructs-aws-s3-put-bucket-encryption: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-log-resource-policy: 
+@aws-accelerator/constructs-aws-log-resource-policy: ·[1G@aws-accelerator/constructs-aws-log-resource-policy: 
+@aws-accelerator/constructs-aws-log-resource-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-put-public-access-block:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-organizations-register-delegated-administrator:build
+
+@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists: 
+@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists: ·[1G@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists: 
+@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-s3-create-bucket-prefix:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-s3-put-bucket-encryption:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-organizations-list-policy-for-target:build
+
+@aws-accelerator/constructs-aws-ram-get-resource-share: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-organizations-enable-policy-type:build
+
+
+> @aws-accelerator/constructs-aws-organizations-create-policy:build
+
+@aws-accelerator/constructs-aws-log-resource-policy:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-organizations-create-accounts-status:build
+
+@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-organizations-attach-policy:build
+
+@aws-accelerator/constructs-aws-ram-get-resource-share:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint:build
+
+@aws-accelerator/constructs-aws-organizations-register-delegated-administrator: 
+@aws-accelerator/constructs-aws-organizations-register-delegated-administrator: ·[1G@aws-accelerator/constructs-aws-organizations-register-delegated-administrator: 
+@aws-accelerator/constructs-aws-organizations-register-delegated-administrator: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-list-policy-for-target: 
+@aws-accelerator/constructs-aws-organizations-list-policy-for-target: ·[1G@aws-accelerator/constructs-aws-organizations-list-policy-for-target: 
+@aws-accelerator/constructs-aws-organizations-list-policy-for-target: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-enable-policy-type: 
+@aws-accelerator/constructs-aws-organizations-enable-policy-type: ·[1G@aws-accelerator/constructs-aws-organizations-enable-policy-type: 
+@aws-accelerator/constructs-aws-organizations-enable-policy-type: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-create-policy: 
+@aws-accelerator/constructs-aws-organizations-create-policy: ·[1G@aws-accelerator/constructs-aws-organizations-create-policy: 
+@aws-accelerator/constructs-aws-organizations-create-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-enable-policy-type:   dist/index.js  743.7kb
+
+> @aws-accelerator/constructs-aws-macie-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-organizations-create-policy:   dist/index.js  1.0mb ⚠️
+
+> @aws-accelerator/constructs-aws-macie-create-member:build
+
+@aws-accelerator/constructs-aws-organizations-create-accounts-status: 
+@aws-accelerator/constructs-aws-organizations-create-accounts-status: ·[1G@aws-accelerator/constructs-aws-organizations-create-accounts-status: 
+@aws-accelerator/constructs-aws-organizations-create-accounts-status: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-organizations-attach-policy: 
+@aws-accelerator/constructs-aws-organizations-attach-policy: ·[1G@aws-accelerator/constructs-aws-organizations-attach-policy: 
+@aws-accelerator/constructs-aws-organizations-attach-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-register-delegated-administrator:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id:build
+
+@aws-accelerator/constructs-aws-organizations-list-policy-for-target:   dist/index.js  9.6mb ⚠️
+@aws-accelerator/constructs-aws-organizations-attach-policy:   dist/index.js  745.5kb
+
+> @aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account:build
+
+
+> @aws-accelerator/constructs-aws-iam-update-account-password-policy:build
+
+@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint: 
+@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint: ·[1G@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint: 
+@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-macie-create-member: 
+@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint:   dist/index.js  1.7mb ⚠️
+@aws-accelerator/constructs-aws-macie-create-member: ·[1G@aws-accelerator/constructs-aws-macie-create-member: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-guardduty-update-detector-config:build
+
+@aws-accelerator/constructs-aws-macie-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-macie-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-macie-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-macie-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id: 
+@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id: ·[1G@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id: 
+@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-create-accounts-status:   dist/index.js       9.7mb ⚠️
+@aws-accelerator/constructs-aws-organizations-create-accounts-status:   dist/index.js.map  32.4mb
+
+> @aws-accelerator/constructs-aws-guardduty-create-publishing-destination:build
+
+@aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-iam-update-account-password-policy: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-macie-enable-organization-admin-account:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-macie-create-member:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-fms-enable-organization-admin-account:build
+
+
+> @aws-accelerator/constructs-aws-events-security-hub-events-log:build
+
+@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-events-put-subscription-policy:build
+
+@aws-accelerator/constructs-aws-iam-update-account-password-policy:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup:build
+
+@aws-accelerator/constructs-aws-guardduty-update-detector-config: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account:   dist/index.js  9.7mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference:build
+
+@aws-accelerator/constructs-aws-guardduty-create-publishing-destination: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-guardduty-update-detector-config:   dist/index.js  794.0kb
+
+> @aws-accelerator/constructs-aws-ec2-prefix-list-route:build
+
+@aws-accelerator/constructs-aws-guardduty-create-publishing-destination:   dist/index.js  794.5kb
+
+> @aws-accelerator/constructs-aws-ec2-get-vpc-id:build
+
+@aws-accelerator/constructs-aws-fms-enable-organization-admin-account: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-security-hub-events-log: 
+@aws-accelerator/constructs-aws-events-security-hub-events-log: ·[1G@aws-accelerator/constructs-aws-events-security-hub-events-log: 
+@aws-accelerator/constructs-aws-events-security-hub-events-log: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-put-subscription-policy: 
+@aws-accelerator/constructs-aws-events-put-subscription-policy: ·[1G@aws-accelerator/constructs-aws-events-put-subscription-policy: 
+@aws-accelerator/constructs-aws-events-put-subscription-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-security-hub-events-log:   dist/index.js  745.8kb
+
+> @aws-accelerator/constructs-aws-ec2-get-subnet-id:build
+
+@aws-accelerator/constructs-aws-events-put-subscription-policy:   dist/index.js  749.0kb
+
+> @aws-accelerator/constructs-firewall-config-replacements:build
+
+@aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup: 
+@aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup: ·[1G@aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup: 
+@aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference: 
+@aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference: ·[1G@aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-fms-enable-organization-admin-account:   dist/index.js  9.6mb ⚠️
+@aws-accelerator/constructs-aws-ec2-prefix-list-route: 
+@aws-accelerator/constructs-aws-ec2-prefix-list-route: ·[1G@aws-accelerator/constructs-aws-ec2-prefix-list-route: 
+@aws-accelerator/constructs-aws-ec2-prefix-list-route: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-ec2-enable-ebs-encryption:build
+
+@aws-accelerator/constructs-aws-ec2-get-vpc-id: 
+@aws-accelerator/constructs-aws-ec2-get-vpc-id: ·[1G@aws-accelerator/constructs-aws-ec2-get-vpc-id: 
+@aws-accelerator/constructs-aws-ec2-get-vpc-id: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules:build
+
+@aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference:   dist/index.js  1.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route:build
+
+@aws-accelerator/constructs-aws-ec2-get-subnet-id: 
+@aws-accelerator/constructs-aws-ec2-get-subnet-id: ·[1G@aws-accelerator/constructs-aws-ec2-get-subnet-id: 
+@aws-accelerator/constructs-aws-ec2-get-subnet-id: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-prefix-list-route:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-firewall-config-replacements: 
+@aws-accelerator/constructs-firewall-config-replacements: ·[1G@aws-accelerator/constructs-firewall-config-replacements: 
+@aws-accelerator/constructs-firewall-config-replacements: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+
+> @aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway:build
+
+@aws-accelerator/constructs-aws-ec2-get-vpc-id:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-accept-transit-gateway-peering-attachment:build
+
+@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption: 
+@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption: ·[1G@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption: 
+@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-get-subnet-id:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules: 
+@aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules: ·[1G@aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules: 
+@aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-directory-service-share-directory:build
+
+@aws-accelerator/constructs-firewall-config-replacements:   dist/index.js      2.0mb ⚠️
+@aws-accelerator/constructs-firewall-config-replacements:   dist/index.js.map  7.6mb
+
+> @aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation:build
+
+@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route: 
+@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route: ·[1G@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route: 
+@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway: 
+@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway: ·[1G@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway: 
+@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption:   dist/index.js  1.9mb ⚠️
+
+> @aws-accelerator/constructs-aws-directconnect-gateway-association-proposal:build
+
+@aws-accelerator/constructs-accept-transit-gateway-peering-attachment: 
+@aws-accelerator/constructs-accept-transit-gateway-peering-attachment: ·[1G@aws-accelerator/constructs-accept-transit-gateway-peering-attachment: 
+@aws-accelerator/constructs-accept-transit-gateway-peering-attachment: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route:   dist/index.js  1.6mb ⚠️
+@aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-directconnect-direct-connect-gateway:build
+
+
+> @aws-accelerator/constructs-aws-detective-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway:   dist/index.js  1.6mb ⚠️
+@aws-accelerator/constructs-aws-directory-service-share-directory: 
+@aws-accelerator/constructs-aws-directory-service-share-directory: ·[1G@aws-accelerator/constructs-aws-directory-service-share-directory: 
+@aws-accelerator/constructs-aws-directory-service-share-directory: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-cur-cross-region-report-definition:build
+
+@aws-accelerator/constructs-accept-transit-gateway-peering-attachment:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-control-tower-create-accounts:build
+
+@aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal: 
+@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal: ·[1G@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal: 
+@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directory-service-share-directory:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-configservice-config-recorder:build
+
+@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway: 
+@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway: ·[1G@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway: 
+@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-detective-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-detective-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-detective-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-detective-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-detective-enable-organization-admin-account:   dist/index.js  374.6kb
+
+> @aws-accelerator/constructs-aws-cloudwatch-logs-create-log-groups:build
+
+@aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: 
+@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/customizations-config.ts --type ICustomizationsConfig -o lib/schemas/customizations-config.json
+
+> @aws-accelerator/constructs-aws-certificate-manager-create-certificate:build
+
+@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-cur-cross-region-report-definition: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-control-tower-create-accounts: ·[1G$ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+
+> @aws-accelerator/lambdas-validate-environment-config:build
+
+@aws-accelerator/constructs-aws-control-tower-create-accounts:   dist/index.js      666b 
+@aws-accelerator/constructs-aws-control-tower-create-accounts:   dist/index.js.map  1.5kb
+
+> @aws-accelerator/lambdas-detach-quarantine-scp:build
+
+@aws-accelerator/constructs-aws-configservice-config-recorder: 
+@aws-accelerator/constructs-aws-configservice-config-recorder: ·[1G@aws-accelerator/constructs-aws-configservice-config-recorder: 
+@aws-accelerator/constructs-aws-configservice-config-recorder: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-cur-cross-region-report-definition:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/lambdas-control-tower-notifications-forwarder:build
+
+@aws-accelerator/constructs-aws-cloudwatch-logs-create-log-groups: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-certificate-manager-create-certificate: 
+@aws-accelerator/constructs-aws-certificate-manager-create-certificate: ·[1G@aws-accelerator/constructs-aws-certificate-manager-create-certificate: 
+@aws-accelerator/constructs-aws-certificate-manager-create-certificate: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-configservice-config-recorder:   dist/index.js  495.3kb
+
+> @aws-accelerator/lambdas-attach-quarantine-scp:build
+
+@aws-accelerator/constructs-aws-cloudwatch-logs-create-log-groups:   dist/index.js  749.2kb
+
+> @aws-accelerator/lambdas-control-tower-notifications:build
+
+@aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/lambdas-validate-environment-config: 
+@aws-accelerator/lambdas-validate-environment-config: ·[1G@aws-accelerator/lambdas-validate-environment-config: 
+@aws-accelerator/lambdas-validate-environment-config: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lambdas-detach-quarantine-scp: 
+@aws-accelerator/lambdas-detach-quarantine-scp: ·[1G@aws-accelerator/lambdas-detach-quarantine-scp: 
+@aws-accelerator/lambdas-detach-quarantine-scp: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-certificate-manager-create-certificate:   dist/index.js  9.9mb ⚠️
+
+> @aws-accelerator/lambdas-control-tower-ou-events:build
+
+@aws-accelerator/lambdas-control-tower-notifications-forwarder: 
+@aws-accelerator/lambdas-control-tower-notifications-forwarder: ·[1G@aws-accelerator/lambdas-control-tower-notifications-forwarder: 
+@aws-accelerator/lambdas-control-tower-notifications-forwarder: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/lambdas-sns-topic-forwarder:build
+
+@aws-accelerator/lambdas-attach-quarantine-scp: 
+@aws-accelerator/lambdas-attach-quarantine-scp: ·[1G@aws-accelerator/lambdas-attach-quarantine-scp: 
+@aws-accelerator/lambdas-attach-quarantine-scp: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lambdas-control-tower-notifications-forwarder:   dist/index.js      409.5kb
+@aws-accelerator/lambdas-control-tower-notifications-forwarder:   dist/index.js.map    1.5mb
+
+> @aws-accelerator/constructs-aws-auditmanager-create-reports-destination:build
+
+@aws-accelerator/lambdas-detach-quarantine-scp:   dist/index.js       9.3mb ⚠️
+@aws-accelerator/lambdas-detach-quarantine-scp:   dist/index.js.map  30.9mb
+@aws-accelerator/lambdas-control-tower-notifications: 
+@aws-accelerator/lambdas-control-tower-notifications: ·[1G@aws-accelerator/lambdas-control-tower-notifications: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+
+> @aws-accelerator/constructs-aws-budgets-cross-region-definition:build
+
+@aws-accelerator/lambdas-validate-environment-config:   dist/index.js      10.6mb ⚠️
+@aws-accelerator/lambdas-validate-environment-config:   dist/index.js.map  35.7mb
+
+> @aws-accelerator/constructs-aws-cloudformation-get-resource-type:build
+
+@aws-accelerator/lambdas-control-tower-notifications:   dist/index.js      593.1kb
+@aws-accelerator/lambdas-control-tower-notifications:   dist/index.js.map    2.1mb
+
+> @aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy:build
+
+@aws-accelerator/lambdas-sns-topic-forwarder: 
+@aws-accelerator/lambdas-sns-topic-forwarder: ·[1G@aws-accelerator/lambdas-sns-topic-forwarder: 
+@aws-accelerator/lambdas-sns-topic-forwarder: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lambdas-control-tower-ou-events: 
+@aws-accelerator/lambdas-control-tower-ou-events: ·[1G@aws-accelerator/lambdas-control-tower-ou-events: 
+@aws-accelerator/lambdas-control-tower-ou-events: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lambdas-attach-quarantine-scp:   dist/index.js       9.6mb ⚠️
+@aws-accelerator/lambdas-attach-quarantine-scp:   dist/index.js.map  32.4mb
+@aws-accelerator/constructs-aws-auditmanager-create-reports-destination: 
+@aws-accelerator/constructs-aws-auditmanager-create-reports-destination: ·[1G@aws-accelerator/constructs-aws-auditmanager-create-reports-destination: 
+@aws-accelerator/constructs-aws-auditmanager-create-reports-destination: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-configservice-update-tags:build
+
+@aws-accelerator/lambdas-control-tower-ou-events:   dist/index.js      571.7kb
+@aws-accelerator/lambdas-control-tower-ou-events:   dist/index.js.map    2.0mb
+@aws-accelerator/lambdas-sns-topic-forwarder:   dist/index.js      409.2kb
+@aws-accelerator/lambdas-sns-topic-forwarder:   dist/index.js.map    1.5mb
+
+> @aws-accelerator/constructs-aws-control-tower-create-accounts-status:build
+
+
+> @aws-accelerator/constructs-aws-detective-create-members:build
+
+@aws-accelerator/constructs-aws-budgets-cross-region-definition: 
+@aws-accelerator/constructs-aws-budgets-cross-region-definition: ·[1G@aws-accelerator/constructs-aws-budgets-cross-region-definition: 
+@aws-accelerator/constructs-aws-budgets-cross-region-definition: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-cloudformation-get-resource-type: 
+@aws-accelerator/constructs-aws-cloudformation-get-resource-type: ·[1G@aws-accelerator/constructs-aws-cloudformation-get-resource-type: 
+@aws-accelerator/constructs-aws-cloudformation-get-resource-type: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy: 
+@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy: ·[1G@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy: 
+@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 --external:aws-sdk index.ts
+@aws-accelerator/constructs-aws-cloudformation-get-resource-type:   dist/index.js  525.2kb
+@aws-accelerator/constructs-aws-auditmanager-create-reports-destination:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-detective-update-graph-config:build
+
+
+> @aws-accelerator/constructs-aws-directconnect-gateway-association:build
+
+@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy:   dist/index.js  747.5kb
+
+> @aws-accelerator/constructs-aws-directconnect-virtual-interface:build
+
+@aws-accelerator/constructs-aws-budgets-cross-region-definition:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-directory-service-create-log-subscription:build
+
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status: 
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status: ·[1G@aws-accelerator/constructs-aws-control-tower-create-accounts-status: 
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-configservice-update-tags: 
+@aws-accelerator/constructs-aws-configservice-update-tags: ·[1G@aws-accelerator/constructs-aws-configservice-update-tags: 
+@aws-accelerator/constructs-aws-configservice-update-tags: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-detective-create-members: 
+@aws-accelerator/constructs-aws-detective-create-members: ·[1G@aws-accelerator/constructs-aws-detective-create-members: 
+@aws-accelerator/constructs-aws-detective-create-members: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-configservice-update-tags:   dist/index.js  491.9kb
+
+> @aws-accelerator/constructs-aws-directory-service-update-resolver-role:build
+
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status:   dist/index.js      901.0kb
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status:   dist/index.js.map    3.5mb
+
+> @aws-accelerator/constructs-aws-ec2-pre-warm-account-status:build
+
+@aws-accelerator/constructs-aws-detective-update-graph-config: 
+@aws-accelerator/constructs-aws-detective-update-graph-config: ·[1G@aws-accelerator/constructs-aws-detective-update-graph-config: 
+@aws-accelerator/constructs-aws-detective-update-graph-config: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directconnect-gateway-association: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directconnect-virtual-interface: 
+@aws-accelerator/constructs-aws-directconnect-virtual-interface: ·[1G@aws-accelerator/constructs-aws-directconnect-virtual-interface: 
+@aws-accelerator/constructs-aws-directconnect-virtual-interface: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-detective-update-graph-config:   dist/index.js  364.8kb
+@aws-accelerator/constructs-aws-directory-service-create-log-subscription: 
+@aws-accelerator/constructs-aws-directory-service-create-log-subscription: ·[1G@aws-accelerator/constructs-aws-directory-service-create-log-subscription: 
+@aws-accelerator/constructs-aws-directory-service-create-log-subscription: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-ec2-cross-account-route:build
+
+@aws-accelerator/constructs-aws-detective-create-members:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-custom-vpn-connection:build
+
+@aws-accelerator/constructs-aws-directory-service-update-resolver-role: 
+@aws-accelerator/constructs-aws-directory-service-update-resolver-role: ·[1G@aws-accelerator/constructs-aws-directory-service-update-resolver-role: 
+@aws-accelerator/constructs-aws-directory-service-update-resolver-role: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directconnect-gateway-association:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status: 
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status: ·[1G@aws-accelerator/constructs-aws-ec2-pre-warm-account-status: 
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-directory-service-create-log-subscription:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-directconnect-virtual-interface:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-delete-default-vpc:build
+
+
+> @aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin:build
+
+
+> @aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr:build
+
+@aws-accelerator/constructs-aws-ec2-cross-account-route: 
+@aws-accelerator/constructs-aws-ec2-cross-account-route: ·[1G@aws-accelerator/constructs-aws-ec2-cross-account-route: 
+@aws-accelerator/constructs-aws-ec2-cross-account-route: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-custom-vpn-connection: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directory-service-update-resolver-role:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status:   dist/index.js      1.9mb ⚠️
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status:   dist/index.js.map  7.3mb
+
+> @aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment:build
+
+
+> @aws-accelerator/constructs-aws-ec2-ipam-subnet:build
+
+@aws-accelerator/constructs-aws-ec2-cross-account-route:   dist/index.js  1.9mb ⚠️
+@aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr: 
+@aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr: ·[1G@aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr: 
+@aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin: 
+@aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin: ·[1G@aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-ec2-transit-gateway-association:build
+
+@aws-accelerator/constructs-aws-ec2-custom-vpn-connection:   dist/index.js  1.7mb ⚠️
+@aws-accelerator/constructs-aws-ec2-delete-default-vpc: 
+@aws-accelerator/constructs-aws-ec2-delete-default-vpc: ·[1G@aws-accelerator/constructs-aws-ec2-delete-default-vpc: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-ec2-transit-gateway-propagation:build
+
+@aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment: 
+@aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment: ·[1G@aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-ipam-subnet: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-events-move-account:build
+
+@aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-events-revert-scp-changes:build
+
+@aws-accelerator/constructs-aws-ec2-delete-default-vpc:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-firehose-record-processing:build
+
+@aws-accelerator/constructs-aws-ec2-transit-gateway-association: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation: 
+@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation: ·[1G@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation: 
+@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-ipam-subnet:   dist/index.js  1.7mb ⚠️
+@aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment:   dist/index.js  1.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-guardduty-create-members:build
+
+
+> @aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-events-move-account: 
+@aws-accelerator/constructs-aws-events-move-account: ·[1G@aws-accelerator/constructs-aws-events-move-account: 
+@aws-accelerator/constructs-aws-events-move-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-transit-gateway-association:   dist/index.js  1.6mb ⚠️
+@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation:   dist/index.js  1.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-iam-create-service-linked-role:build
+
+
+> @aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments:build
+
+@aws-accelerator/constructs-aws-firehose-record-processing: 
+@aws-accelerator/constructs-aws-firehose-record-processing: ·[1G@aws-accelerator/constructs-aws-firehose-record-processing: 
+@aws-accelerator/constructs-aws-firehose-record-processing: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-revert-scp-changes: 
+@aws-accelerator/constructs-aws-events-revert-scp-changes: ·[1G@aws-accelerator/constructs-aws-events-revert-scp-changes: 
+@aws-accelerator/constructs-aws-events-revert-scp-changes: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-firehose-record-processing:   dist/index.js  728.0kb
+
+> @aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata:build
+
+@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-guardduty-create-members: 
+@aws-accelerator/constructs-aws-guardduty-create-members: ·[1G@aws-accelerator/constructs-aws-guardduty-create-members: 
+@aws-accelerator/constructs-aws-guardduty-create-members: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-move-account:   dist/index.js  9.8mb ⚠️
+
+> @aws-accelerator/constructs-aws-kms-put-key-policy:build
+
+@aws-accelerator/constructs-aws-guardduty-create-members:   dist/index.js  899.3kb
+
+> @aws-accelerator/constructs-aws-macie-enable-macie:build
+
+@aws-accelerator/constructs-aws-iam-create-service-linked-role: 
+@aws-accelerator/constructs-aws-iam-create-service-linked-role: ·[1G@aws-accelerator/constructs-aws-iam-create-service-linked-role: 
+@aws-accelerator/constructs-aws-iam-create-service-linked-role: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments: 
+@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments: ·[1G@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments: 
+@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: 
+@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/network-config.ts --type INetworkConfig -o lib/schemas/network-config.json
+
+> @aws-accelerator/constructs-aws-macie-put-export-config-classification:build
+
+@aws-accelerator/constructs-aws-iam-create-service-linked-role:   dist/index.js  551.6kb
+
+> @aws-accelerator/constructs-enable-opt-in-regions-status:build
+
+@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments:   dist/index.js  771.4kb
+@aws-accelerator/constructs-aws-events-revert-scp-changes:   dist/index.js      10.4mb ⚠️
+@aws-accelerator/constructs-aws-events-revert-scp-changes:   dist/index.js.map  35.2mb
+@aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata: 
+@aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata: ·[1G@aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata: 
+@aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-organizations-create-accounts:build
+
+
+> @aws-accelerator/constructs-aws-organizations-create-organizational-units:build
+
+@aws-accelerator/constructs-aws-macie-enable-macie: 
+@aws-accelerator/constructs-aws-macie-enable-macie: ·[1G@aws-accelerator/constructs-aws-macie-enable-macie: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-kms-put-key-policy: 
+@aws-accelerator/constructs-aws-kms-put-key-policy: ·[1G@aws-accelerator/constructs-aws-kms-put-key-policy: 
+@aws-accelerator/constructs-aws-kms-put-key-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-organizations-enable-aws-service-access:build
+
+@aws-accelerator/constructs-aws-macie-put-export-config-classification: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-create-accounts: 
+@aws-accelerator/constructs-aws-organizations-create-accounts: ·[1G@aws-accelerator/constructs-aws-organizations-create-accounts: 
+@aws-accelerator/constructs-aws-organizations-create-accounts: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-macie-enable-macie:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-organizations-create-accounts:   dist/index.js      666b 
+@aws-accelerator/constructs-aws-organizations-create-accounts:   dist/index.js.map  1.5kb
+
+> @aws-accelerator/constructs-aws-organizations-invite-account-to-organization:build
+
+
+> @aws-accelerator/constructs-aws-organizations-move-account:build
+
+@aws-accelerator/constructs-aws-kms-put-key-policy:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-macie-put-export-config-classification:   dist/index.js  591.5kb
+@aws-accelerator/constructs-enable-opt-in-regions-status: ·[1G$ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+
+> @aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization:build
+
+
+> @aws-accelerator/constructs-aws-ram-get-resource-share-item:build
+
+@aws-accelerator/constructs-aws-organizations-create-organizational-units: 
+@aws-accelerator/constructs-aws-organizations-create-organizational-units: ·[1G@aws-accelerator/constructs-aws-organizations-create-organizational-units: 
+@aws-accelerator/constructs-aws-organizations-create-organizational-units: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-enable-opt-in-regions-status:   dist/index.js      793.3kb
+@aws-accelerator/constructs-enable-opt-in-regions-status:   dist/index.js.map    3.1mb
+
+> @aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses:build
+
+@aws-accelerator/constructs-aws-organizations-enable-aws-service-access: 
+@aws-accelerator/constructs-aws-organizations-enable-aws-service-access: ·[1G@aws-accelerator/constructs-aws-organizations-enable-aws-service-access: 
+@aws-accelerator/constructs-aws-organizations-enable-aws-service-access: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-invite-account-to-organization: 
+@aws-accelerator/constructs-aws-organizations-invite-account-to-organization: ·[1G@aws-accelerator/constructs-aws-organizations-invite-account-to-organization: 
+@aws-accelerator/constructs-aws-organizations-invite-account-to-organization: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-create-organizational-units:   dist/index.js  10.2mb ⚠️
+@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization: 
+@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization: ·[1G@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization: 
+@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-route53-resolver-query-logging-config:build
+
+@aws-accelerator/constructs-aws-ram-get-resource-share-item: 
+@aws-accelerator/constructs-aws-ram-get-resource-share-item: ·[1G@aws-accelerator/constructs-aws-ram-get-resource-share-item: 
+@aws-accelerator/constructs-aws-ram-get-resource-share-item: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-move-account: 
+@aws-accelerator/constructs-aws-organizations-move-account: ·[1G@aws-accelerator/constructs-aws-organizations-move-account: 
+@aws-accelerator/constructs-aws-organizations-move-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-invite-account-to-organization:   dist/index.js  891.8kb
+
+> @aws-accelerator/constructs-aws-route53-associate-hosted-zones:build
+
+@aws-accelerator/constructs-aws-organizations-move-account:   dist/index.js  1.1mb ⚠️
+
+> @aws-accelerator/constructs-aws-s3-put-bucket-policy:build
+
+@aws-accelerator/constructs-aws-organizations-enable-aws-service-access:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-s3-put-bucket-replication:build
+
+@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses: 
+@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses: ·[1G@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses: 
+@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ram-get-resource-share-item:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-s3-validate-bucket-config:build
+
+
+> @aws-accelerator/constructs-aws-securityhub-create-members:build
+
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config: 
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config: ·[1G@aws-accelerator/constructs-aws-route53-resolver-query-logging-config: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-route53-associate-hosted-zones: 
+@aws-accelerator/constructs-aws-route53-associate-hosted-zones: ·[1G@aws-accelerator/constructs-aws-route53-associate-hosted-zones: 
+@aws-accelerator/constructs-aws-route53-associate-hosted-zones: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-securityhub-region-aggregation:build
+
+@aws-accelerator/constructs-aws-s3-put-bucket-replication: 
+@aws-accelerator/constructs-aws-s3-put-bucket-replication: ·[1G@aws-accelerator/constructs-aws-s3-put-bucket-replication: 
+@aws-accelerator/constructs-aws-s3-put-bucket-replication: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-put-bucket-policy: 
+@aws-accelerator/constructs-aws-s3-put-bucket-policy: ·[1G@aws-accelerator/constructs-aws-s3-put-bucket-policy: 
+@aws-accelerator/constructs-aws-s3-put-bucket-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-validate-bucket-config: 
+@aws-accelerator/constructs-aws-s3-validate-bucket-config: ·[1G@aws-accelerator/constructs-aws-s3-validate-bucket-config: 
+@aws-accelerator/constructs-aws-s3-validate-bucket-config: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id:build
+
+@aws-accelerator/constructs-aws-securityhub-create-members: 
+@aws-accelerator/constructs-aws-securityhub-create-members: ·[1G@aws-accelerator/constructs-aws-securityhub-create-members: 
+@aws-accelerator/constructs-aws-securityhub-create-members: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-put-bucket-replication:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-securityhub-create-members:   dist/index.js  895.7kb
+@aws-accelerator/constructs-aws-route53-associate-hosted-zones:   dist/index.js  12.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org:build
+
+@aws-accelerator/constructs-aws-s3-put-bucket-policy:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ssm-put-param-value:build
+
+
+> @aws-accelerator/constructs-aws-ssm-share-document:build
+
+@aws-accelerator/constructs-aws-s3-validate-bucket-config:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-securityhub-region-aggregation: 
+@aws-accelerator/constructs-aws-securityhub-region-aggregation: ·[1G@aws-accelerator/constructs-aws-securityhub-region-aggregation: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id:   dist/index.js  750.1kb
+@aws-accelerator/constructs-aws-securityhub-region-aggregation:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-ssm-share-document: 
+@aws-accelerator/constructs-aws-ssm-share-document: ·[1G@aws-accelerator/constructs-aws-ssm-share-document: 
+@aws-accelerator/constructs-aws-ssm-share-document: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org: 
+@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org: ·[1G@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org: 
+@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ssm-put-param-value: 
+@aws-accelerator/constructs-aws-ssm-put-param-value: ·[1G@aws-accelerator/constructs-aws-ssm-put-param-value: 
+@aws-accelerator/constructs-aws-ssm-put-param-value: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ssm-share-document:   dist/index.js  913.0kb
+@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org:   dist/index.js  753.7kb
+@aws-accelerator/constructs-aws-ssm-put-param-value:   dist/index.js  915.2kb
+
+> @aws-accelerator/constructs:build
+
+
+> @aws-accelerator/tools:build
+
+
+> @aws-accelerator/load-config-table:build
+
+
+> @aws-accelerator/lza-modules:build
+
+@aws-accelerator/tools: 
+@aws-accelerator/tools: ·[1G@aws-accelerator/tools: $ tsc
+@aws-accelerator/load-config-table: 
+@aws-accelerator/load-config-table: ·[1G@aws-accelerator/load-config-table: 
+@aws-accelerator/load-config-table: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lza-modules: 
+@aws-accelerator/lza-modules: ·[1G@aws-accelerator/lza-modules: 
+@aws-accelerator/lza-modules: $ tsc
+@aws-accelerator/constructs: 
+@aws-accelerator/constructs: ·[1G@aws-accelerator/constructs: 
+@aws-accelerator/constructs: $ tsc
+@aws-accelerator/load-config-table: ▲ [WARNING] The "??" operator here will always return the left operand [suspicious-nullish-coalescing]
+@aws-accelerator/load-config-table:     ../../../../config/validator/accounts-config-validator.ts:164:84:
+@aws-accelerator/load-config-table:       164 │ ......values.mandatoryAccounts, ...values.workloadAccounts] ?? []) {
+@aws-accelerator/load-config-table:           ╵                                                             ~~
+@aws-accelerator/load-config-table:   The left operand of the "??" operator here will never be null or undefined, so it will always be returned. This usually indicates a bug in your code:
+@aws-accelerator/load-config-table:     ../../../../config/validator/accounts-config-validator.ts:164:26:
+@aws-accelerator/load-config-table:       164 │ ...ccount of [...values.mandatoryAccounts, ...values.workloadAcco...
+@aws-accelerator/load-config-table:           ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@aws-accelerator/load-config-table: ▲ [WARNING] The "??" operator here will always return the left operand [suspicious-nullish-coalescing]
+@aws-accelerator/load-config-table:     ../../../../config/validator/network-config-validator/network-firewall-validator.ts:298:86:
+@aws-accelerator/load-config-table:       298 │ ...ibutes.sources ?? []), ...(attributes.destinations ?? [])] ?? [];
+@aws-accelerator/load-config-table:           ╵                                                               ~~
+@aws-accelerator/load-config-table:   The left operand of the "??" operator here will never be null or undefined, so it will always be returned. This usually indicates a bug in your code:
+@aws-accelerator/load-config-table:     ../../../../config/validator/network-config-validator/network-firewall-validator.ts:298:18:
+@aws-accelerator/load-config-table:       298 │ ...t cidrs = [...(attributes.sources ?? []), ...(attributes.desti...
+@aws-accelerator/load-config-table:           ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@aws-accelerator/load-config-table: ▲ [WARNING] The "??" operator here will always return the left operand [suspicious-nullish-coalescing]
+@aws-accelerator/load-config-table:     ../../../../config/validator/network-config-validator/network-firewall-validator.ts:349:99:
+@aws-accelerator/load-config-table:       349 │ ...estinationPorts ?? []), ...(attributes.sourcePorts ?? [])] ?? [];
+@aws-accelerator/load-config-table:           ╵                                                               ~~
+@aws-accelerator/load-config-table:   The left operand of the "??" operator here will never be null or undefined, so it will always be returned. This usually indicates a bug in your code:
+@aws-accelerator/load-config-table:     ../../../../config/validator/network-config-validator/network-firewall-validator.ts:349:23:
+@aws-accelerator/load-config-table:       349 │ ...tRanges = [...(attributes.destinationPorts ?? []), ...(attribu...
+@aws-accelerator/load-config-table:           ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@aws-accelerator/load-config-table: 3 warnings
+@aws-accelerator/load-config-table:   dist/index.js      34.8mb ⚠️
+@aws-accelerator/load-config-table:   dist/index.js.map  96.4mb
+
+> @aws-accelerator/accelerator:build
+
+@aws-accelerator/accelerator: 
+@aws-accelerator/accelerator: ·[1G@aws-accelerator/accelerator: $ tsc
+
+> @aws-accelerator/installer:build
+
+@aws-accelerator/installer: 
+@aws-accelerator/installer: ·[1G@aws-accelerator/installer: 
+@aws-accelerator/installer: $ tsc
+
+
+
+ Lerna (powered by Nx)   Successfully ran target build for 132 projects
+
+
+Done in 197.51s.
+
+[Container] 2025/01/19 16:05:17.789945 Running command yarn validate-config $CODEBUILD_SRC_DIR_Config
+yarn run v1.22.22
+$ ts-node ./packages/@aws-accelerator/accelerator/lib/config-validator.ts /codebuild/output/src2945/src/s3/01
+2025-01-19 16:05:19.461 | info | replacements-config | Loading replacements config substitution values
+2025-01-19 16:05:19.567 | info | config-validator | Config source directory -  /codebuild/output/src2945/src/s3/01
+2025-01-19 16:05:19.569 | info | replacements-config | Loading replacements config substitution values
+2025-01-19 16:05:19.743 | info | replacements-config | Loading replacements config substitution values
+2025-01-19 16:05:19.745 | info | replacements-config | Loading replacements config substitution values
+2025-01-19 16:05:20.114 | info | accounts-config-validator | accounts-config.yaml file validation started
+2025-01-19 16:05:20.115 | info | global-config-validator | global-config.yaml file validation started
+2025-01-19 16:05:20.117 | info | iam-config-validator | iam-config.yaml file validation started
+2025-01-19 16:05:20.119 | info | network-config-validator | network-config.yaml file validation started
+2025-01-19 16:05:20.122 | info | organization-config-validator | organization-config.yaml file validation started
+2025-01-19 16:05:20.123 | info | security-config-validator | security-config.yaml file validation started
+2025-01-19 16:05:20.125 | info | config-validator | Config file validation successful.
+Done in 2.21s.
+
+[Container] 2025/01/19 16:05:20.188387 Phase complete: BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:05:20.188406 Phase context status code:  Message: 
+[Container] 2025/01/19 16:05:20.238230 Entering phase POST_BUILD
+[Container] 2025/01/19 16:05:20.240769 Phase complete: POST_BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:05:20.240783 Phase context status code:  Message: 
+[Container] 2025/01/19 16:05:20.327134 Expanding base directory path: .
+[Container] 2025/01/19 16:05:20.328861 Assembling file list
+[Container] 2025/01/19 16:05:20.328878 Expanding .
+[Container] 2025/01/19 16:06:03.345309 Set report auto-discover timeout to 5 seconds
+[Container] 2025/01/19 16:06:03.345355 Expanding base directory path:  .
+[Container] 2025/01/19 16:06:03.347120 Assembling file list
+[Container] 2025/01/19 16:06:03.347129 Expanding .
+[Container] 2025/01/19 16:06:03.348772 Expanding file paths for base directory .
+[Container] 2025/01/19 16:06:03.348784 Assembling file list
+[Container] 2025/01/19 16:06:03.348788 Expanding **/*
+[Container] 2025/01/19 16:06:03.650311 Found 7 file(s)
+[Container] 2025/01/19 16:06:03.650361 Report auto-discover file discovery took 0.305051 seconds
+[Container] 2025/01/19 16:06:03.651023 Phase complete: UPLOAD_ARTIFACTS State: SUCCEEDED
+[Container] 2025/01/19 16:06:03.651039 Phase context status code:  Message: 

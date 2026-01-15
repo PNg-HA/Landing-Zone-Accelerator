@@ -1,0 +1,673 @@
+[Container] 2025/01/19 16:06:44.080219 Running on CodeBuild On-demand
+[Container] 2025/01/19 16:06:44.080232 Waiting for agent ping
+[Container] 2025/01/19 16:06:44.181237 Waiting for DOWNLOAD_SOURCE
+[Container] 2025/01/19 16:07:00.477060 Phase is DOWNLOAD_SOURCE
+[Container] 2025/01/19 16:07:00.920725 CODEBUILD_SRC_DIR=/codebuild/output/src3728/src/s3/00
+[Container] 2025/01/19 16:07:00.920827 CODEBUILD_SRC_DIR_Config=/codebuild/output/src3728/src/s3/01
+[Container] 2025/01/19 16:07:00.921477 YAML location is /codebuild/readonly/buildspec.yml
+[Container] 2025/01/19 16:07:00.921713 No commands found for phase name: install
+[Container] 2025/01/19 16:07:00.923381 Setting HTTP client timeout to higher timeout for S3 source
+[Container] 2025/01/19 16:07:00.923440 Processing environment variables
+[Container] 2025/01/19 16:07:00.981134 Selecting 'nodejs' runtime version '18' based on manual selections...
+[Container] 2025/01/19 16:07:01.277021 Moving to directory /codebuild/output/src3728/src/s3/00
+[Container] 2025/01/19 16:07:01.279521 Unable to initialize cache download: no paths specified to be cached
+[Container] 2025/01/19 16:07:01.279565 Configuring ssm agent with target id: codebuild:aa5a0144-7187-4f33-974b-c97b3e96f8c6
+[Container] 2025/01/19 16:07:01.279825 Successfully updated ssm agent configuration
+[Container] 2025/01/19 16:07:01.280082 Registering with agent
+[Container] 2025/01/19 16:07:01.317895 Phases found in YAML: 3
+[Container] 2025/01/19 16:07:01.317910  INSTALL: 0 commands
+[Container] 2025/01/19 16:07:01.317913  PRE_BUILD: 1 commands
+[Container] 2025/01/19 16:07:01.317917  BUILD: 8 commands
+[Container] 2025/01/19 16:07:01.318153 Phase complete: DOWNLOAD_SOURCE State: SUCCEEDED
+[Container] 2025/01/19 16:07:01.318171 Phase context status code:  Message: 
+[Container] 2025/01/19 16:07:01.388217 Entering phase INSTALL
+[Container] 2025/01/19 16:07:01.476760 Phase complete: INSTALL State: SUCCEEDED
+[Container] 2025/01/19 16:07:01.476778 Phase context status code:  Message: 
+[Container] 2025/01/19 16:07:01.512285 Entering phase PRE_BUILD
+[Container] 2025/01/19 16:07:01.513094 Running command export WORK_DIR=source/packages/@aws-accelerator/accelerator
+               export ARCHIVE_NAME="${ACCELERATOR_STAGE}.tgz"
+               export DIFFS_DIR="s3://aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Diffs"
+               export STAGE_ARTIFACT=$(echo "$ACCELERATOR_STAGE" | sed 's/-/ /g' | awk '{for (i=1; i<=NF; ++i) $i=toupper(substr($i,1,1))tolower(substr($i,2))}1' | sed 's/ /_/g')
+              
+
+[Container] 2025/01/19 16:07:01.597069 Phase complete: PRE_BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:07:01.597085 Phase context status code:  Message: 
+[Container] 2025/01/19 16:07:01.632382 Entering phase BUILD
+[Container] 2025/01/19 16:07:01.633135 Running command env
+PYTHON_312_VERSION=3.12.4
+ACCELERATOR_SSM_PARAM_NAME_PREFIX=/accelerator
+MAVEN_OPTS=-Dmaven.wagon.httpconnectionManager.maxPerRoute=2
+CODEBUILD_LAST_EXIT=0
+CODEBUILD_START_TIME=1737302799161
+NODE_20_VERSION=20.14.0
+PHP_BUILD_EXTRA_MAKE_ARGUMENTS=-j4
+ACCELERATOR_QUALIFIER=aws-accelerator
+CODEBUILD_BMR_URL=https://CODEBUILD_AGENT:3000
+JRE_8_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
+LOG_LEVEL=error
+CODEBUILD_SOURCE_VERSION=arn:aws:s3:::aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Build/TenKgvM
+NODE_22_VERSION=22.2.0
+JDK_17_HOME=/usr/lib/jvm/java-17-amazon-corretto
+CODEBUILD_AGENT_ENDPOINT=http://127.0.0.1:7831
+HOSTNAME=de2314b5c6dd
+CODEBUILD_KMS_KEY_ID=arn:aws:kms:us-east-1:614886374079:key/f6fa004d-0192-4913-899b-5e1f2f70af44
+CODEBUILD_BUILD_ID=AWSAccelerator-ToolkitProject:aa5a0144-7187-4f33-974b-c97b3e96f8c6
+PIPELINE_ACCOUNT_ID=614886374079
+PYTHON_PIP_VERSION=24.0
+JRE_11_HOME=/usr/lib/jvm/java-11-amazon-corretto
+ACCELERATOR_SKIP_PREREQUISITES=true
+WORK_DIR=source/packages/@aws-accelerator/accelerator
+PHP_BUILD_CONFIGURE_OPTS=--with-curl --with-password-argon2 --with-pdo-pgsql --with-libedit
+JRE_21_HOME=/usr/lib/jvm/java-21-amazon-corretto
+HOME=/root
+OLDPWD=/codebuild/readonly
+STAGE_ARTIFACT=Prepare
+JRE_HOME=/usr/lib/jvm/java-17-amazon-corretto
+CODEBUILD_GOPATH=/codebuild/output/src3728
+CODEBUILD_CI=true
+NODE_18_VERSION=18.20.3
+GOENV_DISABLE_GOPATH=1
+CODEBUILD_BUILD_NUMBER=1
+CODEBUILD_BUILD_SUCCEEDING=1
+NODE_OPTIONS=--max_old_space_size=12288 --no-warnings
+CODEBUILD_BUILD_ARN=arn:aws:codebuild:us-east-1:614886374079:build/AWSAccelerator-ToolkitProject:aa5a0144-7187-4f33-974b-c97b3e96f8c6
+AWS_CONTAINER_CREDENTIALS_RELATIVE_URI=/v2/credentials/3c165744-69a7-44ca-a83e-a45ed836d6c5
+LC_CTYPE=C.UTF-8
+AWS_EXECUTION_ENV=AWS_ECS_EC2
+JRE_17_HOME=/usr/lib/jvm/java-17-amazon-corretto
+ACCELERATOR_STAGE=prepare
+CODEBUILD_ACTION_RUNNER_URL=https://codefactory-us-east-1-prod-default-build-agent-executor.s3.us-east-1.amazonaws.com/cawsrunner.zip
+RUBY_BUILD_SRC_DIR=/usr/local/rbenv/plugins/ruby-build
+CODEPIPELINE_EXECUTION_ID=7cf40c3f-567c-47a4-9a15-6451f6638281
+ACCELERATOR_BUCKET_NAME_PREFIX=aws-accelerator
+CODEBUILD_INITIATOR=codepipeline/AWSAccelerator-Pipeline
+DOTNET_6_SDK_VERSION=6.0.423
+ECS_AGENT_URI=http://169.254.170.2/api/000648d7-87c1-46f3-8b40-711531104135
+CODEBUILD_SOURCE_REPO_URL_Config=arn:aws:s3:::aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Config/h3JHtT9.zip
+DOTNET_6_GLOBAL_JSON_SDK_VERSION=6.0.0
+ACCELERATOR_DATABASE_NAME_PREFIX=aws-accelerator
+DOTNET_8_SDK_VERSION=8.0.301
+ACCELERATOR_SNS_TOPIC_NAME_PREFIX=aws-accelerator
+DIFFS_DIR=s3://aws-accelerator-pipeline-614886374079-us-east-1/AWSAccelerator-Pipel/Diffs
+AWS_DEFAULT_REGION=us-east-1
+DOTNET_8_GLOBAL_JSON_SDK_VERSION=8.0.0
+INSTALLER_STACK_NAME=AWSAccelerator-InstallerStack
+RUBY_31_VERSION=3.1.6
+ECS_CONTAINER_METADATA_URI_V4=http://169.254.170.2/v4/000648d7-87c1-46f3-8b40-711531104135
+RUBY_32_VERSION=3.2.4
+PHP_82_VERSION=8.2.20
+ECS_CONTAINER_METADATA_URI=http://169.254.170.2/v3/000648d7-87c1-46f3-8b40-711531104135
+DOTNET_ROOT=/root/.dotnet
+RUBY_33_VERSION=3.3.2
+PHP_83_VERSION=8.3.8
+CODEBUILD_SRC_DIR_Config=/codebuild/output/src3728/src/s3/01
+CODEBUILD_EXECUTION_ROLE_BUILD=
+ENABLE_DIAGNOSTICS_PACK=Yes
+ACCELERATOR_SECRET_NAME_PREFIX=/accelerator
+CONFIG_REPOSITORY_LOCATION=s3
+PATH=/usr/local/bin/sbt/bin:/root/.goenv/shims:/root/.goenv/bin:/go/bin:/root/.phpenv/shims:/root/.phpenv/bin:/root/.pyenv/shims:/root/.pyenv/bin:/root/.rbenv/shims:/usr/local/rbenv/bin:/usr/local/rbenv/shims:/root/.dotnet/:/root/.dotnet/tools/:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/tools:/codebuild/user/bin
+CODEBUILD_PROJECT_ARN=arn:aws:codebuild:us-east-1:614886374079:project/AWSAccelerator-ToolkitProject
+CODEBUILD_LOG_PATH=aa5a0144-7187-4f33-974b-c97b3e96f8c6
+PYYAML_VERSION=5.4.1
+CDK_OPTIONS=deploy --stage prepare
+CODEBUILD_BUILD_IMAGE=aws/codebuild/standard:7.0
+ACCELERATOR_PREFIX=AWSAccelerator
+PYTHON_CONFIGURE_OPTS=--enable-shared --enable-loadable-sqlite-extensions
+GOPATH=/go:/codebuild/output/src3728
+ARCHIVE_NAME=prepare.tgz
+CODEBUILD_BUILD_URL=https://us-east-1.console.aws.amazon.com/codebuild/home?region=us-east-1#/builds/AWSAccelerator-ToolkitProject:aa5a0144-7187-4f33-974b-c97b3e96f8c6/view/new
+AWS_REGION=us-east-1
+JAVA_8_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
+CODEBUILD_SRC_DIR=/codebuild/output/src3728/src/s3/00
+ACCELERATOR_ENABLE_APPROVAL_STAGE=Yes
+CODEBUILD_PROJECT_UUID=abcb1b43-9e68-444b-a124-dff757cedd5c
+CDK_NEW_BOOTSTRAP=1
+CODEBUILD_AUTH_TOKEN=b9a5061d-8640-490e-be7a-d61464c9dded
+CODEBUILD_CONTAINER_NAME=default
+ACCELERATOR_KMS_ALIAS_PREFIX=alias/accelerator
+JAVA_11_HOME=/usr/lib/jvm/java-11-amazon-corretto
+ACCELERATOR_PERMISSION_BOUNDARY=
+JAVA_21_HOME=/usr/lib/jvm/java-21-amazon-corretto
+ACCELERATOR_REPO_NAME_PREFIX=aws-accelerator
+CDK_METHOD=direct
+JDK_8_HOME=/usr/lib/jvm/java-1.8.0-amazon-corretto
+JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
+PWD=/codebuild/output/src3728/src/s3/00
+ACCELERATOR_TRAIL_LOG_NAME_PREFIX=aws-accelerator
+CODEBUILD_FE_REPORT_ENDPOINT=https://codebuild.us-east-1.amazonaws.com/
+GOLANG_20_VERSION=1.20.14
+PYTHON_39_VERSION=3.9.19
+GOLANG_21_VERSION=1.21.11
+JDK_11_HOME=/usr/lib/jvm/java-11-amazon-corretto
+CONFIG_COMMIT_ID=Rpmqkoi4jo9yY2y_ESRUvC8vtf4KV_dT
+RBENV_SRC_DIR=/usr/local/rbenv
+PYTHON_310_VERSION=3.10.14
+GOLANG_22_VERSION=1.22.4
+JAVA_17_HOME=/usr/lib/jvm/java-17-amazon-corretto
+JDK_21_HOME=/usr/lib/jvm/java-21-amazon-corretto
+NUGET_XMLDOC_MODE=skip
+PYTHON_311_VERSION=3.11.9
+JDK_HOME=/usr/lib/jvm/java-17-amazon-corretto
+
+[Container] 2025/01/19 16:07:01.644262 Running command cd $WORK_DIR
+
+[Container] 2025/01/19 16:07:01.653074 Running command if [ "prepare" = "${ACCELERATOR_STAGE}" ]; then set -e && LOG_LEVEL=info yarn run ts-node ../lza-modules/bin/runner.ts --module control-tower --partition aws --use-existing-role No --config-dir $CODEBUILD_SRC_DIR_Config && if [ -z "${ACCELERATOR_NO_ORG_MODULE}" ]; then LOG_LEVEL=info yarn run ts-node ../lza-modules/bin/runner.ts --module aws-organizations --partition  aws --use-existing-role No --config-dir $CODEBUILD_SRC_DIR_Config; else echo "Module aws-organizations execution skipped by environment settings."; fi ; fi
+yarn run v1.22.22
+$ /codebuild/output/src3728/src/s3/00/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node ../lza-modules/bin/runner.ts --module control-tower --partition aws --use-existing-role No --config-dir /codebuild/output/src3728/src/s3/01
+2025-01-19 16:07:03.677 | info | organization | AWS Organizations already configured
+2025-01-19 16:07:04.530 | info | iam-role | Creating AWS Control Tower Landing Zone role AWSControlTowerAdmin.
+2025-01-19 16:07:04.783 | info | iam-role | AWS Control Tower Landing Zone role AWSControlTowerAdmin created successfully.
+2025-01-19 16:07:04.784 | info | iam-role | Creating AWS Control Tower Landing Zone role AWSControlTowerCloudTrailRole.
+2025-01-19 16:07:04.912 | info | iam-role | AWS Control Tower Landing Zone role AWSControlTowerCloudTrailRole created successfully.
+2025-01-19 16:07:04.912 | info | iam-role | Creating AWS Control Tower Landing Zone role AWSControlTowerStackSetRole.
+2025-01-19 16:07:05.037 | info | iam-role | AWS Control Tower Landing Zone role AWSControlTowerStackSetRole created successfully.
+2025-01-19 16:07:05.037 | info | iam-role | Creating AWS Control Tower Landing Zone role AWSControlTowerConfigAggregatorRoleForOrganizations.
+2025-01-19 16:07:05.202 | info | iam-role | AWS Control Tower Landing Zone role AWSControlTowerConfigAggregatorRoleForOrganizations created successfully.
+2025-01-19 16:07:05.202 | info | index | Created AWS Control Tower roles, sleeping for 5 minutes for role creations to complete.
+2025-01-19 16:12:05.879 | info | shared-account | Shared account LogArchive creation started, request id is car-76c98259321e4d7d9a44795b8685abaa.
+2025-01-19 16:12:05.880 | warn | shared-account | Shared account LogArchive creation is currently in IN_PROGRESS.state. After 1 minutes delay, the status will be rechecked.
+2025-01-19 16:13:05.996 | info | shared-account | Shared account LogArchive creation completed successfully.
+2025-01-19 16:13:06.593 | info | shared-account | Shared account Audit creation started, request id is car-b175d738987f4003834e547ca96b2f99.
+2025-01-19 16:13:06.593 | warn | shared-account | Shared account Audit creation is currently in IN_PROGRESS.state. After 1 minutes delay, the status will be rechecked.
+2025-01-19 16:14:06.693 | info | shared-account | Shared account Audit creation completed successfully.
+2025-01-19 16:14:06.719 | info | kms-key | AWS Control Tower Landing Zone encryption key creation started
+2025-01-19 16:14:06.871 | info | kms-key | AWS Control Tower Landing Zone encryption key creation completed, key arn is arn:aws:kms:us-east-1:614886374079:key/d6927e7c-86f0-4e82-89cf-d08f52040f03
+2025-01-19 16:14:06.928 | info | kms-key | AWS Control Tower Landing Zone encryption key creation completed successfully. Key arn is arn:aws:kms:us-east-1:614886374079:key/d6927e7c-86f0-4e82-89cf-d08f52040f03
+2025-01-19 16:14:10.837 | info | index | The Landing Zone deployment operation successfully started, operation identifier is - 587438fb-9cbc-41e9-a2f4-82599eff9561
+2025-01-19 16:14:11.129 | info | index | The AWS Control Tower Landing Zone operation with identifier 587438fb-9cbc-41e9-a2f4-82599eff9561 is currently in IN_PROGRESS state. After 5 minutes delay, the status will be rechecked.
+2025-01-19 16:19:11.482 | info | index | The AWS Control Tower Landing Zone operation with identifier 587438fb-9cbc-41e9-a2f4-82599eff9561 is currently in IN_PROGRESS state. After 5 minutes delay, the status will be rechecked.
+2025-01-19 16:24:11.829 | info | index | The AWS Control Tower Landing Zone operation with identifier 587438fb-9cbc-41e9-a2f4-82599eff9561 is currently in IN_PROGRESS state. After 5 minutes delay, the status will be rechecked.
+2025-01-19 16:29:12.184 | info | index | The AWS Control Tower Landing Zone operation with identifier 587438fb-9cbc-41e9-a2f4-82599eff9561 is currently in IN_PROGRESS state. After 5 minutes delay, the status will be rechecked.
+2025-01-19 16:34:12.510 | info | index | The AWS Control Tower Landing Zone operation with identifier 587438fb-9cbc-41e9-a2f4-82599eff9561 is currently in IN_PROGRESS state. After 5 minutes delay, the status will be rechecked.
+2025-01-19 16:39:13.002 | info | runner | Module - control-tower The Landing Zone deployed successfully.
+Done in 1931.11s.
+yarn run v1.22.22
+$ /codebuild/output/src3728/src/s3/00/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node ../lza-modules/bin/runner.ts --module aws-organizations --partition aws --use-existing-role No --config-dir /codebuild/output/src3728/src/s3/01
+2025-01-19 16:39:16.724 | info | index | The organization unit "Infrastructure" already exists in AWS Organizations, create organizational operation skipped.
+2025-01-19 16:39:17.532 | info | index | The organizational unit "Infrastructure" baseline status is "SUCCEEDED", update baseline skipped.
+2025-01-19 16:39:17.532 | info | index | No accounts found for organizational unit "Infrastructure" to be invited to the AWS Organizations.
+2025-01-19 16:39:17.532 | info | runner | Module "aws-organizations" completed with following status.
+ 
+Done in 4.36s.
+
+[Container] 2025/01/19 16:39:17.563447 Running command if [ "prepare" = "${ACCELERATOR_STAGE}" ]; then set -e && yarn run ts-node  ./lib/prerequisites.ts --config-dir $CODEBUILD_SRC_DIR_Config --partition aws --minimal; fi
+yarn run v1.22.22
+$ /codebuild/output/src3728/src/s3/00/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node ./lib/prerequisites.ts --config-dir /codebuild/output/src3728/src/s3/01 --partition aws --minimal
+Done in 0.90s.
+
+[Container] 2025/01/19 16:39:18.649317 Running command export FULL_SYNTH="true"
+
+[Container] 2025/01/19 16:39:18.653572 Running command if [ $ASEA_MAPPING_BUCKET ]; then aws s3api head-object --bucket $ASEA_MAPPING_BUCKET --key $ASEA_MAPPING_FILE >/dev/null 2>&1 || export FULL_SYNTH="false"; fi;
+
+[Container] 2025/01/19 16:39:18.657701 Running command if [ "${CDK_OPTIONS}" = "bootstrap" ]; then
+                  if [ $FULL_SYNTH = "true" ]; then 
+                    set -e && yarn run ts-node --transpile-only cdk.ts synth --stage $ACCELERATOR_STAGE --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws;
+                  fi
+                  if [ "${ACCELERATOR_STAGE}" = "bootstrap" ]; then
+                    yarn run ts-node --transpile-only cdk.ts synth --stage $ACCELERATOR_STAGE --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws;
+                    yarn run ts-node --transpile-only cdk.ts $CDK_OPTIONS --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws --app cdk.out;
+                  fi
+                  if [ $FULL_SYNTH = "true" ]; then
+                    set -e && tar -czf cf_$ARCHIVE_NAME -C cdk.out .;
+                  else
+                    touch full-synth-false.txt;
+                  fi
+                  if [ "${ACCELERATOR_ENABLE_APPROVAL_STAGE}" = "Yes" ] && [ "$ACCELERATOR_STAGE" != "bootstrap" ]; then
+                    set -e && yarn run ts-node --transpile-only cdk.ts diff --stage $ACCELERATOR_STAGE --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws --app cdk.out;
+                    tar -czf diff_cdk_out_$ARCHIVE_NAME -C cdk.out .
+                    find cdk.out -type f -name "*.diff" -print0 | tar --transform='s|.*/||' -czf diff_$ARCHIVE_NAME --null -T -
+                    aws s3 cp diff_$ARCHIVE_NAME $DIFFS_DIR/$CODEPIPELINE_EXECUTION_ID/
+                  fi
+               else
+                eval ARTIFACTS='$'CODEBUILD_SRC_DIR_$STAGE_ARTIFACT
+                if [ -f "${ARTIFACTS}/cf_${ARCHIVE_NAME}" ]; then
+                     mkdir -p cdk.out
+                     tar -xzf $ARTIFACTS/cf_$ARCHIVE_NAME -C cdk.out;
+                 else
+                    set -e && yarn run ts-node --transpile-only cdk.ts synth --stage $ACCELERATOR_STAGE --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws;
+                 fi
+                 set -e && yarn run ts-node --transpile-only cdk.ts $CDK_OPTIONS --require-approval never --config-dir $CODEBUILD_SRC_DIR_Config --partition aws --app cdk.out;
+               fi
+yarn run v1.22.22
+$ /codebuild/output/src3728/src/s3/00/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node --transpile-only cdk.ts synth --stage prepare --require-approval never --config-dir /codebuild/output/src3728/src/s3/01 --partition aws
+Done in 8.31s.
+yarn run v1.22.22
+$ /codebuild/output/src3728/src/s3/00/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node --transpile-only cdk.ts deploy --stage prepare --require-approval never --config-dir /codebuild/output/src3728/src/s3/01 --partition aws --app cdk.out
+
+✨  Synthesis time: 0.04s
+
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building d843bdfe42eeb3864684a7e876718d9e318f89457a0e7e8bd35feaa167c1a8ea:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built d843bdfe42eeb3864684a7e876718d9e318f89457a0e7e8bd35feaa167c1a8ea:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing d843bdfe42eeb3864684a7e876718d9e318f89457a0e7e8bd35feaa167c1a8ea:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building ab8324253824e74118efbaa46fd405c3248885ba67b81b498d8bf5de2b804cd5:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built ab8324253824e74118efbaa46fd405c3248885ba67b81b498d8bf5de2b804cd5:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing ab8324253824e74118efbaa46fd405c3248885ba67b81b498d8bf5de2b804cd5:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building 778f231425f7d765d3e9c28f8c54ba3df4d5b6002ac3560e3efd632da27f7939:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built 778f231425f7d765d3e9c28f8c54ba3df4d5b6002ac3560e3efd632da27f7939:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing 778f231425f7d765d3e9c28f8c54ba3df4d5b6002ac3560e3efd632da27f7939:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building a5779c2272ee36cadb7483c1c4b019f527da1de9857ba1b5ddd3ef32ff62d481:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built a5779c2272ee36cadb7483c1c4b019f527da1de9857ba1b5ddd3ef32ff62d481:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing a5779c2272ee36cadb7483c1c4b019f527da1de9857ba1b5ddd3ef32ff62d481:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building 061a0302aab8c356ece10a244470cbf0725343418ea9930c9b36ab7a4244a501:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built 061a0302aab8c356ece10a244470cbf0725343418ea9930c9b36ab7a4244a501:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing 061a0302aab8c356ece10a244470cbf0725343418ea9930c9b36ab7a4244a501:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building 4f85e40d638c2804f065f15cf4693db9fc3347ad0e03490653f79775546f0102:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built 4f85e40d638c2804f065f15cf4693db9fc3347ad0e03490653f79775546f0102:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing 4f85e40d638c2804f065f15cf4693db9fc3347ad0e03490653f79775546f0102:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building 4dc48ffba382f93077a1e6824599bbd4ceb6f91eb3d9442eca3b85bdb1a20b1e:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built 4dc48ffba382f93077a1e6824599bbd4ceb6f91eb3d9442eca3b85bdb1a20b1e:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing 4dc48ffba382f93077a1e6824599bbd4ceb6f91eb3d9442eca3b85bdb1a20b1e:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building 40883e8770ee9d6ffc616d08e5d6175f1310ee595b34239458130271adaeee62:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built 40883e8770ee9d6ffc616d08e5d6175f1310ee595b34239458130271adaeee62:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing 40883e8770ee9d6ffc616d08e5d6175f1310ee595b34239458130271adaeee62:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building aa7d6b9e3fa4229cf38ad0a0307b90ce85acf35d4d56fd62565231451c3ea7b4:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built aa7d6b9e3fa4229cf38ad0a0307b90ce85acf35d4d56fd62565231451c3ea7b4:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building 99e26050bd24085c2c16f4fa74f9aa02077b774f6c46f5f72e114dec54a93e5f:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built 99e26050bd24085c2c16f4fa74f9aa02077b774f6c46f5f72e114dec54a93e5f:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building b5c4e9e728d2de260ae55879a681ec2133a784018cf7746b11c47e4a47043f2a:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built b5c4e9e728d2de260ae55879a681ec2133a784018cf7746b11c47e4a47043f2a:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building e7dc55ac5abd16efea0e4b2fae06512f5a52fdc2badb243bf4583e3da2c65d9c:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built e7dc55ac5abd16efea0e4b2fae06512f5a52fdc2badb243bf4583e3da2c65d9c:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building 545366ef6b7a8916b77d482ce6c81cba07f1283b22b6370fe2eea6132539c9c5:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built 545366ef6b7a8916b77d482ce6c81cba07f1283b22b6370fe2eea6132539c9c5:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building e20c91d72330ce488ede04e79d53c5d28f1d89e2b2eaf850cc39a7dc4eb3e400:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built e20c91d72330ce488ede04e79d53c5d28f1d89e2b2eaf850cc39a7dc4eb3e400:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Building 995ea4dd2e8d36222c89f2fb356411b675b25bd7d46848cb6aeb7fba4f605ff1:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Built 995ea4dd2e8d36222c89f2fb356411b675b25bd7d46848cb6aeb7fba4f605ff1:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published 40883e8770ee9d6ffc616d08e5d6175f1310ee595b34239458130271adaeee62:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing aa7d6b9e3fa4229cf38ad0a0307b90ce85acf35d4d56fd62565231451c3ea7b4:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published ab8324253824e74118efbaa46fd405c3248885ba67b81b498d8bf5de2b804cd5:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing 99e26050bd24085c2c16f4fa74f9aa02077b774f6c46f5f72e114dec54a93e5f:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published d843bdfe42eeb3864684a7e876718d9e318f89457a0e7e8bd35feaa167c1a8ea:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing b5c4e9e728d2de260ae55879a681ec2133a784018cf7746b11c47e4a47043f2a:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published 4dc48ffba382f93077a1e6824599bbd4ceb6f91eb3d9442eca3b85bdb1a20b1e:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing e7dc55ac5abd16efea0e4b2fae06512f5a52fdc2badb243bf4583e3da2c65d9c:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published 061a0302aab8c356ece10a244470cbf0725343418ea9930c9b36ab7a4244a501:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing 545366ef6b7a8916b77d482ce6c81cba07f1283b22b6370fe2eea6132539c9c5:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published b5c4e9e728d2de260ae55879a681ec2133a784018cf7746b11c47e4a47043f2a:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing e20c91d72330ce488ede04e79d53c5d28f1d89e2b2eaf850cc39a7dc4eb3e400:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published 99e26050bd24085c2c16f4fa74f9aa02077b774f6c46f5f72e114dec54a93e5f:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  start: Publishing 995ea4dd2e8d36222c89f2fb356411b675b25bd7d46848cb6aeb7fba4f605ff1:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published 545366ef6b7a8916b77d482ce6c81cba07f1283b22b6370fe2eea6132539c9c5:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published e7dc55ac5abd16efea0e4b2fae06512f5a52fdc2badb243bf4583e3da2c65d9c:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published a5779c2272ee36cadb7483c1c4b019f527da1de9857ba1b5ddd3ef32ff62d481:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published 995ea4dd2e8d36222c89f2fb356411b675b25bd7d46848cb6aeb7fba4f605ff1:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published e20c91d72330ce488ede04e79d53c5d28f1d89e2b2eaf850cc39a7dc4eb3e400:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published aa7d6b9e3fa4229cf38ad0a0307b90ce85acf35d4d56fd62565231451c3ea7b4:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published 4f85e40d638c2804f065f15cf4693db9fc3347ad0e03490653f79775546f0102:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1:  success: Published 778f231425f7d765d3e9c28f8c54ba3df4d5b6002ac3560e3efd632da27f7939:614886374079-us-east-1
+AWSAccelerator-PrepareStack-614886374079-us-east-1: deploying... [1/1]
+AWSAccelerator-PrepareStack-614886374079-us-east-1: creating CloudFormation changeset...
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorControlTowerDriftParameter (AcceleratorControlTowerDriftParameter217B3055) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:32 PM | REVIEW_IN_PROGRESS   | AWS::CloudFormation::Stack                         | AWSAccelerator-PrepareStack-614886374079-us-east-1 User Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:43 PM | CREATE_IN_PROGRESS   | AWS::CloudFormation::Stack                         | AWSAccelerator-PrepareStack-614886374079-us-east-1 User Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | ValidateEnvironmentConfig/ValidateEnvironmentFunction/ServiceRole (ValidateEnvironmentConfigValidateEnvironmentFunctionServiceRole09865D4C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent/ServiceRole (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEventServiceRole675155BD) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | AcceleratorMoveAccountRole (AcceleratorMoveAccountRoleA64BDF6C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | Custom::GetPortfolioIdCustomResourceProvider/Role (CustomGetPortfolioIdCustomResourceProviderRole698D24D6) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::KMS::Key                                      | ManagementKey (ManagementKey0813A4D9) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorControlTowerDriftMessageParameter (AcceleratorControlTowerDriftMessageParameter153D37CE) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::KMS::Key                                      | AcceleratorManagementCloudWatchKey (AcceleratorManagementCloudWatchKeyE630915F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | ControlTowerNotificationsFunction/ServiceRole (ControlTowerNotificationsFunctionServiceRoleB3D23260) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | Parameter (Parameter9E1B4FBA) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | SsmParamAcceleratorVersion (SsmParamAcceleratorVersionFF83282D) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::KMS::Key                                      | AcceleratorManagementLambdaKey (AcceleratorManagementLambdaKeyEA4C7DBE) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | ControlTowerOuEventsFunction/ServiceRole (ControlTowerOuEventsFunctionServiceRoleBC29C0C5) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | SsmParamStackId (SsmParamStackId521A78D3) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | ValidateEnvironmentConfig/ValidateEnvironmentFunction/ServiceRole (ValidateEnvironmentConfigValidateEnvironmentFunctionServiceRole09865D4C) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | ControlTowerNotificationsFunction/ServiceRole (ControlTowerNotificationsFunctionServiceRoleB3D23260) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorControlTowerDriftMessageParameter (AcceleratorControlTowerDriftMessageParameter153D37CE) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | Custom::GetPortfolioIdCustomResourceProvider/Role (CustomGetPortfolioIdCustomResourceProviderRole698D24D6) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::KMS::Key                                      | AcceleratorManagementCloudWatchKey (AcceleratorManagementCloudWatchKeyE630915F) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:48 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | SsmParamStackId (SsmParamStackId521A78D3) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::KMS::Key                                      | AcceleratorManagementLambdaKey (AcceleratorManagementLambdaKeyEA4C7DBE) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent/ServiceRole (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEventServiceRole675155BD) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | ControlTowerOuEventsFunction/ServiceRole (ControlTowerOuEventsFunctionServiceRoleBC29C0C5) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | Parameter (Parameter9E1B4FBA) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::KMS::Key                                      | ManagementKey (ManagementKey0813A4D9) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | AcceleratorMoveAccountRole (AcceleratorMoveAccountRoleA64BDF6C) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | SsmParamAcceleratorVersion (SsmParamAcceleratorVersionFF83282D) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   0/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorControlTowerDriftParameter (AcceleratorControlTowerDriftParameter217B3055) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   1/106 | 4:39:49 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | AcceleratorControlTowerDriftMessageParameter (AcceleratorControlTowerDriftMessageParameter153D37CE) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   2/106 | 4:39:49 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | SsmParamStackId (SsmParamStackId521A78D3) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   2/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::KMS::Key                                      | AcceleratorManagementCloudWatchKey (AcceleratorManagementCloudWatchKeyE630915F) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   3/106 | 4:39:49 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | Parameter (Parameter9E1B4FBA) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   4/106 | 4:39:49 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | SsmParamAcceleratorVersion (SsmParamAcceleratorVersionFF83282D) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   4/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::KMS::Key                                      | AcceleratorManagementLambdaKey (AcceleratorManagementLambdaKeyEA4C7DBE) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:49 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | AcceleratorControlTowerDriftParameter (AcceleratorControlTowerDriftParameter217B3055) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:49 PM | CREATE_IN_PROGRESS   | AWS::KMS::Key                                      | ManagementKey (ManagementKey0813A4D9) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::KMS::Alias                                    | AcceleratorManagementCloudWatchKey/Alias (AcceleratorManagementCloudWatchKeyAliasF9F153C3) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorCloudWatchKmsArnParameter (AcceleratorCloudWatchKmsArnParameter9BAD6EA0) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::KMS::Alias                                    | AcceleratorManagementLambdaKey/Alias (AcceleratorManagementLambdaKeyAliasE020802E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::KMS::Alias                                    | ManagementKey/Alias (ManagementKeyAlias69A0A38F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::DynamoDB::Table                               | NewCTAccounts (NewCTAccountsE326CD07) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorLambdaKmsArnParameter (AcceleratorLambdaKmsArnParameterFECEE80C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::DynamoDB::Table                               | NewOrgAccounts (NewOrgAccountsE5BA262F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::DynamoDB::Table                               | AcceleratorResourceTable (AcceleratorResourceTable4013A9E6) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::SNS::Topic                                    | ControlTowerNotification (ControlTowerNotification1FCAF33D) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorManagementKmsArnParameter (AcceleratorManagementKmsArnParameter1E6975BF) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:50 PM | CREATE_IN_PROGRESS   | AWS::DynamoDB::Table                               | AcceleratorConfigTable (AcceleratorConfigTable590367C4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::KMS::Alias                                    | AcceleratorManagementCloudWatchKey/Alias (AcceleratorManagementCloudWatchKeyAliasF9F153C3) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::KMS::Alias                                    | AcceleratorManagementLambdaKey/Alias (AcceleratorManagementLambdaKeyAliasE020802E) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorCloudWatchKmsArnParameter (AcceleratorCloudWatchKmsArnParameter9BAD6EA0) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorLambdaKmsArnParameter (AcceleratorLambdaKmsArnParameterFECEE80C) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::KMS::Alias                                    | ManagementKey/Alias (ManagementKeyAlias69A0A38F) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | AcceleratorManagementKmsArnParameter (AcceleratorManagementKmsArnParameter1E6975BF) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   5/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::SNS::Topic                                    | ControlTowerNotification (ControlTowerNotification1FCAF33D) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   6/106 | 4:39:51 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | AcceleratorCloudWatchKmsArnParameter (AcceleratorCloudWatchKmsArnParameter9BAD6EA0) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   7/106 | 4:39:51 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | AcceleratorLambdaKmsArnParameter (AcceleratorLambdaKmsArnParameterFECEE80C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   7/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::DynamoDB::Table                               | AcceleratorResourceTable (AcceleratorResourceTable4013A9E6) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   7/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::DynamoDB::Table                               | NewCTAccounts (NewCTAccountsE326CD07) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   7/106 | 4:39:51 PM | CREATE_IN_PROGRESS   | AWS::DynamoDB::Table                               | NewOrgAccounts (NewOrgAccountsE5BA262F) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   8/106 | 4:39:52 PM | CREATE_COMPLETE      | AWS::SNS::Topic                                    | ControlTowerNotification (ControlTowerNotification1FCAF33D) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   9/106 | 4:39:52 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | AcceleratorManagementKmsArnParameter (AcceleratorManagementKmsArnParameter1E6975BF) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   9/106 | 4:39:52 PM | CREATE_IN_PROGRESS   | AWS::DynamoDB::Table                               | AcceleratorConfigTable (AcceleratorConfigTable590367C4) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   9/106 | 4:39:52 PM | CREATE_IN_PROGRESS   | AWS::SNS::TopicPolicy                              | ControlTowerNotification/Policy (ControlTowerNotificationPolicyC9D118BF) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |   9/106 | 4:39:53 PM | CREATE_IN_PROGRESS   | AWS::SNS::TopicPolicy                              | ControlTowerNotification/Policy (ControlTowerNotificationPolicyC9D118BF) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  10/106 | 4:39:53 PM | CREATE_COMPLETE      | AWS::SNS::TopicPolicy                              | ControlTowerNotification/Policy (ControlTowerNotificationPolicyC9D118BF) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  11/106 | 4:40:03 PM | CREATE_COMPLETE      | AWS::DynamoDB::Table                               | AcceleratorResourceTable (AcceleratorResourceTable4013A9E6) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  12/106 | 4:40:03 PM | CREATE_COMPLETE      | AWS::DynamoDB::Table                               | NewOrgAccounts (NewOrgAccountsE5BA262F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  13/106 | 4:40:03 PM | CREATE_COMPLETE      | AWS::DynamoDB::Table                               | NewCTAccounts (NewCTAccountsE326CD07) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  13/106 | 4:40:03 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | ResourceTableNameParameter (ResourceTableNameParameter1A8224BE) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  13/106 | 4:40:04 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | NewCTAccountsTableNameParameter (NewCTAccountsTableNameParameter065A4927) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  14/106 | 4:40:04 PM | CREATE_COMPLETE      | AWS::DynamoDB::Table                               | AcceleratorConfigTable (AcceleratorConfigTable590367C4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  15/106 | 4:40:04 PM | CREATE_COMPLETE      | AWS::KMS::Key                                      | AcceleratorManagementCloudWatchKey (AcceleratorManagementCloudWatchKeyE630915F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  15/106 | 4:40:04 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | ConfigTableNameParameter (ConfigTableNameParameter8F832044) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  15/106 | 4:40:04 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | ResourceTableNameParameter (ResourceTableNameParameter1A8224BE) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  16/106 | 4:40:04 PM | CREATE_COMPLETE      | AWS::KMS::Key                                      | AcceleratorManagementLambdaKey (AcceleratorManagementLambdaKeyEA4C7DBE) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  16/106 | 4:40:05 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | NewCTAccountsTableNameParameter (NewCTAccountsTableNameParameter065A4927) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  17/106 | 4:40:05 PM | CREATE_COMPLETE      | AWS::KMS::Key                                      | ManagementKey (ManagementKey0813A4D9) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  17/106 | 4:40:05 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | ConfigTableArnParameter (ConfigTableArnParameter0395C8F4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  18/106 | 4:40:05 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | ControlTowerNotificationsFunction/ServiceRole (ControlTowerNotificationsFunctionServiceRoleB3D23260) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  19/106 | 4:40:05 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | ValidateEnvironmentConfig/ValidateEnvironmentFunction/ServiceRole (ValidateEnvironmentConfigValidateEnvironmentFunctionServiceRole09865D4C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  20/106 | 4:40:05 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | Custom::GetPortfolioIdCustomResourceProvider/Role (CustomGetPortfolioIdCustomResourceProviderRole698D24D6) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  21/106 | 4:40:05 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | ResourceTableNameParameter (ResourceTableNameParameter1A8224BE) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  22/106 | 4:40:05 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent/ServiceRole (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEventServiceRole675155BD) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  23/106 | 4:40:05 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | ControlTowerOuEventsFunction/ServiceRole (ControlTowerOuEventsFunctionServiceRoleBC29C0C5) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:05 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | NewCTAccountsTableNameParameter (NewCTAccountsTableNameParameter065A4927) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:05 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | ConfigTableNameParameter (ConfigTableNameParameter8F832044) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProvider/Role (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderRole4B8B81B0) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | Custom::LoadAcceleratorConfigTableCustomResourceProvider/Role (CustomLoadAcceleratorConfigTableCustomResourceProviderRole18CA864F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | Custom::InviteAccountsToOrganizationCustomResourceProvider/Role (CustomInviteAccountsToOrganizationCustomResourceProviderRole88663193) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | ControlTowerNotificationsFunction/ServiceRole/DefaultPolicy (ControlTowerNotificationsFunctionServiceRoleDefaultPolicy44497F9E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | ConfigTableArnParameter (ConfigTableArnParameter0395C8F4) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | ControlTowerOuEventsFunction/ServiceRole/DefaultPolicy (ControlTowerOuEventsFunctionServiceRoleDefaultPolicy8188B90A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::GetPortfolioIdCustomResourceProvider/Handler (CustomGetPortfolioIdCustomResourceProviderHandlerB6C78D44) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  24/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | NewOrgAccountsTableNameParameter (NewOrgAccountsTableNameParameter91A89034) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  25/106 | 4:40:06 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | ConfigTableNameParameter (ConfigTableNameParameter8F832044) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  26/106 | 4:40:06 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | ConfigTableArnParameter (ConfigTableArnParameter0395C8F4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  26/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | Custom::InviteAccountsToOrganizationCustomResourceProvider/Role (CustomInviteAccountsToOrganizationCustomResourceProviderRole88663193) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  26/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProvider/Role (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderRole4B8B81B0) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  26/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | Custom::LoadAcceleratorConfigTableCustomResourceProvider/Role (CustomLoadAcceleratorConfigTableCustomResourceProviderRole18CA864F) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  26/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | ControlTowerNotificationsFunction/ServiceRole/DefaultPolicy (ControlTowerNotificationsFunctionServiceRoleDefaultPolicy44497F9E) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  26/106 | 4:40:06 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | ValidateEnvironmentConfig/ValidateEnvironmentFunction/ServiceRole/DefaultPolicy (ValidateEnvironmentConfigValidateEnvironmentFunctionServiceRoleDefaultPolicy9ACA86A8) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  27/106 | 4:40:06 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | AcceleratorMoveAccountRole (AcceleratorMoveAccountRoleA64BDF6C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  27/106 | 4:40:07 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                                | NewOrgAccountsTableNameParameter (NewOrgAccountsTableNameParameter91A89034) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  27/106 | 4:40:07 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | ControlTowerOuEventsFunction/ServiceRole/DefaultPolicy (ControlTowerOuEventsFunctionServiceRoleDefaultPolicy8188B90A) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  27/106 | 4:40:07 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | ValidateEnvironmentConfig/ValidateEnvironmentFunction/ServiceRole/DefaultPolicy (ValidateEnvironmentConfigValidateEnvironmentFunctionServiceRoleDefaultPolicy9ACA86A8) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  28/106 | 4:40:07 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                                | NewOrgAccountsTableNameParameter (NewOrgAccountsTableNameParameter91A89034) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  28/106 | 4:40:07 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::GetPortfolioIdCustomResourceProvider/Handler (CustomGetPortfolioIdCustomResourceProviderHandlerB6C78D44) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  28/106 | 4:40:08 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::GetPortfolioIdCustomResourceProvider/Handler (CustomGetPortfolioIdCustomResourceProviderHandlerB6C78D44) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  28/106 | 4:40:09 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | Custom::GetPortfolioIdCustomResourceProviderLogGroup (CustomGetPortfolioIdCustomResourceProviderLogGroupA4D50C6A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  28/106 | 4:40:09 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | Custom::GetPortfolioIdCustomResourceProviderLogGroup (CustomGetPortfolioIdCustomResourceProviderLogGroupA4D50C6A) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  29/106 | 4:40:14 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | Custom::GetPortfolioIdCustomResourceProvider/Handler (CustomGetPortfolioIdCustomResourceProviderHandlerB6C78D44) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  30/106 | 4:40:16 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | Custom::GetPortfolioIdCustomResourceProviderLogGroup (CustomGetPortfolioIdCustomResourceProviderLogGroupA4D50C6A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  30/106 | 4:40:17 PM | CREATE_IN_PROGRESS   | Custom::GetPortfolioId                             | GetPortFolioId/Resource/Default (GetPortFolioId5CA7347E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  30/106 | 4:40:20 PM | CREATE_IN_PROGRESS   | Custom::GetPortfolioId                             | GetPortFolioId/Resource/Default (GetPortFolioId5CA7347E) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  31/106 | 4:40:21 PM | CREATE_COMPLETE      | Custom::GetPortfolioId                             | GetPortFolioId/Resource/Default (GetPortFolioId5CA7347E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  32/106 | 4:40:22 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | ControlTowerNotificationsFunction/ServiceRole/DefaultPolicy (ControlTowerNotificationsFunctionServiceRoleDefaultPolicy44497F9E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  33/106 | 4:40:22 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | ControlTowerOuEventsFunction/ServiceRole/DefaultPolicy (ControlTowerOuEventsFunctionServiceRoleDefaultPolicy8188B90A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  34/106 | 4:40:23 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProvider/Role (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderRole4B8B81B0) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  35/106 | 4:40:23 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | Custom::InviteAccountsToOrganizationCustomResourceProvider/Role (CustomInviteAccountsToOrganizationCustomResourceProviderRole88663193) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  36/106 | 4:40:23 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | Custom::LoadAcceleratorConfigTableCustomResourceProvider/Role (CustomLoadAcceleratorConfigTableCustomResourceProviderRole18CA864F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:23 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | ValidateEnvironmentConfig/ValidateEnvironmentFunction/ServiceRole/DefaultPolicy (ValidateEnvironmentConfigValidateEnvironmentFunctionServiceRoleDefaultPolicy9ACA86A8) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:23 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ControlTowerNotificationsFunction (ControlTowerNotificationsFunctionF5514B7A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:23 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ControlTowerOuEventsFunction (ControlTowerOuEventsFunctionFABED18B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:23 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProvider/Handler (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderHandler4596F0BC) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:23 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::InviteAccountsToOrganizationCustomResourceProvider/Handler (CustomInviteAccountsToOrganizationCustomResourceProviderHandlerC9A5BAC1) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:24 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::LoadAcceleratorConfigTableCustomResourceProvider/Handler (CustomLoadAcceleratorConfigTableCustomResourceProviderHandlerA3F7FD1F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:24 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ValidateEnvironmentConfig/ValidateEnvironmentFunction (ValidateEnvironmentConfigValidateEnvironmentFunction13F94F77) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:24 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ControlTowerNotificationsFunction (ControlTowerNotificationsFunctionF5514B7A) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:25 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ControlTowerOuEventsFunction (ControlTowerOuEventsFunctionFABED18B) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:25 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::InviteAccountsToOrganizationCustomResourceProvider/Handler (CustomInviteAccountsToOrganizationCustomResourceProviderHandlerC9A5BAC1) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:25 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ControlTowerNotificationsFunction (ControlTowerNotificationsFunctionF5514B7A) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:25 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ValidateEnvironmentConfig/ValidateEnvironmentFunction (ValidateEnvironmentConfigValidateEnvironmentFunction13F94F77) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProvider/Handler (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderHandler4596F0BC) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | ControlTowerNotificationsFunctionLogGroup (ControlTowerNotificationsFunctionLogGroup35144E50) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Permission                            | ControlTowerNotificationsFunction/AllowInvoke:AWSAcceleratorPrepareStack614886374079useast1ControlTowerNotification90AF9729 (ControlTowerNotificationsFunctionAllowInvokeAWSAcceleratorPrepareStack614886374079useast1ControlTowerNotification90AF97290D7958D1) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::SNS::Subscription                             | ControlTowerNotificationsFunction/ControlTowerNotification (ControlTowerNotificationsFunctionControlTowerNotification26E3C9B0) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::InviteAccountsToOrganizationCustomResourceProvider/Handler (CustomInviteAccountsToOrganizationCustomResourceProviderHandlerC9A5BAC1) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ControlTowerOuEventsFunction (ControlTowerOuEventsFunctionFABED18B) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::LoadAcceleratorConfigTableCustomResourceProvider/Handler (CustomLoadAcceleratorConfigTableCustomResourceProviderHandlerA3F7FD1F) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ValidateEnvironmentConfig/ValidateEnvironmentFunction (ValidateEnvironmentConfigValidateEnvironmentFunction13F94F77) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | ControlTowerOuEventsFunctionLogGroup (ControlTowerOuEventsFunctionLogGroupD5BA6F1F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | Custom::InviteAccountsToOrganizationCustomResourceProviderLogGroup (CustomInviteAccountsToOrganizationCustomResourceProviderLogGroup4B13FC0F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Events::Rule                                  | ControlTowerOuEventsRule (ControlTowerOuEventsRule7E8DCB15) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | ControlTowerNotificationsFunctionLogGroup (ControlTowerNotificationsFunctionLogGroup35144E50) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProvider/Handler (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderHandler4596F0BC) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:26 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Permission                            | ControlTowerNotificationsFunction/AllowInvoke:AWSAcceleratorPrepareStack614886374079useast1ControlTowerNotification90AF9729 (ControlTowerNotificationsFunctionAllowInvokeAWSAcceleratorPrepareStack614886374079useast1ControlTowerNotification90AF97290D7958D1) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::SNS::Subscription                             | ControlTowerNotificationsFunction/ControlTowerNotification (ControlTowerNotificationsFunctionControlTowerNotification26E3C9B0) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | ValidateEnvironmentConfig/ValidateEnvironmentFunctionLogGroup (ValidateEnvironmentConfigValidateEnvironmentFunctionLogGroup632317CC) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent/ServiceRole/DefaultPolicy (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEventServiceRoleDefaultPolicyA669E020) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | Custom::LoadAcceleratorConfigTableCustomResourceProvider/Handler (CustomLoadAcceleratorConfigTableCustomResourceProviderHandlerA3F7FD1F) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  37/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProviderLogGroup (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderLogGroup5A9D7A53) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  38/106 | 4:40:27 PM | CREATE_COMPLETE      | AWS::Lambda::Permission                            | ControlTowerNotificationsFunction/AllowInvoke:AWSAcceleratorPrepareStack614886374079useast1ControlTowerNotification90AF9729 (ControlTowerNotificationsFunctionAllowInvokeAWSAcceleratorPrepareStack614886374079useast1ControlTowerNotification90AF97290D7958D1) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  38/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | ControlTowerOuEventsFunctionLogGroup (ControlTowerOuEventsFunctionLogGroupD5BA6F1F) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  39/106 | 4:40:27 PM | CREATE_COMPLETE      | AWS::SNS::Subscription                             | ControlTowerNotificationsFunction/ControlTowerNotification (ControlTowerNotificationsFunctionControlTowerNotification26E3C9B0) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  39/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | Custom::InviteAccountsToOrganizationCustomResourceProviderLogGroup (CustomInviteAccountsToOrganizationCustomResourceProviderLogGroup4B13FC0F) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  39/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | Custom::LoadAcceleratorConfigTableCustomResourceProviderLogGroup (CustomLoadAcceleratorConfigTableCustomResourceProviderLogGroup3732F4CC) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  39/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::Events::Rule                                  | ControlTowerOuEventsRule (ControlTowerOuEventsRule7E8DCB15) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  39/106 | 4:40:27 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | ValidateEnvironmentConfig/ValidateEnvironmentFunctionLogGroup (ValidateEnvironmentConfigValidateEnvironmentFunctionLogGroup632317CC) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  39/106 | 4:40:28 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent/ServiceRole/DefaultPolicy (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEventServiceRoleDefaultPolicyA669E020) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  39/106 | 4:40:28 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProviderLogGroup (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderLogGroup5A9D7A53) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  39/106 | 4:40:28 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | Custom::LoadAcceleratorConfigTableCustomResourceProviderLogGroup (CustomLoadAcceleratorConfigTableCustomResourceProviderLogGroup3732F4CC) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  40/106 | 4:40:31 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | ControlTowerNotificationsFunction (ControlTowerNotificationsFunctionF5514B7A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  41/106 | 4:40:31 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | Custom::InviteAccountsToOrganizationCustomResourceProvider/Handler (CustomInviteAccountsToOrganizationCustomResourceProviderHandlerC9A5BAC1) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  42/106 | 4:40:31 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | ControlTowerOuEventsFunction (ControlTowerOuEventsFunctionFABED18B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  43/106 | 4:40:32 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProvider/Handler (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderHandler4596F0BC) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  44/106 | 4:40:32 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | Custom::LoadAcceleratorConfigTableCustomResourceProvider/Handler (CustomLoadAcceleratorConfigTableCustomResourceProviderHandlerA3F7FD1F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  45/106 | 4:40:33 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | ControlTowerNotificationsFunctionLogGroup (ControlTowerNotificationsFunctionLogGroup35144E50) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  46/106 | 4:40:34 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | Custom::InviteAccountsToOrganizationCustomResourceProviderLogGroup (CustomInviteAccountsToOrganizationCustomResourceProviderLogGroup4B13FC0F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  47/106 | 4:40:34 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | ControlTowerOuEventsFunctionLogGroup (ControlTowerOuEventsFunctionLogGroupD5BA6F1F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  48/106 | 4:40:34 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | ValidateEnvironmentConfig/ValidateEnvironmentFunctionLogGroup (ValidateEnvironmentConfigValidateEnvironmentFunctionLogGroup632317CC) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  49/106 | 4:40:35 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | Custom::OrganizationsCreateOrganizationalUnitsCustomResourceProviderLogGroup (CustomOrganizationsCreateOrganizationalUnitsCustomResourceProviderLogGroup5A9D7A53) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  50/106 | 4:40:35 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | Custom::LoadAcceleratorConfigTableCustomResourceProviderLogGroup (CustomLoadAcceleratorConfigTableCustomResourceProviderLogGroup3732F4CC) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  50/106 | 4:40:36 PM | CREATE_IN_PROGRESS   | Custom::LoadAcceleratorConfigTable                 | LoadAcceleratorConfigTable/Resource/Default (LoadAcceleratorConfigTable8F9D29D6) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  51/106 | 4:40:37 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | ValidateEnvironmentConfig/ValidateEnvironmentFunction (ValidateEnvironmentConfigValidateEnvironmentFunction13F94F77) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  51/106 | 4:40:43 PM | CREATE_IN_PROGRESS   | Custom::LoadAcceleratorConfigTable                 | LoadAcceleratorConfigTable/Resource/Default (LoadAcceleratorConfigTable8F9D29D6) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  52/106 | 4:40:43 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent/ServiceRole/DefaultPolicy (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEventServiceRoleDefaultPolicyA669E020) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  53/106 | 4:40:43 PM | CREATE_COMPLETE      | Custom::LoadAcceleratorConfigTable                 | LoadAcceleratorConfigTable/Resource/Default (LoadAcceleratorConfigTable8F9D29D6) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  53/106 | 4:40:44 PM | CREATE_IN_PROGRESS   | Custom::CreateOrganizationalUnits                  | CreateOrganizationalUnits/Resource/Default (CreateOrganizationalUnits3A58A65B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  53/106 | 4:40:44 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEvent4F574CF7) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  53/106 | 4:40:46 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEvent4F574CF7) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  53/106 | 4:40:47 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEvent4F574CF7) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  53/106 | 4:40:49 PM | CREATE_IN_PROGRESS   | Custom::CreateOrganizationalUnits                  | CreateOrganizationalUnits/Resource/Default (CreateOrganizationalUnits3A58A65B) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  54/106 | 4:40:49 PM | CREATE_COMPLETE      | Custom::CreateOrganizationalUnits                  | CreateOrganizationalUnits/Resource/Default (CreateOrganizationalUnits3A58A65B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  54/106 | 4:40:50 PM | CREATE_IN_PROGRESS   | Custom::InviteAccountsToOrganization               | InviteAccountsToOu/Resource/Default (InviteAccountsToOu482336A1) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  54/106 | 4:40:52 PM | CREATE_IN_PROGRESS   | Custom::InviteAccountsToOrganization               | InviteAccountsToOu/Resource/Default (InviteAccountsToOu482336A1) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  55/106 | 4:40:52 PM | CREATE_COMPLETE      | Custom::InviteAccountsToOrganization               | InviteAccountsToOu/Resource/Default (InviteAccountsToOu482336A1) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  56/106 | 4:40:52 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | ValidateEnvironmentConfig/Custom::ValidateEnvironmentConfiguration/framework-onEvent (ValidateEnvironmentConfigCustomValidateEnvironmentConfigurationframeworkonEvent4F574CF7) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  57/106 | 4:40:52 PM | CREATE_COMPLETE      | AWS::KMS::Alias                                    | AcceleratorManagementLambdaKey/Alias (AcceleratorManagementLambdaKeyAliasE020802E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  58/106 | 4:40:52 PM | CREATE_COMPLETE      | AWS::KMS::Alias                                    | AcceleratorManagementCloudWatchKey/Alias (AcceleratorManagementCloudWatchKeyAliasF9F153C3) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  59/106 | 4:40:53 PM | CREATE_COMPLETE      | AWS::KMS::Alias                                    | ManagementKey/Alias (ManagementKeyAlias69A0A38F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  59/106 | 4:40:53 PM | CREATE_IN_PROGRESS   | Custom::ValidateEnvironmentConfiguration           | ValidateEnvironmentConfig/ValidateEnvironmentResource/Default (ValidateEnvironmentConfigValidateEnvironmentResourceD10DC179) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  59/106 | 4:40:59 PM | CREATE_IN_PROGRESS   | Custom::ValidateEnvironmentConfiguration           | ValidateEnvironmentConfig/ValidateEnvironmentResource/Default (ValidateEnvironmentConfigValidateEnvironmentResourceD10DC179) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:40:59 PM | CREATE_COMPLETE      | Custom::ValidateEnvironmentConfiguration           | ValidateEnvironmentConfig/ValidateEnvironmentResource/Default (ValidateEnvironmentConfigValidateEnvironmentResourceD10DC179) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:00 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccounts/ServiceRole (CreateOrganizationAccountsServiceRole99CB3720) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:00 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEventServiceRole66CD01EF) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:00 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/waiter-state-machine/Role (CreateOrganizationAccountsCreateOrganizationAccountsProviderwaiterstatemachineRole22D85F30) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:00 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountStatus/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountStatusServiceRole5944FA8B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:00 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutServiceRoleA8ECA8F4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:00 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateOrganizationAccounts/CreateOrganizationAccountsWaiterLogGroup (CreateOrganizationAccountsCreateOrganizationAccountsWaiterLogGroup60891BB2) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:00 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisCompleteServiceRole19A96F30) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:01 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateOrganizationAccounts/CreateOrganizationAccountsWaiterLogGroup (CreateOrganizationAccountsCreateOrganizationAccountsWaiterLogGroup60891BB2) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:01 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountStatus/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountStatusServiceRole5944FA8B) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:01 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/waiter-state-machine/Role (CreateOrganizationAccountsCreateOrganizationAccountsProviderwaiterstatemachineRole22D85F30) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:01 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEventServiceRole66CD01EF) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:01 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutServiceRoleA8ECA8F4) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:01 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccounts/ServiceRole (CreateOrganizationAccountsServiceRole99CB3720) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  60/106 | 4:41:01 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisCompleteServiceRole19A96F30) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  61/106 | 4:41:08 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | CreateOrganizationAccounts/CreateOrganizationAccountsWaiterLogGroup (CreateOrganizationAccountsCreateOrganizationAccountsWaiterLogGroup60891BB2) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  62/106 | 4:41:17 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountStatus/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountStatusServiceRole5944FA8B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  63/106 | 4:41:17 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/waiter-state-machine/Role (CreateOrganizationAccountsCreateOrganizationAccountsProviderwaiterstatemachineRole22D85F30) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  64/106 | 4:41:17 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutServiceRoleA8ECA8F4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  64/106 | 4:41:17 PM | CREATE_IN_PROGRESS   | AWS::Events::Rule                                  | ControlTowerOuEventsRule (ControlTowerOuEventsRule7E8DCB15) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  65/106 | 4:41:17 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEventServiceRole66CD01EF) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  66/106 | 4:41:17 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete/ServiceRole (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisCompleteServiceRole19A96F30) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  67/106 | 4:41:17 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateOrganizationAccounts/CreateOrganizationAccounts/ServiceRole (CreateOrganizationAccountsServiceRole99CB3720) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  67/106 | 4:41:18 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountStatus/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountStatusServiceRoleDefaultPolicy217D2441) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  67/106 | 4:41:18 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Permission                            | ControlTowerOuEventsRule/AllowEventRuleAWSAcceleratorPrepareStack614886374079useast1ControlTowerOuEventsFunction6F237B1B (ControlTowerOuEventsRuleAllowEventRuleAWSAcceleratorPrepareStack614886374079useast1ControlTowerOuEventsFunction6F237B1B32435A63) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  67/106 | 4:41:18 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccounts (CreateOrganizationAccountsDDA8AFE1) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  67/106 | 4:41:19 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Permission                            | ControlTowerOuEventsRule/AllowEventRuleAWSAcceleratorPrepareStack614886374079useast1ControlTowerOuEventsFunction6F237B1B (ControlTowerOuEventsRuleAllowEventRuleAWSAcceleratorPrepareStack614886374079useast1ControlTowerOuEventsFunction6F237B1B32435A63) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  67/106 | 4:41:19 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountStatus/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountStatusServiceRoleDefaultPolicy217D2441) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  68/106 | 4:41:19 PM | CREATE_COMPLETE      | AWS::Lambda::Permission                            | ControlTowerOuEventsRule/AllowEventRuleAWSAcceleratorPrepareStack614886374079useast1ControlTowerOuEventsFunction6F237B1B (ControlTowerOuEventsRuleAllowEventRuleAWSAcceleratorPrepareStack614886374079useast1ControlTowerOuEventsFunction6F237B1B32435A63) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  68/106 | 4:41:20 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccounts (CreateOrganizationAccountsDDA8AFE1) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  68/106 | 4:41:21 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccounts (CreateOrganizationAccountsDDA8AFE1) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  69/106 | 4:41:26 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccounts (CreateOrganizationAccountsDDA8AFE1) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  69/106 | 4:41:27 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateOrganizationAccounts/CreateOrganizationAccountsLogGroup (CreateOrganizationAccountsCreateOrganizationAccountsLogGroup00D93B3C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  69/106 | 4:41:28 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateOrganizationAccounts/CreateOrganizationAccountsLogGroup (CreateOrganizationAccountsCreateOrganizationAccountsLogGroup00D93B3C) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  70/106 | 4:41:28 PM | CREATE_COMPLETE      | AWS::Events::Rule                                  | ControlTowerOuEventsRule (ControlTowerOuEventsRule7E8DCB15) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  71/106 | 4:41:34 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountStatus/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountStatusServiceRoleDefaultPolicy217D2441) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  72/106 | 4:41:35 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | CreateOrganizationAccounts/CreateOrganizationAccountsLogGroup (CreateOrganizationAccountsCreateOrganizationAccountsLogGroup00D93B3C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  72/106 | 4:41:35 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountStatus (CreateOrganizationAccountsCreateOrganizationAccountStatusBBDEFDFE) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  72/106 | 4:41:37 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountStatus (CreateOrganizationAccountsCreateOrganizationAccountStatusBBDEFDFE) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  72/106 | 4:41:38 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountStatus (CreateOrganizationAccountsCreateOrganizationAccountStatusBBDEFDFE) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  73/106 | 4:41:44 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountStatus (CreateOrganizationAccountsCreateOrganizationAccountStatusBBDEFDFE) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  73/106 | 4:41:44 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateOrganizationAccounts/CreateOrganizationAccountStatusLogGroup (CreateOrganizationAccountsCreateOrganizationAccountStatusLogGroupD4DD5E40) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  73/106 | 4:41:44 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisCompleteServiceRoleDefaultPolicy17A8199B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  73/106 | 4:41:44 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutServiceRoleDefaultPolicy7473AD40) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  73/106 | 4:41:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisCompleteServiceRoleDefaultPolicy17A8199B) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  73/106 | 4:41:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutServiceRoleDefaultPolicy7473AD40) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  73/106 | 4:41:45 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateOrganizationAccounts/CreateOrganizationAccountStatusLogGroup (CreateOrganizationAccountsCreateOrganizationAccountStatusLogGroupD4DD5E40) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  74/106 | 4:41:52 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | CreateOrganizationAccounts/CreateOrganizationAccountStatusLogGroup (CreateOrganizationAccountsCreateOrganizationAccountStatusLogGroupD4DD5E40) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  75/106 | 4:42:01 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisCompleteServiceRoleDefaultPolicy17A8199B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  76/106 | 4:42:01 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutServiceRoleDefaultPolicy7473AD40) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  76/106 | 4:42:02 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisComplete071270AC) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  76/106 | 4:42:02 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutDD2DB516) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  76/106 | 4:42:03 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisComplete071270AC) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  76/106 | 4:42:04 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutDD2DB516) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  76/106 | 4:42:04 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisComplete071270AC) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  76/106 | 4:42:05 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutDD2DB516) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  77/106 | 4:42:10 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-isComplete (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkisComplete071270AC) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  78/106 | 4:42:10 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onTimeout (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonTimeoutDD2DB516) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  78/106 | 4:42:11 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/waiter-state-machine/Role/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderwaiterstatemachineRoleDefaultPolicyA69022C3) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  78/106 | 4:42:12 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/waiter-state-machine/Role/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderwaiterstatemachineRoleDefaultPolicyA69022C3) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  79/106 | 4:42:27 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/waiter-state-machine/Role/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderwaiterstatemachineRoleDefaultPolicyA69022C3) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  79/106 | 4:42:29 PM | CREATE_IN_PROGRESS   | AWS::StepFunctions::StateMachine                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/waiter-state-machine (CreateOrganizationAccountsCreateOrganizationAccountsProviderwaiterstatemachineC299C25B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  79/106 | 4:42:30 PM | CREATE_IN_PROGRESS   | AWS::StepFunctions::StateMachine                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/waiter-state-machine (CreateOrganizationAccountsCreateOrganizationAccountsProviderwaiterstatemachineC299C25B) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  80/106 | 4:42:31 PM | CREATE_COMPLETE      | AWS::StepFunctions::StateMachine                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/waiter-state-machine (CreateOrganizationAccountsCreateOrganizationAccountsProviderwaiterstatemachineC299C25B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  80/106 | 4:42:32 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEventServiceRoleDefaultPolicy5CD1CC20) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  80/106 | 4:42:33 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEventServiceRoleDefaultPolicy5CD1CC20) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  81/106 | 4:42:48 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent/ServiceRole/DefaultPolicy (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEventServiceRoleDefaultPolicy5CD1CC20) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  81/106 | 4:42:49 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEvent96B71A5A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  81/106 | 4:42:51 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEvent96B71A5A) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  81/106 | 4:42:52 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEvent96B71A5A) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  82/106 | 4:42:57 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateOrganizationAccounts/CreateOrganizationAccountsProvider/framework-onEvent (CreateOrganizationAccountsCreateOrganizationAccountsProviderframeworkonEvent96B71A5A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  82/106 | 4:42:58 PM | CREATE_IN_PROGRESS   | Custom::CreateOrganizationAccounts                 | CreateOrganizationAccounts/Resource/Default (CreateOrganizationAccounts49A5350C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  82/106 | 4:43:03 PM | CREATE_IN_PROGRESS   | Custom::CreateOrganizationAccounts                 | CreateOrganizationAccounts/Resource/Default (CreateOrganizationAccounts49A5350C) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:03 PM | CREATE_COMPLETE      | Custom::CreateOrganizationAccounts                 | CreateOrganizationAccounts/Resource/Default (CreateOrganizationAccounts49A5350C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:04 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/waiter-state-machine/Role (CreateCTAccountsCreateControlTowerAcccountsProviderwaiterstatemachineRoleE4D3D067) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:04 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAccountStatus/ServiceRole (CreateCTAccountsCreateControlTowerAccountStatusServiceRole999B76C4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:04 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent/ServiceRole (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEventServiceRole773985D8) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:04 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateCTAccounts/CreateControlTowerAccountWaiterLogGroup (CreateCTAccountsCreateControlTowerAccountWaiterLogGroup1A71123A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:04 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete/ServiceRole (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisCompleteServiceRoleBB950C19) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:04 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout/ServiceRole (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeoutServiceRole8A0E95FA) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:04 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAccount/ServiceRole (CreateCTAccountsCreateControlTowerAccountServiceRoleAEFB3CA3) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/waiter-state-machine/Role (CreateCTAccountsCreateControlTowerAcccountsProviderwaiterstatemachineRoleE4D3D067) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:05 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateCTAccounts/CreateControlTowerAccountWaiterLogGroup (CreateCTAccountsCreateControlTowerAccountWaiterLogGroup1A71123A) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAccountStatus/ServiceRole (CreateCTAccountsCreateControlTowerAccountStatusServiceRole999B76C4) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete/ServiceRole (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisCompleteServiceRoleBB950C19) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout/ServiceRole (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeoutServiceRole8A0E95FA) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAccount/ServiceRole (CreateCTAccountsCreateControlTowerAccountServiceRoleAEFB3CA3) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  83/106 | 4:43:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent/ServiceRole (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEventServiceRole773985D8) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  84/106 | 4:43:12 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | CreateCTAccounts/CreateControlTowerAccountWaiterLogGroup (CreateCTAccountsCreateControlTowerAccountWaiterLogGroup1A71123A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  85/106 | 4:43:21 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/waiter-state-machine/Role (CreateCTAccountsCreateControlTowerAcccountsProviderwaiterstatemachineRoleE4D3D067) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  86/106 | 4:43:21 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAccountStatus/ServiceRole (CreateCTAccountsCreateControlTowerAccountStatusServiceRole999B76C4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  87/106 | 4:43:21 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout/ServiceRole (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeoutServiceRole8A0E95FA) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  88/106 | 4:43:21 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete/ServiceRole (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisCompleteServiceRoleBB950C19) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  89/106 | 4:43:21 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent/ServiceRole (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEventServiceRole773985D8) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  90/106 | 4:43:22 PM | CREATE_COMPLETE      | AWS::IAM::Role                                     | CreateCTAccounts/CreateControlTowerAccount/ServiceRole (CreateCTAccountsCreateControlTowerAccountServiceRoleAEFB3CA3) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  90/106 | 4:43:22 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAccountStatus/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAccountStatusServiceRoleDefaultPolicy9BE6F791) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  90/106 | 4:43:22 PM | CREATE_IN_PROGRESS   | AWS::ServiceCatalog::PortfolioPrincipalAssociation | CreateCTAccounts/LambdaPrincipalAssociation (CreateCTAccountsLambdaPrincipalAssociationFAD34BEB) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  90/106 | 4:43:23 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAccount (CreateCTAccountsCreateControlTowerAccount8636115B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  90/106 | 4:43:23 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAccountStatus/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAccountStatusServiceRoleDefaultPolicy9BE6F791) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  90/106 | 4:43:24 PM | CREATE_IN_PROGRESS   | AWS::ServiceCatalog::PortfolioPrincipalAssociation | CreateCTAccounts/LambdaPrincipalAssociation (CreateCTAccountsLambdaPrincipalAssociationFAD34BEB) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  91/106 | 4:43:24 PM | CREATE_COMPLETE      | AWS::ServiceCatalog::PortfolioPrincipalAssociation | CreateCTAccounts/LambdaPrincipalAssociation (CreateCTAccountsLambdaPrincipalAssociationFAD34BEB) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  91/106 | 4:43:24 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAccount (CreateCTAccountsCreateControlTowerAccount8636115B) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  91/106 | 4:43:25 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAccount (CreateCTAccountsCreateControlTowerAccount8636115B) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  92/106 | 4:43:31 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAccount (CreateCTAccountsCreateControlTowerAccount8636115B) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  92/106 | 4:43:32 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateCTAccounts/CreateControlTowerAccountLogGroup (CreateCTAccountsCreateControlTowerAccountLogGroup7DD19087) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  92/106 | 4:43:32 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateCTAccounts/CreateControlTowerAccountLogGroup (CreateCTAccountsCreateControlTowerAccountLogGroup7DD19087) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  93/106 | 4:43:38 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAccountStatus/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAccountStatusServiceRoleDefaultPolicy9BE6F791) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  93/106 | 4:43:39 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAccountStatus (CreateCTAccountsCreateControlTowerAccountStatusE993FA04) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  94/106 | 4:43:39 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | CreateCTAccounts/CreateControlTowerAccountLogGroup (CreateCTAccountsCreateControlTowerAccountLogGroup7DD19087) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  94/106 | 4:43:41 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAccountStatus (CreateCTAccountsCreateControlTowerAccountStatusE993FA04) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  94/106 | 4:43:42 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAccountStatus (CreateCTAccountsCreateControlTowerAccountStatusE993FA04) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  95/106 | 4:43:47 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAccountStatus (CreateCTAccountsCreateControlTowerAccountStatusE993FA04) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  95/106 | 4:43:48 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateCTAccounts/CreateControlTowerAccountStatusLogGroup (CreateCTAccountsCreateControlTowerAccountStatusLogGroup18D2531C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  95/106 | 4:43:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisCompleteServiceRoleDefaultPolicy3785920A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  95/106 | 4:43:48 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeoutServiceRoleDefaultPolicy40BA7D0E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  95/106 | 4:43:49 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                                | CreateCTAccounts/CreateControlTowerAccountStatusLogGroup (CreateCTAccountsCreateControlTowerAccountStatusLogGroup18D2531C) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  95/106 | 4:43:49 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisCompleteServiceRoleDefaultPolicy3785920A) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  95/106 | 4:43:49 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeoutServiceRoleDefaultPolicy40BA7D0E) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  96/106 | 4:43:56 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                                | CreateCTAccounts/CreateControlTowerAccountStatusLogGroup (CreateCTAccountsCreateControlTowerAccountStatusLogGroup18D2531C) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  97/106 | 4:44:05 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisCompleteServiceRoleDefaultPolicy3785920A) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  98/106 | 4:44:05 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeoutServiceRoleDefaultPolicy40BA7D0E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  98/106 | 4:44:06 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisComplete97C67C8F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  98/106 | 4:44:06 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeout9340F558) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  98/106 | 4:44:08 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisComplete97C67C8F) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  98/106 | 4:44:08 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeout9340F558) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  98/106 | 4:44:08 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisComplete97C67C8F) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  98/106 | 4:44:08 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeout9340F558) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 |  99/106 | 4:44:14 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-isComplete (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkisComplete97C67C8F) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 100/106 | 4:44:14 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onTimeout (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonTimeout9340F558) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 100/106 | 4:44:15 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/waiter-state-machine/Role/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderwaiterstatemachineRoleDefaultPolicy987F4739) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 100/106 | 4:44:16 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/waiter-state-machine/Role/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderwaiterstatemachineRoleDefaultPolicy987F4739) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 101/106 | 4:44:32 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/waiter-state-machine/Role/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderwaiterstatemachineRoleDefaultPolicy987F4739) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 101/106 | 4:44:33 PM | CREATE_IN_PROGRESS   | AWS::StepFunctions::StateMachine                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/waiter-state-machine (CreateCTAccountsCreateControlTowerAcccountsProviderwaiterstatemachineA6C8A44E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 101/106 | 4:44:34 PM | CREATE_IN_PROGRESS   | AWS::StepFunctions::StateMachine                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/waiter-state-machine (CreateCTAccountsCreateControlTowerAcccountsProviderwaiterstatemachineA6C8A44E) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 102/106 | 4:44:35 PM | CREATE_COMPLETE      | AWS::StepFunctions::StateMachine                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/waiter-state-machine (CreateCTAccountsCreateControlTowerAcccountsProviderwaiterstatemachineA6C8A44E) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 102/106 | 4:44:36 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEventServiceRoleDefaultPolicyADBC2803) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 102/106 | 4:44:37 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEventServiceRoleDefaultPolicyADBC2803) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 103/106 | 4:44:53 PM | CREATE_COMPLETE      | AWS::IAM::Policy                                   | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent/ServiceRole/DefaultPolicy (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEventServiceRoleDefaultPolicyADBC2803) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 103/106 | 4:44:54 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEvent8503E7D4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 103/106 | 4:44:56 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEvent8503E7D4) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 103/106 | 4:44:57 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEvent8503E7D4) Eventual consistency check initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 104/106 | 4:45:02 PM | CREATE_COMPLETE      | AWS::Lambda::Function                              | CreateCTAccounts/CreateControlTowerAcccountsProvider/framework-onEvent (CreateCTAccountsCreateControlTowerAcccountsProviderframeworkonEvent8503E7D4) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 104/106 | 4:45:03 PM | CREATE_IN_PROGRESS   | Custom::CreateControlTowerAccounts                 | CreateCTAccounts/Resource/Default (CreateCTAccounts3049A752) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 104/106 | 4:45:07 PM | CREATE_IN_PROGRESS   | Custom::CreateControlTowerAccounts                 | CreateCTAccounts/Resource/Default (CreateCTAccounts3049A752) Resource creation Initiated
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 105/106 | 4:45:07 PM | CREATE_COMPLETE      | Custom::CreateControlTowerAccounts                 | CreateCTAccounts/Resource/Default (CreateCTAccounts3049A752) 
+AWSAccelerator-PrepareStack-614886374079-us-east-1 | 106/106 | 4:45:08 PM | CREATE_COMPLETE      | AWS::CloudFormation::Stack                         | AWSAccelerator-PrepareStack-614886374079-us-east-1 
+
+ ✅  AWSAccelerator-PrepareStack-614886374079-us-east-1
+
+✨  Deployment time: 340.6s
+
+Stack ARN:
+arn:aws:cloudformation:us-east-1:614886374079:stack/AWSAccelerator-PrepareStack-614886374079-us-east-1/f5852be0-d683-11ef-84a8-12ece8c93fc3
+
+✨  Total time: 340.64s
+
+Done in 345.15s.
+
+[Container] 2025/01/19 16:45:12.481038 Running command if [ "prepare" = "${ACCELERATOR_STAGE}" ]; then set -e && yarn run ts-node  ./lib/prerequisites.ts --config-dir $CODEBUILD_SRC_DIR_Config --partition aws; fi
+yarn run v1.22.22
+$ /codebuild/output/src3728/src/s3/00/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node ./lib/prerequisites.ts --config-dir /codebuild/output/src3728/src/s3/01 --partition aws
+Done in 0.89s.
+
+[Container] 2025/01/19 16:45:13.556005 Phase complete: BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:45:13.556022 Phase context status code:  Message: 
+[Container] 2025/01/19 16:45:13.610596 Entering phase POST_BUILD
+[Container] 2025/01/19 16:45:13.612426 Phase complete: POST_BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:45:13.612440 Phase context status code:  Message: 
+[Container] 2025/01/19 16:45:13.708081 Set report auto-discover timeout to 5 seconds
+[Container] 2025/01/19 16:45:13.708134 Expanding base directory path:  .
+[Container] 2025/01/19 16:45:13.709842 Assembling file list
+[Container] 2025/01/19 16:45:13.709859 Expanding .
+[Container] 2025/01/19 16:45:13.711479 Expanding file paths for base directory .
+[Container] 2025/01/19 16:45:13.711490 Assembling file list
+[Container] 2025/01/19 16:45:13.711494 Expanding **/*
+[Container] 2025/01/19 16:45:14.012379 Found 7 file(s)
+[Container] 2025/01/19 16:45:14.012430 Report auto-discover file discovery took 0.304350 seconds
+[Container] 2025/01/19 16:45:14.013041 Phase complete: UPLOAD_ARTIFACTS State: SUCCEEDED
+[Container] 2025/01/19 16:45:14.013063 Phase context status code:  Message: 

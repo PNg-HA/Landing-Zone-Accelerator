@@ -1,0 +1,1524 @@
+[Container] 2025/01/19 15:50:24.856229 Running on CodeBuild On-demand
+[Container] 2025/01/19 15:50:24.856238 Waiting for agent ping
+[Container] 2025/01/19 15:50:24.957102 Waiting for DOWNLOAD_SOURCE
+[Container] 2025/01/19 15:50:26.643431 Phase is DOWNLOAD_SOURCE
+[Container] 2025/01/19 15:50:26.692988 CODEBUILD_SRC_DIR=/codebuild/output/src3754501672/src
+[Container] 2025/01/19 15:50:26.693505 YAML location is /codebuild/readonly/buildspec.yml
+[Container] 2025/01/19 15:50:26.693780 No commands found for phase name: install
+[Container] 2025/01/19 15:50:26.695500 Setting HTTP client timeout to higher timeout for S3 source
+[Container] 2025/01/19 15:50:26.695565 Processing environment variables
+[Container] 2025/01/19 15:50:26.939130 Selecting 'nodejs' runtime version '18' based on manual selections...
+[Container] 2025/01/19 15:50:29.279390 Moving to directory /codebuild/output/src3754501672/src
+[Container] 2025/01/19 15:50:29.280805 Unable to initialize cache download: no paths specified to be cached
+[Container] 2025/01/19 15:50:29.368279 Configuring ssm agent with target id: codebuild:04c43b59-a38b-489a-b17c-4e6437b8d6b9
+[Container] 2025/01/19 15:50:29.402216 Successfully updated ssm agent configuration
+[Container] 2025/01/19 15:50:29.402453 Registering with agent
+[Container] 2025/01/19 15:50:29.439720 Phases found in YAML: 4
+[Container] 2025/01/19 15:50:29.439742  PRE_BUILD: 5 commands
+[Container] 2025/01/19 15:50:29.439747  BUILD: 13 commands
+[Container] 2025/01/19 15:50:29.439751  POST_BUILD: 1 commands
+[Container] 2025/01/19 15:50:29.439758  INSTALL: 0 commands
+[Container] 2025/01/19 15:50:29.440000 Phase complete: DOWNLOAD_SOURCE State: SUCCEEDED
+[Container] 2025/01/19 15:50:29.440015 Phase context status code:  Message: 
+[Container] 2025/01/19 15:50:29.516001 Entering phase INSTALL
+[Container] 2025/01/19 15:50:29.591449 Phase complete: INSTALL State: SUCCEEDED
+[Container] 2025/01/19 15:50:29.591466 Phase context status code:  Message: 
+[Container] 2025/01/19 15:50:29.630130 Entering phase PRE_BUILD
+[Container] 2025/01/19 15:50:29.630980 Running command ENABLE_EXTERNAL_PIPELINE_ACCOUNT="no"
+
+[Container] 2025/01/19 15:50:29.635161 Running command if [ ! -z "$MANAGEMENT_ACCOUNT_ID" ] && [ ! -z "$MANAGEMENT_ACCOUNT_ROLE_NAME" ]; then ENABLE_EXTERNAL_PIPELINE_ACCOUNT="yes"; fi
+
+[Container] 2025/01/19 15:50:29.640399 Running command set -e && if ! aws cloudformation describe-stacks --stack-name AWSAccelerator-CDKToolkit --region us-east-1; then BOOTSTRAPPED_HOME="no"; fi
+
+An error occurred (ValidationError) when calling the DescribeStacks operation: Stack with id AWSAccelerator-CDKToolkit does not exist
+
+[Container] 2025/01/19 15:50:45.552466 Running command set -e && if ! aws cloudformation describe-stacks --stack-name AWSAccelerator-CDKToolkit --region us-east-1; then BOOTSTRAPPED_GLOBAL="no"; fi
+
+An error occurred (ValidationError) when calling the DescribeStacks operation: Stack with id AWSAccelerator-CDKToolkit does not exist
+
+[Container] 2025/01/19 15:50:46.256690 Running command ENABLE_DIAGNOSTICS_PACK=Yes
+
+[Container] 2025/01/19 15:50:46.261198 Phase complete: PRE_BUILD State: SUCCEEDED
+[Container] 2025/01/19 15:50:46.261219 Phase context status code:  Message: 
+[Container] 2025/01/19 15:50:46.303380 Entering phase BUILD
+[Container] 2025/01/19 15:50:46.304366 Running command cd source
+
+[Container] 2025/01/19 15:50:46.308487 Running command if [ "aws" = "aws-cn" ]; then
+                  sed -i "s#registry.yarnpkg.com#registry.npmmirror.com#g" yarn.lock;
+                  set -e && yarn config set registry https://registry.npmmirror.com
+               fi
+
+[Container] 2025/01/19 15:50:46.312297 Running command if [ -f .yarnrc ]; then yarn install --use-yarnrc .yarnrc; else yarn install; fi
+yarn install v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+warning "workspace-aggregator-81db21c1-3d20-4b82-a397-ad4ffb11db5e > @aws-accelerator/accelerator > cdk-assets > @aws-cdk/cx-api@2.162.1" has incorrect peer dependency "@aws-cdk/cloud-assembly-schema@^38.0.0".
+[4/4] Building fresh packages...
+$ cd ../ && husky install source/.husky && cd source
+fatal: not a git repository (or any parent up to mount point /codebuild)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+husky - git command not found, skipping install
+$ cd ../ && husky install source/.husky
+fatal: not a git repository (or any parent up to mount point /codebuild)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+husky - git command not found, skipping install
+Done in 51.11s.
+
+[Container] 2025/01/19 15:51:39.467861 Running command yarn build
+yarn run v1.22.22
+$ cd packages/@aws-lza && yarn cleanup && yarn install && yarn build
+$ tsc --build ./ --clean && rm -rf node_modules && rm -rf dist
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+[4/4] Building fresh packages...
+$ npm run build
+
+> aws-lza@0.0.0 build
+> tsc
+
+$ tsc
+$ lerna run build --stream
+lerna notice cli v8.1.9
+lerna info ci enabled
+
+ Lerna (powered by Nx)   Running target build for 132 projects:
+
+- @aws-accelerator/accelerator
+- @aws-accelerator/lambdas-attach-quarantine-scp
+- @aws-accelerator/lambdas-control-tower-notifications
+- @aws-accelerator/lambdas-control-tower-notifications-forwarder
+- @aws-accelerator/lambdas-control-tower-ou-events
+- @aws-accelerator/lambdas-detach-quarantine-scp
+- @aws-accelerator/diagnostic-pack-reporter
+- @aws-accelerator/load-config-table
+- @aws-accelerator/lambdas-sns-topic-forwarder
+- @aws-accelerator/lambdas-validate-environment-config
+- @aws-accelerator/config
+- @aws-accelerator/constructs
+- @aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata
+- @aws-accelerator/constructs-aws-auditmanager-create-reports-destination
+- @aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-budgets-cross-region-definition
+- @aws-accelerator/constructs-aws-certificate-manager-create-certificate
+- @aws-accelerator/constructs-aws-cloudformation-get-resource-type
+- @aws-accelerator/constructs-aws-cloudwatch-logs-create-log-groups
+- @aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy
+- @aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter
+- @aws-accelerator/constructs-aws-configservice-config-recorder
+- @aws-accelerator/constructs-aws-configservice-update-tags
+- @aws-accelerator/constructs-aws-control-tower-create-accounts
+- @aws-accelerator/constructs-aws-control-tower-create-accounts-status
+- @aws-accelerator/constructs-aws-cur-cross-region-report-definition
+- @aws-accelerator/constructs-aws-detective-create-members
+- @aws-accelerator/constructs-aws-detective-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-detective-update-graph-config
+- @aws-accelerator/constructs-aws-directconnect-direct-connect-gateway
+- @aws-accelerator/constructs-aws-directconnect-gateway-association
+- @aws-accelerator/constructs-aws-directconnect-gateway-association-proposal
+- @aws-accelerator/constructs-aws-directconnect-virtual-interface
+- @aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation
+- @aws-accelerator/constructs-aws-directory-service-create-log-subscription
+- @aws-accelerator/constructs-aws-directory-service-share-directory
+- @aws-accelerator/constructs-aws-directory-service-update-resolver-role
+- @aws-accelerator/constructs-accept-transit-gateway-peering-attachment
+- @aws-accelerator/constructs-aws-ec2-pre-warm-account
+- @aws-accelerator/constructs-aws-ec2-pre-warm-account-status
+- @aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway
+- @aws-accelerator/constructs-aws-ec2-cross-account-route
+- @aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route
+- @aws-accelerator/constructs-aws-ec2-custom-vpn-connection
+- @aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules
+- @aws-accelerator/constructs-aws-ec2-delete-default-vpc
+- @aws-accelerator/constructs-aws-ec2-enable-ebs-encryption
+- @aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin
+- @aws-accelerator/constructs-firewall-config-replacements
+- @aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr
+- @aws-accelerator/constructs-aws-ec2-get-subnet-id
+- @aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment
+- @aws-accelerator/constructs-aws-ec2-get-vpc-id
+- @aws-accelerator/constructs-aws-ec2-ipam-subnet
+- @aws-accelerator/constructs-aws-ec2-prefix-list-route
+- @aws-accelerator/constructs-aws-ec2-transit-gateway-association
+- @aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference
+- @aws-accelerator/constructs-aws-ec2-transit-gateway-propagation
+- @aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup
+- @aws-accelerator/constructs-aws-events-move-account
+- @aws-accelerator/constructs-aws-events-put-subscription-policy
+- @aws-accelerator/constructs-aws-events-revert-scp-changes
+- @aws-accelerator/constructs-aws-events-security-hub-events-log
+- @aws-accelerator/constructs-aws-firehose-record-processing
+- @aws-accelerator/constructs-aws-fms-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-guardduty-create-members
+- @aws-accelerator/constructs-aws-guardduty-create-publishing-destination
+- @aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-guardduty-update-detector-config
+- @aws-accelerator/constructs-aws-iam-create-service-linked-role
+- @aws-accelerator/constructs-aws-iam-update-account-password-policy
+- @aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments
+- @aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata
+- @aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id
+- @aws-accelerator/constructs-aws-kms-put-key-policy
+- @aws-accelerator/constructs-aws-macie-create-member
+- @aws-accelerator/constructs-aws-macie-enable-macie
+- @aws-accelerator/constructs-aws-macie-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-macie-put-export-config-classification
+- @aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint
+- @aws-accelerator/constructs-enable-opt-in-regions
+- @aws-accelerator/constructs-enable-opt-in-regions-status
+- @aws-accelerator/constructs-aws-organizations-attach-policy
+- @aws-accelerator/constructs-aws-organizations-create-accounts
+- @aws-accelerator/constructs-aws-organizations-create-accounts-status
+- @aws-accelerator/constructs-aws-organizations-create-organizational-units
+- @aws-accelerator/constructs-aws-organizations-create-policy
+- @aws-accelerator/constructs-aws-organizations-enable-aws-service-access
+- @aws-accelerator/constructs-aws-organizations-enable-policy-type
+- @aws-accelerator/constructs-aws-organizations-invite-account-to-organization
+- @aws-accelerator/constructs-aws-organizations-list-policy-for-target
+- @aws-accelerator/constructs-aws-organizations-move-account
+- @aws-accelerator/constructs-aws-organizations-register-delegated-administrator
+- @aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization
+- @aws-accelerator/constructs-aws-ram-get-resource-share
+- @aws-accelerator/constructs-aws-ram-get-resource-share-item
+- @aws-accelerator/constructs-aws-ram-share-subnet-tags
+- @aws-accelerator/constructs-aws-route53-resolver-get-domain-lists
+- @aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses
+- @aws-accelerator/constructs-aws-log-resource-policy
+- @aws-accelerator/constructs-aws-route53-resolver-query-logging-config
+- @aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association
+- @aws-accelerator/constructs-aws-route53-associate-hosted-zones
+- @aws-accelerator/constructs-aws-s3-put-bucket-encryption
+- @aws-accelerator/constructs-aws-s3-put-bucket-policy
+- @aws-accelerator/constructs-aws-s3-create-bucket-prefix
+- @aws-accelerator/constructs-aws-s3-put-bucket-replication
+- @aws-accelerator/constructs-aws-s3-put-public-access-block
+- @aws-accelerator/constructs-aws-s3-validate-bucket-config
+- @aws-accelerator/constructs-aws-securityhub-batch-enable-standards
+- @aws-accelerator/constructs-aws-securityhub-create-members
+- @aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account
+- @aws-accelerator/constructs-aws-securityhub-region-aggregation
+- @aws-accelerator/constructs-aws-servicequota-create-limits
+- @aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id
+- @aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations
+- @aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org
+- @aws-accelerator/constructs-aws-ssm-get-param-value
+- @aws-accelerator/constructs-aws-ssm-put-param-value
+- @aws-accelerator/constructs-aws-ssm-session-manager-settings
+- @aws-accelerator/constructs-aws-ssm-share-document
+- @aws-accelerator/constructs-aws-data-perimeter-lambda-handler
+- @aws-accelerator/govcloud-account-vending
+- @aws-accelerator/installer
+- @aws-accelerator/lza-modules
+- @aws-accelerator/tester
+- @aws-accelerator/tester-lambdas
+- @aws-accelerator/tools
+- @aws-accelerator/utils
+- @aws-cdk-extensions/cdk-extensions
+- @aws-cdk-extensions/cdk-plugin-assume-role
+
+
+
+> @aws-accelerator/utils:build
+
+
+> @aws-accelerator/config:build
+
+
+> @aws-cdk-extensions/cdk-plugin-assume-role:build
+
+
+> @aws-cdk-extensions/cdk-extensions:build
+
+
+> @aws-accelerator/govcloud-account-vending:build
+
+
+> @aws-accelerator/constructs-aws-ram-share-subnet-tags:build
+
+
+> @aws-accelerator/constructs-aws-ec2-pre-warm-account:build
+
+
+> @aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata:build
+
+@aws-cdk-extensions/cdk-extensions: 
+@aws-cdk-extensions/cdk-extensions: ·[1G@aws-cdk-extensions/cdk-extensions: $ tsc
+@aws-cdk-extensions/cdk-plugin-assume-role: 
+@aws-cdk-extensions/cdk-plugin-assume-role: ·[1G@aws-cdk-extensions/cdk-plugin-assume-role: 
+@aws-cdk-extensions/cdk-plugin-assume-role: $ tsc
+@aws-accelerator/constructs-aws-ec2-pre-warm-account: 
+@aws-accelerator/constructs-aws-ec2-pre-warm-account: ·[1G@aws-accelerator/constructs-aws-ec2-pre-warm-account: 
+@aws-accelerator/constructs-aws-ec2-pre-warm-account: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/govcloud-account-vending: 
+@aws-accelerator/govcloud-account-vending: ·[1G@aws-accelerator/govcloud-account-vending: 
+@aws-accelerator/govcloud-account-vending: $ tsc
+@aws-accelerator/utils: 
+@aws-accelerator/utils: ·[1G@aws-accelerator/utils: 
+@aws-accelerator/utils: $ tsc
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: 
+@aws-accelerator/config: $ yarn schema:accounts && yarn schema:global && yarn schema:iam && yarn schema:organization && yarn schema:security && yarn schema:replacements && yarn schema:customizations && yarn schema:network && tsc
+@aws-accelerator/constructs-aws-ram-share-subnet-tags: 
+@aws-accelerator/constructs-aws-ram-share-subnet-tags: ·[1G@aws-accelerator/constructs-aws-ram-share-subnet-tags: 
+@aws-accelerator/constructs-aws-ram-share-subnet-tags: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata: 
+@aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata: ·[1G@aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata: 
+@aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-accelerator-get-accelerator-metadata:   dist/index.js  1.7mb ⚠️
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: 
+@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/accounts-config.ts --type IAccountsConfig -o lib/schemas/accounts-config.json
+
+> @aws-accelerator/diagnostic-pack-reporter:build
+
+@aws-accelerator/constructs-aws-ram-share-subnet-tags:   dist/index.js  2.2mb ⚠️
+
+> @aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter:build
+
+@aws-accelerator/constructs-aws-ec2-pre-warm-account:   dist/index.js      2.2mb ⚠️
+@aws-accelerator/constructs-aws-ec2-pre-warm-account:   dist/index.js.map  8.7mb
+
+> @aws-accelerator/constructs-enable-opt-in-regions:build
+
+@aws-accelerator/diagnostic-pack-reporter: ·[1G$ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-enable-opt-in-regions: 
+@aws-accelerator/constructs-enable-opt-in-regions: ·[1G@aws-accelerator/constructs-enable-opt-in-regions: 
+@aws-accelerator/constructs-enable-opt-in-regions: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter: 
+@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter: ·[1G@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter: 
+@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/diagnostic-pack-reporter:   dist/index.js      1.3mb ⚠️
+@aws-accelerator/diagnostic-pack-reporter:   dist/index.js.map  4.7mb
+
+> @aws-accelerator/constructs-aws-data-perimeter-lambda-handler:build
+
+@aws-accelerator/constructs-enable-opt-in-regions:   dist/index.js      984.3kb
+@aws-accelerator/constructs-enable-opt-in-regions:   dist/index.js.map    3.8mb
+@aws-accelerator/constructs-aws-cloudwatch-logs-update-subscription-filter:   dist/index.js  749.0kb
+
+> @aws-accelerator/tester:build
+
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler: 
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler: ·[1G@aws-accelerator/constructs-aws-data-perimeter-lambda-handler: 
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler: $ esbuild --minify --bundle --outfile=./dist/detect-resource-policy.js --platform=node --target=node18 ./src/detect-resource-policy/index.ts && esbuild --minify --bundle --outfile=./dist/remediate-resource-policy.js --platform=node --target=node18 ./src/remediate-resource-policy/index.ts
+@aws-accelerator/tester: 
+@aws-accelerator/tester: ·[1G@aws-accelerator/tester: 
+@aws-accelerator/tester: $ tsc
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler:   dist/detect-resource-policy.js  2.4mb ⚠️
+@aws-accelerator/constructs-aws-data-perimeter-lambda-handler:   dist/remediate-resource-policy.js  2.4mb ⚠️
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: 
+@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/global-config.ts --type IGlobalConfig -o lib/schemas/global-config.json
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/iam-config.ts --type IIamConfig -o lib/schemas/iam-config.json
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/organization-config.ts --type IOrganizationConfig -o lib/schemas/organization-config.json
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/security-config.ts --type ISecurityConfig -o lib/schemas/security-config.json
+
+> @aws-accelerator/tester-lambdas:build
+
+
+> @aws-accelerator/constructs-aws-ssm-session-manager-settings:build
+
+
+> @aws-accelerator/constructs-aws-ssm-get-param-value:build
+
+
+> @aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations:build
+
+
+> @aws-accelerator/constructs-aws-servicequota-create-limits:build
+
+
+> @aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account:build
+
+
+> @aws-accelerator/constructs-aws-securityhub-batch-enable-standards:build
+
+@aws-accelerator/config: 
+@aws-accelerator/config: ·[1G@aws-accelerator/config: $ ts-json-schema-generator --path lib/models/replacements-config.ts --type IReplacementsConfig -o lib/schemas/replacements-config.json
+@aws-accelerator/constructs-aws-ssm-session-manager-settings: 
+@aws-accelerator/constructs-aws-ssm-session-manager-settings: ·[1G@aws-accelerator/constructs-aws-ssm-session-manager-settings: 
+@aws-accelerator/constructs-aws-ssm-session-manager-settings: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/tester-lambdas: 
+@aws-accelerator/tester-lambdas: ·[1G@aws-accelerator/tester-lambdas: 
+@aws-accelerator/tester-lambdas: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations: 
+@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations: ·[1G@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations: 
+@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ssm-get-param-value: 
+@aws-accelerator/constructs-aws-ssm-get-param-value: ·[1G@aws-accelerator/constructs-aws-ssm-get-param-value: 
+@aws-accelerator/constructs-aws-ssm-get-param-value: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-securityhub-batch-enable-standards: 
+@aws-accelerator/constructs-aws-securityhub-batch-enable-standards: ·[1G@aws-accelerator/constructs-aws-securityhub-batch-enable-standards: 
+@aws-accelerator/constructs-aws-securityhub-batch-enable-standards: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-servicequota-create-limits: 
+@aws-accelerator/constructs-aws-servicequota-create-limits: ·[1G@aws-accelerator/constructs-aws-servicequota-create-limits: 
+@aws-accelerator/constructs-aws-servicequota-create-limits: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ssm-session-manager-settings:   dist/index.js  913.2kb
+
+> @aws-accelerator/constructs-aws-s3-put-public-access-block:build
+
+@aws-accelerator/constructs-aws-ssm-get-param-value:   dist/index.js  913.1kb
+@aws-accelerator/constructs-aws-servicecatalog-propagate-portfolio-associations:   dist/index.js  997.2kb
+
+> @aws-accelerator/constructs-aws-s3-create-bucket-prefix:build
+
+
+> @aws-accelerator/constructs-aws-s3-put-bucket-encryption:build
+
+@aws-accelerator/constructs-aws-servicequota-create-limits:   dist/index.js  684.2kb
+
+> @aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association:build
+
+@aws-accelerator/constructs-aws-securityhub-batch-enable-standards:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-log-resource-policy:build
+
+@aws-accelerator/tester-lambdas:   dist/index.js       9.3mb ⚠️
+@aws-accelerator/tester-lambdas:   dist/index.js.map  30.9mb
+@aws-accelerator/constructs-aws-securityhub-enable-organization-admin-account:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-route53-resolver-get-domain-lists:build
+
+
+> @aws-accelerator/constructs-aws-ram-get-resource-share:build
+
+@aws-accelerator/constructs-aws-s3-put-bucket-encryption: 
+@aws-accelerator/constructs-aws-s3-put-bucket-encryption: ·[1G@aws-accelerator/constructs-aws-s3-put-bucket-encryption: 
+@aws-accelerator/constructs-aws-s3-put-bucket-encryption: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-put-public-access-block: 
+@aws-accelerator/constructs-aws-s3-put-public-access-block: ·[1G@aws-accelerator/constructs-aws-s3-put-public-access-block: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-create-bucket-prefix: 
+@aws-accelerator/constructs-aws-s3-create-bucket-prefix: ·[1G@aws-accelerator/constructs-aws-s3-create-bucket-prefix: 
+@aws-accelerator/constructs-aws-s3-create-bucket-prefix: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association: 
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association: ·[1G@aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association: 
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-log-resource-policy: 
+@aws-accelerator/constructs-aws-log-resource-policy: ·[1G@aws-accelerator/constructs-aws-log-resource-policy: 
+@aws-accelerator/constructs-aws-log-resource-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-put-bucket-encryption:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-s3-put-public-access-block:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-ram-get-resource-share: 
+@aws-accelerator/constructs-aws-ram-get-resource-share: ·[1G@aws-accelerator/constructs-aws-ram-get-resource-share: 
+@aws-accelerator/constructs-aws-ram-get-resource-share: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-organizations-register-delegated-administrator:build
+
+
+> @aws-accelerator/constructs-aws-organizations-list-policy-for-target:build
+
+@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists: 
+@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists: ·[1G@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists: 
+@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-log-resource-policy:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-s3-create-bucket-prefix:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-organizations-enable-policy-type:build
+
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config-association:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-organizations-create-policy:build
+
+
+> @aws-accelerator/constructs-aws-organizations-create-accounts-status:build
+
+@aws-accelerator/constructs-aws-ram-get-resource-share:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-organizations-attach-policy:build
+
+@aws-accelerator/constructs-aws-route53-resolver-get-domain-lists:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint:build
+
+@aws-accelerator/constructs-aws-organizations-register-delegated-administrator: 
+@aws-accelerator/constructs-aws-organizations-register-delegated-administrator: ·[1G@aws-accelerator/constructs-aws-organizations-register-delegated-administrator: 
+@aws-accelerator/constructs-aws-organizations-register-delegated-administrator: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-list-policy-for-target: 
+@aws-accelerator/constructs-aws-organizations-list-policy-for-target: ·[1G@aws-accelerator/constructs-aws-organizations-list-policy-for-target: 
+@aws-accelerator/constructs-aws-organizations-list-policy-for-target: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-enable-policy-type: 
+@aws-accelerator/constructs-aws-organizations-enable-policy-type: ·[1G@aws-accelerator/constructs-aws-organizations-enable-policy-type: 
+@aws-accelerator/constructs-aws-organizations-enable-policy-type: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-create-accounts-status: 
+@aws-accelerator/constructs-aws-organizations-create-accounts-status: ·[1G@aws-accelerator/constructs-aws-organizations-create-accounts-status: 
+@aws-accelerator/constructs-aws-organizations-create-accounts-status: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-organizations-create-policy: 
+@aws-accelerator/constructs-aws-organizations-create-policy: ·[1G@aws-accelerator/constructs-aws-organizations-create-policy: 
+@aws-accelerator/constructs-aws-organizations-create-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-enable-policy-type:   dist/index.js  743.7kb
+
+> @aws-accelerator/constructs-aws-macie-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-organizations-register-delegated-administrator:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-macie-create-member:build
+
+@aws-accelerator/constructs-aws-organizations-attach-policy: 
+@aws-accelerator/constructs-aws-organizations-attach-policy: ·[1G@aws-accelerator/constructs-aws-organizations-attach-policy: 
+@aws-accelerator/constructs-aws-organizations-attach-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-list-policy-for-target:   dist/index.js  9.6mb ⚠️
+@aws-accelerator/constructs-aws-organizations-create-policy:   dist/index.js  1.0mb ⚠️
+@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint: 
+@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint: ·[1G@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint: 
+@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id:build
+
+
+> @aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-organizations-attach-policy:   dist/index.js  745.5kb
+
+> @aws-accelerator/constructs-aws-iam-update-account-password-policy:build
+
+@aws-accelerator/constructs-aws-networkfirewall-get-network-firewall-endpoint:   dist/index.js  1.7mb ⚠️
+
+> @aws-accelerator/constructs-aws-guardduty-update-detector-config:build
+
+@aws-accelerator/constructs-aws-organizations-create-accounts-status:   dist/index.js       9.7mb ⚠️
+@aws-accelerator/constructs-aws-organizations-create-accounts-status:   dist/index.js.map  32.4mb
+
+> @aws-accelerator/constructs-aws-guardduty-create-publishing-destination:build
+
+@aws-accelerator/constructs-aws-macie-enable-organization-admin-account: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-macie-create-member: 
+@aws-accelerator/constructs-aws-macie-create-member: ·[1G@aws-accelerator/constructs-aws-macie-create-member: 
+@aws-accelerator/constructs-aws-macie-create-member: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id: 
+@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id: ·[1G@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id: 
+@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-iam-update-account-password-policy: 
+@aws-accelerator/constructs-aws-iam-update-account-password-policy: ·[1G@aws-accelerator/constructs-aws-iam-update-account-password-policy: 
+@aws-accelerator/constructs-aws-iam-update-account-password-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-macie-enable-organization-admin-account:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-fms-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-identity-center-get-permission-set-role-arn-id:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-events-security-hub-events-log:build
+
+@aws-accelerator/constructs-aws-guardduty-update-detector-config: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-guardduty-create-publishing-destination: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-macie-create-member:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-events-put-subscription-policy:build
+
+@aws-accelerator/constructs-aws-identity-center-enable-organization-admin-account:   dist/index.js  9.7mb ⚠️
+@aws-accelerator/constructs-aws-guardduty-update-detector-config:   dist/index.js  794.0kb
+@aws-accelerator/constructs-aws-guardduty-create-publishing-destination:   dist/index.js  794.5kb
+
+> @aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup:build
+
+
+> @aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference:build
+
+
+> @aws-accelerator/constructs-aws-ec2-prefix-list-route:build
+
+@aws-accelerator/constructs-aws-iam-update-account-password-policy:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-get-vpc-id:build
+
+@aws-accelerator/constructs-aws-fms-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-fms-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-fms-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-put-subscription-policy: 
+@aws-accelerator/constructs-aws-events-put-subscription-policy: ·[1G@aws-accelerator/constructs-aws-events-put-subscription-policy: 
+@aws-accelerator/constructs-aws-events-put-subscription-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-security-hub-events-log: 
+@aws-accelerator/constructs-aws-events-security-hub-events-log: ·[1G@aws-accelerator/constructs-aws-events-security-hub-events-log: 
+@aws-accelerator/constructs-aws-events-security-hub-events-log: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference: 
+@aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference: ·[1G@aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference: 
+@aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-prefix-list-route: 
+@aws-accelerator/constructs-aws-ec2-prefix-list-route: ·[1G@aws-accelerator/constructs-aws-ec2-prefix-list-route: 
+@aws-accelerator/constructs-aws-ec2-prefix-list-route: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-put-subscription-policy:   dist/index.js  749.0kb
+
+> @aws-accelerator/constructs-aws-ec2-get-subnet-id:build
+
+@aws-accelerator/constructs-aws-ec2-get-vpc-id: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-security-hub-events-log:   dist/index.js  745.8kb
+@aws-accelerator/constructs-aws-fms-enable-organization-admin-account:   dist/index.js  9.6mb ⚠️
+@aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup: 
+@aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup: ·[1G@aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-firewall-config-replacements:build
+
+
+> @aws-accelerator/constructs-aws-ec2-enable-ebs-encryption:build
+
+@aws-accelerator/constructs-aws-ec2-transit-gateway-prefix-list-reference:   dist/index.js  1.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules:build
+
+@aws-accelerator/constructs-aws-ec2-prefix-list-route:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route:build
+
+@aws-accelerator/constructs-aws-ec2-get-vpc-id:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-elasticloadbalancingv2-nlb-ip-lookup:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway:build
+
+
+> @aws-accelerator/constructs-accept-transit-gateway-peering-attachment:build
+
+@aws-accelerator/constructs-firewall-config-replacements: 
+@aws-accelerator/constructs-firewall-config-replacements: ·[1G@aws-accelerator/constructs-firewall-config-replacements: 
+@aws-accelerator/constructs-firewall-config-replacements: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption: 
+@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption: ·[1G@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption: 
+@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-get-subnet-id: 
+@aws-accelerator/constructs-aws-ec2-get-subnet-id: ·[1G@aws-accelerator/constructs-aws-ec2-get-subnet-id: 
+@aws-accelerator/constructs-aws-ec2-get-subnet-id: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules: 
+@aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules: ·[1G@aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route: 
+@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route: ·[1G@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route: 
+@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-enable-ebs-encryption:   dist/index.js  1.9mb ⚠️
+@aws-accelerator/constructs-firewall-config-replacements:   dist/index.js      2.0mb ⚠️
+@aws-accelerator/constructs-firewall-config-replacements:   dist/index.js.map  7.6mb
+@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway: 
+@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway: ·[1G@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway: 
+@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-directory-service-share-directory:build
+
+
+> @aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation:build
+
+@aws-accelerator/constructs-aws-ec2-get-subnet-id:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-directconnect-gateway-association-proposal:build
+
+@aws-accelerator/constructs-accept-transit-gateway-peering-attachment: 
+@aws-accelerator/constructs-accept-transit-gateway-peering-attachment: ·[1G@aws-accelerator/constructs-accept-transit-gateway-peering-attachment: 
+@aws-accelerator/constructs-accept-transit-gateway-peering-attachment: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-cross-account-customer-gateway:   dist/index.js  1.6mb ⚠️
+@aws-accelerator/config: ·[1G$ ts-json-schema-generator --path lib/models/customizations-config.ts --type ICustomizationsConfig -o lib/schemas/customizations-config.json
+@aws-accelerator/constructs-aws-ec2-delete-default-security-group-rules:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-directconnect-direct-connect-gateway:build
+
+
+> @aws-accelerator/constructs-aws-detective-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-ec2-cross-account-transit-gateway-route:   dist/index.js  1.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-cur-cross-region-report-definition:build
+
+@aws-accelerator/constructs-accept-transit-gateway-peering-attachment:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-control-tower-create-accounts:build
+
+@aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation: 
+@aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation: ·[1G@aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation: 
+@aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal: 
+@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal: ·[1G@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal: 
+@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directory-service-share-directory: 
+@aws-accelerator/constructs-aws-directory-service-share-directory: ·[1G@aws-accelerator/constructs-aws-directory-service-share-directory: 
+@aws-accelerator/constructs-aws-directory-service-share-directory: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-detective-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-detective-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-detective-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-detective-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway: 
+@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway: ·[1G@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway: 
+@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directconnect-virtual-interface-allocation:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-directory-service-share-directory:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-cur-cross-region-report-definition: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directconnect-gateway-association-proposal:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-detective-enable-organization-admin-account:   dist/index.js  374.6kb
+
+> @aws-accelerator/constructs-aws-configservice-config-recorder:build
+
+
+> @aws-accelerator/constructs-aws-cloudwatch-logs-create-log-groups:build
+
+
+> @aws-accelerator/constructs-aws-certificate-manager-create-certificate:build
+
+
+> @aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-control-tower-create-accounts: 
+@aws-accelerator/constructs-aws-control-tower-create-accounts: ·[1G@aws-accelerator/constructs-aws-control-tower-create-accounts: 
+@aws-accelerator/constructs-aws-control-tower-create-accounts: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-control-tower-create-accounts:   dist/index.js      666b 
+@aws-accelerator/constructs-aws-control-tower-create-accounts:   dist/index.js.map  1.5kb
+@aws-accelerator/constructs-aws-directconnect-direct-connect-gateway:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/lambdas-validate-environment-config:build
+
+
+> @aws-accelerator/lambdas-detach-quarantine-scp:build
+
+@aws-accelerator/constructs-aws-cur-cross-region-report-definition:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/lambdas-control-tower-notifications-forwarder:build
+
+@aws-accelerator/constructs-aws-certificate-manager-create-certificate: 
+@aws-accelerator/constructs-aws-certificate-manager-create-certificate: ·[1G@aws-accelerator/constructs-aws-certificate-manager-create-certificate: 
+@aws-accelerator/constructs-aws-certificate-manager-create-certificate: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-cloudwatch-logs-create-log-groups: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-configservice-config-recorder: 
+@aws-accelerator/constructs-aws-configservice-config-recorder: ·[1G@aws-accelerator/constructs-aws-configservice-config-recorder: 
+@aws-accelerator/constructs-aws-configservice-config-recorder: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-configservice-config-recorder:   dist/index.js  495.3kb
+@aws-accelerator/constructs-aws-cloudwatch-logs-create-log-groups:   dist/index.js  749.2kb
+
+> @aws-accelerator/lambdas-attach-quarantine-scp:build
+
+
+> @aws-accelerator/lambdas-control-tower-notifications:build
+
+@aws-accelerator/lambdas-validate-environment-config: 
+@aws-accelerator/lambdas-validate-environment-config: ·[1G@aws-accelerator/lambdas-validate-environment-config: 
+@aws-accelerator/lambdas-validate-environment-config: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lambdas-detach-quarantine-scp: 
+@aws-accelerator/lambdas-detach-quarantine-scp: ·[1G@aws-accelerator/lambdas-detach-quarantine-scp: 
+@aws-accelerator/lambdas-detach-quarantine-scp: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lambdas-control-tower-notifications-forwarder: 
+@aws-accelerator/lambdas-control-tower-notifications-forwarder: ·[1G@aws-accelerator/lambdas-control-tower-notifications-forwarder: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-auditmanager-enable-organization-admin-account:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-certificate-manager-create-certificate:   dist/index.js  9.9mb ⚠️
+
+> @aws-accelerator/lambdas-control-tower-ou-events:build
+
+
+> @aws-accelerator/lambdas-sns-topic-forwarder:build
+
+@aws-accelerator/lambdas-control-tower-notifications-forwarder:   dist/index.js      409.5kb
+@aws-accelerator/lambdas-control-tower-notifications-forwarder:   dist/index.js.map    1.5mb
+
+> @aws-accelerator/constructs-aws-auditmanager-create-reports-destination:build
+
+@aws-accelerator/lambdas-control-tower-notifications: 
+@aws-accelerator/lambdas-control-tower-notifications: ·[1G@aws-accelerator/lambdas-control-tower-notifications: 
+@aws-accelerator/lambdas-control-tower-notifications: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lambdas-attach-quarantine-scp: 
+@aws-accelerator/lambdas-attach-quarantine-scp: ·[1G@aws-accelerator/lambdas-attach-quarantine-scp: 
+@aws-accelerator/lambdas-attach-quarantine-scp: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lambdas-control-tower-notifications:   dist/index.js      593.1kb
+@aws-accelerator/lambdas-control-tower-notifications:   dist/index.js.map    2.1mb
+
+> @aws-accelerator/constructs-aws-budgets-cross-region-definition:build
+
+@aws-accelerator/lambdas-detach-quarantine-scp:   dist/index.js       9.3mb ⚠️
+@aws-accelerator/lambdas-detach-quarantine-scp:   dist/index.js.map  30.9mb
+
+> @aws-accelerator/constructs-aws-cloudformation-get-resource-type:build
+
+@aws-accelerator/lambdas-validate-environment-config:   dist/index.js      10.6mb ⚠️
+@aws-accelerator/lambdas-validate-environment-config:   dist/index.js.map  35.7mb
+
+> @aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy:build
+
+@aws-accelerator/lambdas-control-tower-ou-events: 
+@aws-accelerator/lambdas-control-tower-ou-events: ·[1G@aws-accelerator/lambdas-control-tower-ou-events: 
+@aws-accelerator/lambdas-control-tower-ou-events: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/lambdas-sns-topic-forwarder: 
+@aws-accelerator/lambdas-sns-topic-forwarder: ·[1G@aws-accelerator/lambdas-sns-topic-forwarder: 
+@aws-accelerator/lambdas-sns-topic-forwarder: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-auditmanager-create-reports-destination: 
+@aws-accelerator/constructs-aws-auditmanager-create-reports-destination: ·[1G@aws-accelerator/constructs-aws-auditmanager-create-reports-destination: 
+@aws-accelerator/constructs-aws-auditmanager-create-reports-destination: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/lambdas-control-tower-ou-events:   dist/index.js      571.7kb
+@aws-accelerator/lambdas-control-tower-ou-events:   dist/index.js.map    2.0mb
+
+> @aws-accelerator/constructs-aws-configservice-update-tags:build
+
+@aws-accelerator/lambdas-sns-topic-forwarder:   dist/index.js      409.2kb
+@aws-accelerator/lambdas-sns-topic-forwarder:   dist/index.js.map    1.5mb
+
+> @aws-accelerator/constructs-aws-control-tower-create-accounts-status:build
+
+@aws-accelerator/lambdas-attach-quarantine-scp:   dist/index.js       9.6mb ⚠️
+@aws-accelerator/lambdas-attach-quarantine-scp:   dist/index.js.map  32.4mb
+@aws-accelerator/constructs-aws-budgets-cross-region-definition: 
+@aws-accelerator/constructs-aws-budgets-cross-region-definition: ·[1G@aws-accelerator/constructs-aws-budgets-cross-region-definition: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-detective-create-members:build
+
+@aws-accelerator/constructs-aws-cloudformation-get-resource-type: 
+@aws-accelerator/constructs-aws-cloudformation-get-resource-type: ·[1G@aws-accelerator/constructs-aws-cloudformation-get-resource-type: 
+@aws-accelerator/constructs-aws-cloudformation-get-resource-type: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-auditmanager-create-reports-destination:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-detective-update-graph-config:build
+
+@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy: 
+@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy: ·[1G@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy: 
+@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 --external:aws-sdk index.ts
+@aws-accelerator/constructs-aws-cloudformation-get-resource-type:   dist/index.js  525.2kb
+
+> @aws-accelerator/constructs-aws-directconnect-gateway-association:build
+
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status: 
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status: ·[1G@aws-accelerator/constructs-aws-control-tower-create-accounts-status: 
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-budgets-cross-region-definition:   dist/index.js  9.6mb ⚠️
+@aws-accelerator/constructs-aws-cloudwatch-logs-put-account-policy:   dist/index.js  747.5kb
+
+> @aws-accelerator/constructs-aws-directconnect-virtual-interface:build
+
+@aws-accelerator/constructs-aws-configservice-update-tags: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-directory-service-create-log-subscription:build
+
+@aws-accelerator/constructs-aws-detective-create-members: 
+@aws-accelerator/constructs-aws-detective-create-members: ·[1G@aws-accelerator/constructs-aws-detective-create-members: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-configservice-update-tags:   dist/index.js  491.9kb
+
+> @aws-accelerator/constructs-aws-directory-service-update-resolver-role:build
+
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status:   dist/index.js      901.0kb
+@aws-accelerator/constructs-aws-control-tower-create-accounts-status:   dist/index.js.map    3.5mb
+
+> @aws-accelerator/constructs-aws-ec2-pre-warm-account-status:build
+
+@aws-accelerator/constructs-aws-detective-update-graph-config: 
+@aws-accelerator/constructs-aws-detective-update-graph-config: ·[1G@aws-accelerator/constructs-aws-detective-update-graph-config: 
+@aws-accelerator/constructs-aws-detective-update-graph-config: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-detective-update-graph-config:   dist/index.js  364.8kb
+
+> @aws-accelerator/constructs-aws-ec2-cross-account-route:build
+
+@aws-accelerator/constructs-aws-detective-create-members:   dist/index.js  9.6mb ⚠️
+@aws-accelerator/constructs-aws-directconnect-gateway-association: 
+@aws-accelerator/constructs-aws-directconnect-gateway-association: ·[1G@aws-accelerator/constructs-aws-directconnect-gateway-association: 
+@aws-accelerator/constructs-aws-directconnect-gateway-association: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directconnect-virtual-interface: 
+@aws-accelerator/constructs-aws-directconnect-virtual-interface: ·[1G@aws-accelerator/constructs-aws-directconnect-virtual-interface: 
+@aws-accelerator/constructs-aws-directconnect-virtual-interface: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-ec2-custom-vpn-connection:build
+
+@aws-accelerator/constructs-aws-directory-service-create-log-subscription: 
+@aws-accelerator/constructs-aws-directory-service-create-log-subscription: ·[1G@aws-accelerator/constructs-aws-directory-service-create-log-subscription: 
+@aws-accelerator/constructs-aws-directory-service-create-log-subscription: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directory-service-update-resolver-role: 
+@aws-accelerator/constructs-aws-directory-service-update-resolver-role: ·[1G@aws-accelerator/constructs-aws-directory-service-update-resolver-role: 
+@aws-accelerator/constructs-aws-directory-service-update-resolver-role: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status: 
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status: ·[1G@aws-accelerator/constructs-aws-ec2-pre-warm-account-status: 
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-directconnect-gateway-association:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-directconnect-virtual-interface:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-delete-default-vpc:build
+
+
+> @aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin:build
+
+@aws-accelerator/constructs-aws-directory-service-create-log-subscription:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr:build
+
+@aws-accelerator/constructs-aws-ec2-cross-account-route: 
+@aws-accelerator/constructs-aws-ec2-cross-account-route: ·[1G@aws-accelerator/constructs-aws-ec2-cross-account-route: 
+@aws-accelerator/constructs-aws-ec2-cross-account-route: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-directory-service-update-resolver-role:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment:build
+
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status:   dist/index.js      1.9mb ⚠️
+@aws-accelerator/constructs-aws-ec2-pre-warm-account-status:   dist/index.js.map  7.3mb
+@aws-accelerator/constructs-aws-ec2-custom-vpn-connection: 
+@aws-accelerator/constructs-aws-ec2-custom-vpn-connection: ·[1G@aws-accelerator/constructs-aws-ec2-custom-vpn-connection: 
+@aws-accelerator/constructs-aws-ec2-custom-vpn-connection: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-ec2-ipam-subnet:build
+
+@aws-accelerator/constructs-aws-ec2-cross-account-route:   dist/index.js  1.9mb ⚠️
+
+> @aws-accelerator/constructs-aws-ec2-transit-gateway-association:build
+
+@aws-accelerator/constructs-aws-ec2-delete-default-vpc: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-custom-vpn-connection:   dist/index.js  1.7mb ⚠️
+@aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-ec2-transit-gateway-propagation:build
+
+@aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment: 
+@aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment: ·[1G@aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment: 
+@aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-ipam-subnet: 
+@aws-accelerator/constructs-aws-ec2-ipam-subnet: ·[1G@aws-accelerator/constructs-aws-ec2-ipam-subnet: 
+@aws-accelerator/constructs-aws-ec2-ipam-subnet: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-delete-default-vpc:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-events-move-account:build
+
+@aws-accelerator/constructs-aws-ec2-get-ipam-subnet-cidr:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-ec2-enable-ipam-organization-admin:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-events-revert-scp-changes:build
+
+
+> @aws-accelerator/constructs-aws-firehose-record-processing:build
+
+@aws-accelerator/constructs-aws-ec2-get-transit-gateway-attachment:   dist/index.js  1.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-guardduty-create-members:build
+
+@aws-accelerator/constructs-aws-ec2-ipam-subnet:   dist/index.js  1.7mb ⚠️
+
+> @aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account:build
+
+@aws-accelerator/constructs-aws-ec2-transit-gateway-association: 
+@aws-accelerator/constructs-aws-ec2-transit-gateway-association: ·[1G@aws-accelerator/constructs-aws-ec2-transit-gateway-association: 
+@aws-accelerator/constructs-aws-ec2-transit-gateway-association: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation: 
+@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation: ·[1G@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation: 
+@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ec2-transit-gateway-association:   dist/index.js  1.6mb ⚠️
+@aws-accelerator/constructs-aws-events-move-account: 
+@aws-accelerator/constructs-aws-events-move-account: ·[1G@aws-accelerator/constructs-aws-events-move-account: 
+@aws-accelerator/constructs-aws-events-move-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-iam-create-service-linked-role:build
+
+@aws-accelerator/constructs-aws-events-revert-scp-changes: ·[1G$ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/config: ·[1G$ ts-json-schema-generator --path lib/models/network-config.ts --type INetworkConfig -o lib/schemas/network-config.json
+@aws-accelerator/constructs-aws-ec2-transit-gateway-propagation:   dist/index.js  1.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments:build
+
+@aws-accelerator/constructs-aws-firehose-record-processing: 
+@aws-accelerator/constructs-aws-firehose-record-processing: ·[1G@aws-accelerator/constructs-aws-firehose-record-processing: 
+@aws-accelerator/constructs-aws-firehose-record-processing: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account: ·[1G@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account: 
+@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-guardduty-create-members: 
+@aws-accelerator/constructs-aws-guardduty-create-members: ·[1G@aws-accelerator/constructs-aws-guardduty-create-members: 
+@aws-accelerator/constructs-aws-guardduty-create-members: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-firehose-record-processing:   dist/index.js  728.0kb
+
+> @aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata:build
+
+@aws-accelerator/constructs-aws-guardduty-create-members:   dist/index.js  899.3kb
+
+> @aws-accelerator/constructs-aws-kms-put-key-policy:build
+
+@aws-accelerator/constructs-aws-events-move-account:   dist/index.js  9.8mb ⚠️
+
+> @aws-accelerator/constructs-aws-macie-enable-macie:build
+
+@aws-accelerator/constructs-aws-guardduty-enable-organization-admin-account:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments: 
+@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments: ·[1G@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments: 
+@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-macie-put-export-config-classification:build
+
+@aws-accelerator/constructs-aws-iam-create-service-linked-role: 
+@aws-accelerator/constructs-aws-iam-create-service-linked-role: ·[1G@aws-accelerator/constructs-aws-iam-create-service-linked-role: 
+@aws-accelerator/constructs-aws-iam-create-service-linked-role: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-events-revert-scp-changes:   dist/index.js      10.4mb ⚠️
+@aws-accelerator/constructs-aws-events-revert-scp-changes:   dist/index.js.map  35.2mb
+
+> @aws-accelerator/constructs-enable-opt-in-regions-status:build
+
+@aws-accelerator/constructs-aws-identitystore-build-identity-center-assignments:   dist/index.js  771.4kb
+
+> @aws-accelerator/constructs-aws-organizations-create-accounts:build
+
+@aws-accelerator/constructs-aws-iam-create-service-linked-role:   dist/index.js  551.6kb
+
+> @aws-accelerator/constructs-aws-organizations-create-organizational-units:build
+
+@aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata: ·[1G$ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-kms-put-key-policy: 
+@aws-accelerator/constructs-aws-kms-put-key-policy: ·[1G@aws-accelerator/constructs-aws-kms-put-key-policy: 
+@aws-accelerator/constructs-aws-kms-put-key-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-macie-enable-macie: 
+@aws-accelerator/constructs-aws-macie-enable-macie: ·[1G@aws-accelerator/constructs-aws-macie-enable-macie: 
+@aws-accelerator/constructs-aws-macie-enable-macie: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-identity-center-get-identity-center-instance-metadata:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-macie-put-export-config-classification: 
+@aws-accelerator/constructs-aws-macie-put-export-config-classification: ·[1G@aws-accelerator/constructs-aws-macie-put-export-config-classification: 
+@aws-accelerator/constructs-aws-macie-put-export-config-classification: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-organizations-enable-aws-service-access:build
+
+@aws-accelerator/constructs-enable-opt-in-regions-status: 
+@aws-accelerator/constructs-enable-opt-in-regions-status: ·[1G@aws-accelerator/constructs-enable-opt-in-regions-status: 
+@aws-accelerator/constructs-enable-opt-in-regions-status: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-kms-put-key-policy:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-macie-put-export-config-classification:   dist/index.js  591.5kb
+
+> @aws-accelerator/constructs-aws-organizations-invite-account-to-organization:build
+
+@aws-accelerator/constructs-aws-macie-enable-macie:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-organizations-move-account:build
+
+@aws-accelerator/constructs-aws-organizations-create-accounts: 
+@aws-accelerator/constructs-aws-organizations-create-accounts: ·[1G@aws-accelerator/constructs-aws-organizations-create-accounts: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs-aws-organizations-create-organizational-units: 
+@aws-accelerator/constructs-aws-organizations-create-organizational-units: ·[1G@aws-accelerator/constructs-aws-organizations-create-organizational-units: 
+@aws-accelerator/constructs-aws-organizations-create-organizational-units: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+
+> @aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization:build
+
+@aws-accelerator/constructs-aws-organizations-create-accounts:   dist/index.js      666b 
+@aws-accelerator/constructs-aws-organizations-create-accounts:   dist/index.js.map  1.5kb
+
+> @aws-accelerator/constructs-aws-ram-get-resource-share-item:build
+
+@aws-accelerator/constructs-enable-opt-in-regions-status:   dist/index.js      793.3kb
+@aws-accelerator/constructs-enable-opt-in-regions-status:   dist/index.js.map    3.1mb
+
+> @aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses:build
+
+@aws-accelerator/constructs-aws-organizations-enable-aws-service-access: 
+@aws-accelerator/constructs-aws-organizations-enable-aws-service-access: ·[1G@aws-accelerator/constructs-aws-organizations-enable-aws-service-access: 
+@aws-accelerator/constructs-aws-organizations-enable-aws-service-access: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-create-organizational-units:   dist/index.js  10.2mb ⚠️
+
+> @aws-accelerator/constructs-aws-route53-resolver-query-logging-config:build
+
+@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization: 
+@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization: ·[1G@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization: 
+@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-move-account: 
+@aws-accelerator/constructs-aws-organizations-move-account: ·[1G@aws-accelerator/constructs-aws-organizations-move-account: 
+@aws-accelerator/constructs-aws-organizations-move-account: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ram-get-resource-share-item: 
+@aws-accelerator/constructs-aws-ram-get-resource-share-item: ·[1G@aws-accelerator/constructs-aws-ram-get-resource-share-item: 
+@aws-accelerator/constructs-aws-ram-get-resource-share-item: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-invite-account-to-organization: 
+@aws-accelerator/constructs-aws-organizations-invite-account-to-organization: ·[1G@aws-accelerator/constructs-aws-organizations-invite-account-to-organization: 
+@aws-accelerator/constructs-aws-organizations-invite-account-to-organization: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses: 
+@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses: ·[1G@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses: 
+@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-organizations-move-account:   dist/index.js  1.1mb ⚠️
+
+> @aws-accelerator/constructs-aws-route53-associate-hosted-zones:build
+
+@aws-accelerator/constructs-aws-organizations-enable-aws-service-access:   dist/index.js  9.6mb ⚠️
+
+> @aws-accelerator/constructs-aws-s3-put-bucket-policy:build
+
+@aws-accelerator/constructs-aws-organizations-invite-account-to-organization:   dist/index.js  891.8kb
+
+> @aws-accelerator/constructs-aws-s3-put-bucket-replication:build
+
+@aws-accelerator/constructs-aws-ram-enable-sharing-with-aws-organization:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-s3-validate-bucket-config:build
+
+@aws-accelerator/constructs-aws-ram-get-resource-share-item:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-securityhub-create-members:build
+
+@aws-accelerator/constructs-aws-route53-resolver-get-endpoint-addresses:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-securityhub-region-aggregation:build
+
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config: 
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config: ·[1G@aws-accelerator/constructs-aws-route53-resolver-query-logging-config: 
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-route53-associate-hosted-zones: 
+@aws-accelerator/constructs-aws-route53-associate-hosted-zones: ·[1G@aws-accelerator/constructs-aws-route53-associate-hosted-zones: 
+@aws-accelerator/constructs-aws-route53-associate-hosted-zones: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-put-bucket-policy: 
+@aws-accelerator/constructs-aws-s3-put-bucket-policy: ·[1G@aws-accelerator/constructs-aws-s3-put-bucket-policy: 
+@aws-accelerator/constructs-aws-s3-put-bucket-policy: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-validate-bucket-config: 
+@aws-accelerator/constructs-aws-s3-validate-bucket-config: ·[1G@aws-accelerator/constructs-aws-s3-validate-bucket-config: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-put-bucket-replication: 
+@aws-accelerator/constructs-aws-s3-put-bucket-replication: ·[1G@aws-accelerator/constructs-aws-s3-put-bucket-replication: 
+@aws-accelerator/constructs-aws-s3-put-bucket-replication: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-route53-resolver-query-logging-config:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id:build
+
+@aws-accelerator/constructs-aws-securityhub-create-members: 
+@aws-accelerator/constructs-aws-securityhub-create-members: ·[1G@aws-accelerator/constructs-aws-securityhub-create-members: 
+@aws-accelerator/constructs-aws-securityhub-create-members: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-securityhub-region-aggregation: 
+@aws-accelerator/constructs-aws-securityhub-region-aggregation: ·[1G@aws-accelerator/constructs-aws-securityhub-region-aggregation: 
+@aws-accelerator/constructs-aws-securityhub-region-aggregation: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-s3-put-bucket-policy:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-securityhub-create-members:   dist/index.js  895.7kb
+
+> @aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org:build
+
+
+> @aws-accelerator/constructs-aws-ssm-put-param-value:build
+
+@aws-accelerator/constructs-aws-s3-put-bucket-replication:   dist/index.js  9.3mb ⚠️
+
+> @aws-accelerator/constructs-aws-ssm-share-document:build
+
+@aws-accelerator/constructs-aws-s3-validate-bucket-config:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-route53-associate-hosted-zones:   dist/index.js  12.3mb ⚠️
+@aws-accelerator/constructs-aws-securityhub-region-aggregation:   dist/index.js  9.3mb ⚠️
+@aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id: 
+@aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id: ·[1G@aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id: 
+@aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-servicecatalog-get-portfolio-id:   dist/index.js  750.1kb
+@aws-accelerator/constructs-aws-ssm-put-param-value: 
+@aws-accelerator/constructs-aws-ssm-put-param-value: ·[1G@aws-accelerator/constructs-aws-ssm-put-param-value: 
+@aws-accelerator/constructs-aws-ssm-put-param-value: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org: 
+@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org: ·[1G@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org: 
+@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ssm-share-document: 
+@aws-accelerator/constructs-aws-ssm-share-document: ·[1G@aws-accelerator/constructs-aws-ssm-share-document: 
+@aws-accelerator/constructs-aws-ssm-share-document: $ esbuild --minify --bundle --outfile=./dist/index.js --platform=node --target=node18 index.ts
+@aws-accelerator/constructs-aws-ssm-put-param-value:   dist/index.js  915.2kb
+@aws-accelerator/constructs-aws-servicecatalog-share-portfolio-with-org:   dist/index.js  753.7kb
+@aws-accelerator/constructs-aws-ssm-share-document:   dist/index.js  913.0kb
+
+> @aws-accelerator/constructs:build
+
+
+> @aws-accelerator/tools:build
+
+
+> @aws-accelerator/load-config-table:build
+
+
+> @aws-accelerator/lza-modules:build
+
+@aws-accelerator/load-config-table: 
+@aws-accelerator/load-config-table: ·[1G@aws-accelerator/load-config-table: $ esbuild --minify --bundle --sourcemap --platform=node --target=node18 --outfile=./dist/index.js index.ts
+@aws-accelerator/constructs: 
+@aws-accelerator/constructs: ·[1G@aws-accelerator/constructs: $ tsc
+@aws-accelerator/load-config-table: ▲ [WARNING] The "??" operator here will always return the left operand [suspicious-nullish-coalescing]
+@aws-accelerator/load-config-table:     ../../../../config/validator/accounts-config-validator.ts:164:84:
+@aws-accelerator/load-config-table:       164 │ ......values.mandatoryAccounts, ...values.workloadAccounts] ?? []) {
+@aws-accelerator/load-config-table:           ╵                                                             ~~
+@aws-accelerator/load-config-table:   The left operand of the "??" operator here will never be null or undefined, so it will always be returned. This usually indicates a bug in your code:
+@aws-accelerator/load-config-table:     ../../../../config/validator/accounts-config-validator.ts:164:26:
+@aws-accelerator/load-config-table:       164 │ ...ccount of [...values.mandatoryAccounts, ...values.workloadAcco...
+@aws-accelerator/load-config-table:           ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@aws-accelerator/load-config-table: ▲ [WARNING] The "??" operator here will always return the left operand [suspicious-nullish-coalescing]
+@aws-accelerator/load-config-table:     ../../../../config/validator/network-config-validator/network-firewall-validator.ts:298:86:
+@aws-accelerator/load-config-table:       298 │ ...ibutes.sources ?? []), ...(attributes.destinations ?? [])] ?? [];
+@aws-accelerator/load-config-table:           ╵                                                               ~~
+@aws-accelerator/load-config-table:   The left operand of the "??" operator here will never be null or undefined, so it will always be returned. This usually indicates a bug in your code:
+@aws-accelerator/load-config-table:     ../../../../config/validator/network-config-validator/network-firewall-validator.ts:298:18:
+@aws-accelerator/load-config-table:       298 │ ...t cidrs = [...(attributes.sources ?? []), ...(attributes.desti...
+@aws-accelerator/load-config-table:           ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@aws-accelerator/load-config-table: ▲ [WARNING] The "??" operator here will always return the left operand [suspicious-nullish-coalescing]
+@aws-accelerator/load-config-table:     ../../../../config/validator/network-config-validator/network-firewall-validator.ts:349:99:
+@aws-accelerator/load-config-table:       349 │ ...estinationPorts ?? []), ...(attributes.sourcePorts ?? [])] ?? [];
+@aws-accelerator/load-config-table:           ╵                                                               ~~
+@aws-accelerator/load-config-table:   The left operand of the "??" operator here will never be null or undefined, so it will always be returned. This usually indicates a bug in your code:
+@aws-accelerator/load-config-table:     ../../../../config/validator/network-config-validator/network-firewall-validator.ts:349:23:
+@aws-accelerator/load-config-table:       349 │ ...tRanges = [...(attributes.destinationPorts ?? []), ...(attribu...
+@aws-accelerator/load-config-table:           ╵              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+@aws-accelerator/lza-modules: 
+@aws-accelerator/lza-modules: ·[1G@aws-accelerator/lza-modules: 
+@aws-accelerator/lza-modules: $ tsc
+@aws-accelerator/tools: 
+@aws-accelerator/tools: ·[1G@aws-accelerator/tools: 
+@aws-accelerator/tools: $ tsc
+@aws-accelerator/load-config-table: 3 warnings
+@aws-accelerator/load-config-table:   dist/index.js      34.8mb ⚠️
+@aws-accelerator/load-config-table:   dist/index.js.map  96.4mb
+
+> @aws-accelerator/accelerator:build
+
+@aws-accelerator/accelerator: 
+@aws-accelerator/accelerator: ·[1G@aws-accelerator/accelerator: $ tsc
+
+> @aws-accelerator/installer:build
+
+@aws-accelerator/installer: 
+@aws-accelerator/installer: ·[1G@aws-accelerator/installer: 
+@aws-accelerator/installer: $ tsc
+
+
+
+ Lerna (powered by Nx)   Successfully ran target build for 132 projects
+
+
+Done in 195.29s.
+
+[Container] 2025/01/19 15:54:54.938530 Running command cd packages/@aws-accelerator/installer
+
+[Container] 2025/01/19 15:54:54.944139 Running command set -e && if [ "$BOOTSTRAPPED_HOME" = "no" ]; then yarn run cdk bootstrap --toolkitStackName AWSAccelerator-CDKToolkit aws://614886374079/us-east-1 --qualifier accel; fi
+yarn run v1.22.22
+$ cdk bootstrap --toolkitStackName AWSAccelerator-CDKToolkit aws://614886374079/us-east-1 --qualifier accel
+ ⏳  Bootstrapping environment aws://614886374079/us-east-1...
+Trusted accounts for deployment: (none)
+Trusted accounts for lookup: (none)
+Using default execution policy of 'arn:aws:iam::aws:policy/AdministratorAccess'. Pass '--cloudformation-execution-policies' to customize.
+AWSAccelerator-CDKToolkit: creating CloudFormation changeset...
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:05 PM | REVIEW_IN_PROGRESS   | AWS::CloudFormation::Stack | AWSAccelerator-CDKToolkit User Initiated
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:11 PM | CREATE_IN_PROGRESS   | AWS::CloudFormation::Stack | AWSAccelerator-CDKToolkit User Initiated
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::S3::Bucket         | StagingBucket 
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::ECR::Repository    | ContainerAssetsRepository 
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | FilePublishingRole 
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | ImagePublishingRole 
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter     | CdkBootstrapVersion 
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | LookupRole 
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | CloudFormationExecutionRole 
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | FilePublishingRole Resource creation Initiated
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter     | CdkBootstrapVersion Resource creation Initiated
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:14 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | ImagePublishingRole Resource creation Initiated
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:15 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | LookupRole Resource creation Initiated
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:15 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | CloudFormationExecutionRole Resource creation Initiated
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:15 PM | CREATE_IN_PROGRESS   | AWS::ECR::Repository    | ContainerAssetsRepository Resource creation Initiated
+AWSAccelerator-CDKToolkit |  0/12 | 3:55:15 PM | CREATE_IN_PROGRESS   | AWS::S3::Bucket         | StagingBucket Resource creation Initiated
+AWSAccelerator-CDKToolkit |  1/12 | 3:55:15 PM | CREATE_COMPLETE      | AWS::SSM::Parameter     | CdkBootstrapVersion 
+AWSAccelerator-CDKToolkit |  2/12 | 3:55:15 PM | CREATE_COMPLETE      | AWS::ECR::Repository    | ContainerAssetsRepository 
+AWSAccelerator-CDKToolkit |  3/12 | 3:55:28 PM | CREATE_COMPLETE      | AWS::S3::Bucket         | StagingBucket 
+AWSAccelerator-CDKToolkit |  3/12 | 3:55:29 PM | CREATE_IN_PROGRESS   | AWS::S3::BucketPolicy   | StagingBucketPolicy 
+AWSAccelerator-CDKToolkit |  3/12 | 3:55:30 PM | CREATE_IN_PROGRESS   | AWS::S3::BucketPolicy   | StagingBucketPolicy Resource creation Initiated
+AWSAccelerator-CDKToolkit |  4/12 | 3:55:30 PM | CREATE_COMPLETE      | AWS::S3::BucketPolicy   | StagingBucketPolicy 
+AWSAccelerator-CDKToolkit |  5/12 | 3:55:32 PM | CREATE_COMPLETE      | AWS::IAM::Role          | FilePublishingRole 
+AWSAccelerator-CDKToolkit |  6/12 | 3:55:32 PM | CREATE_COMPLETE      | AWS::IAM::Role          | ImagePublishingRole 
+AWSAccelerator-CDKToolkit |  7/12 | 3:55:32 PM | CREATE_COMPLETE      | AWS::IAM::Role          | CloudFormationExecutionRole 
+AWSAccelerator-CDKToolkit |  8/12 | 3:55:32 PM | CREATE_COMPLETE      | AWS::IAM::Role          | LookupRole 
+AWSAccelerator-CDKToolkit |  8/12 | 3:55:33 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy        | FilePublishingRoleDefaultPolicy 
+AWSAccelerator-CDKToolkit |  8/12 | 3:55:33 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy        | ImagePublishingRoleDefaultPolicy 
+AWSAccelerator-CDKToolkit |  8/12 | 3:55:33 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | DeploymentActionRole 
+AWSAccelerator-CDKToolkit |  8/12 | 3:55:33 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy        | FilePublishingRoleDefaultPolicy Resource creation Initiated
+AWSAccelerator-CDKToolkit |  8/12 | 3:55:34 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy        | ImagePublishingRoleDefaultPolicy Resource creation Initiated
+AWSAccelerator-CDKToolkit |  8/12 | 3:55:34 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | DeploymentActionRole Resource creation Initiated
+AWSAccelerator-CDKToolkit |  9/12 | 3:55:49 PM | CREATE_COMPLETE      | AWS::IAM::Policy        | FilePublishingRoleDefaultPolicy 
+AWSAccelerator-CDKToolkit | 10/12 | 3:55:49 PM | CREATE_COMPLETE      | AWS::IAM::Policy        | ImagePublishingRoleDefaultPolicy 
+AWSAccelerator-CDKToolkit | 11/12 | 3:55:52 PM | CREATE_COMPLETE      | AWS::IAM::Role          | DeploymentActionRole 
+AWSAccelerator-CDKToolkit | 12/12 | 3:55:53 PM | CREATE_COMPLETE      | AWS::CloudFormation::Stack | AWSAccelerator-CDKToolkit 
+ ✅  Environment aws://614886374079/us-east-1 bootstrapped.
+
+Done in 62.04s.
+
+[Container] 2025/01/19 15:55:57.168807 Running command set -e &&  if [ "$BOOTSTRAPPED_GLOBAL" = "no" ]; then yarn run cdk bootstrap --toolkitStackName AWSAccelerator-CDKToolkit aws://614886374079/us-east-1 --qualifier accel; fi
+yarn run v1.22.22
+$ cdk bootstrap --toolkitStackName AWSAccelerator-CDKToolkit aws://614886374079/us-east-1 --qualifier accel
+ ⏳  Bootstrapping environment aws://614886374079/us-east-1...
+Trusted accounts for deployment: (none)
+Trusted accounts for lookup: (none)
+Using default execution policy of 'arn:aws:iam::aws:policy/AdministratorAccess'. Pass '--cloudformation-execution-policies' to customize.
+ ✅  Environment aws://614886374079/us-east-1 bootstrapped (no changes).
+
+Done in 2.86s.
+
+[Container] 2025/01/19 15:56:00.209648 Running command set -e && if [ $ENABLE_EXTERNAL_PIPELINE_ACCOUNT = "yes" ]; then
+                  if ! MANAGEMENT_ACCOUNT_CREDENTIAL=$(aws sts assume-role --role-arn arn:aws:iam::"$MANAGEMENT_ACCOUNT_ID":role/"$MANAGEMENT_ACCOUNT_ROLE_NAME" --role-session-name acceleratorAssumeRoleSession --query "Credentials.[AccessKeyId,SecretAccessKey,SessionToken]" --output text); then
+                    echo "Failed to assume $MANAGEMENT_ACCOUNT_ROLE_NAME role in management account $MANAGEMENT_ACCOUNT_ID"
+                    exit 1
+                  fi
+                  export $(printf "AWS_ACCESS_KEY_ID=%s AWS_SECRET_ACCESS_KEY=%s AWS_SESSION_TOKEN=%s" $MANAGEMENT_ACCOUNT_CREDENTIAL);
+                  if ! aws cloudformation describe-stacks --stack-name AWSAccelerator-CDKToolkit --region us-east-1; then MGMT_BOOTSTRAPPED_HOME="no"; fi;
+                  if ! aws cloudformation describe-stacks --stack-name AWSAccelerator-CDKToolkit --region us-east-1; then MGMT_BOOTSTRAPPED_GLOBAL="no"; fi;
+                  if [ "$MGMT_BOOTSTRAPPED_HOME" = "no" ]; then yarn run cdk bootstrap --toolkitStackName AWSAccelerator-CDKToolkit aws://$MANAGEMENT_ACCOUNT_ID/us-east-1 --qualifier accel; fi;
+                  if [ "$MGMT_BOOTSTRAPPED_GLOBAL" = "no" ]; then yarn run cdk bootstrap --toolkitStackName AWSAccelerator-CDKToolkit aws://$MANAGEMENT_ACCOUNT_ID/us-east-1 --qualifier accel; fi;
+                  unset AWS_ACCESS_KEY_ID;
+                  unset AWS_SECRET_ACCESS_KEY;
+                  unset AWS_SESSION_TOKEN;
+               fi
+
+[Container] 2025/01/19 15:56:00.214678 Running command cd ../accelerator
+
+[Container] 2025/01/19 15:56:00.219684 Running command aws ssm get-parameter --name /accelerator/migration --query "Parameter.Value" 2> /dev/null
+                  status=$?
+                  if [ $status -ne 0 ]; then
+                    echo "No SSM Parameter found, setting ENABLE_ASEA_MIGRATION to false";
+                    export ENABLE_ASEA_MIGRATION=false
+                  else
+                    echo "SSM Parameter Found, setting ENABLE_ASEA_MIGRATION to true"
+                    export ENABLE_ASEA_MIGRATION=true
+                  fi;
+No SSM Parameter found, setting ENABLE_ASEA_MIGRATION to false
+
+[Container] 2025/01/19 15:56:01.037285 Running command set -e && if [ $ENABLE_DIAGNOSTICS_PACK = "Yes" ]; then
+                yarn run ts-node --transpile-only cdk.ts deploy --require-approval never --stage diagnostics-pack --account 614886374079 --region us-east-1 --partition aws
+              fi
+yarn run v1.22.22
+$ /codebuild/output/src3754501672/src/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node --transpile-only cdk.ts deploy --require-approval never --stage diagnostics-pack --account 614886374079 --region us-east-1 --partition aws
+2025-01-19 15:56:02.484 | info | toolkit | Executing cdk deploy diagnostics-pack for aws://614886374079/us-east-1
+2025-01-19 15:56:05.298 | info | app | Begin Accelerator CDK App
+2025-01-19 15:56:05.670 | info | app | End Accelerator CDK App
+
+✨  Synthesis time: 3.37s
+
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1:  start: Building f8b879320290c267916a4e34ef49b0b49c97c072dbfafaac142f0674d8d9c1b5:614886374079-us-east-1
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1:  success: Built f8b879320290c267916a4e34ef49b0b49c97c072dbfafaac142f0674d8d9c1b5:614886374079-us-east-1
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1:  start: Building 40684bf9ed637dd7f9dffbc9d585e5a806b80ebc390d1dab4599b005ced3ecc3:614886374079-us-east-1
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1:  success: Built 40684bf9ed637dd7f9dffbc9d585e5a806b80ebc390d1dab4599b005ced3ecc3:614886374079-us-east-1
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1:  start: Publishing f8b879320290c267916a4e34ef49b0b49c97c072dbfafaac142f0674d8d9c1b5:614886374079-us-east-1
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1:  start: Publishing 40684bf9ed637dd7f9dffbc9d585e5a806b80ebc390d1dab4599b005ced3ecc3:614886374079-us-east-1
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1:  success: Published 40684bf9ed637dd7f9dffbc9d585e5a806b80ebc390d1dab4599b005ced3ecc3:614886374079-us-east-1
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1:  success: Published f8b879320290c267916a4e34ef49b0b49c97c072dbfafaac142f0674d8d9c1b5:614886374079-us-east-1
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1: deploying... [1/1]
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1: creating CloudFormation changeset...
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 0/8 | 3:56:06 PM | REVIEW_IN_PROGRESS   | AWS::CloudFormation::Stack | AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 User Initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 0/8 | 3:56:12 PM | CREATE_IN_PROGRESS   | AWS::CloudFormation::Stack | AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 User Initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 0/8 | 3:56:14 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | DiagnosticsProject/Role (DiagnosticsProjectRole29C23DD8) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 0/8 | 3:56:14 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | DiagnosticsPackLambdaRole (DiagnosticsPackLambdaRole5CC68755) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 0/8 | 3:56:15 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | DiagnosticsProject/Role (DiagnosticsProjectRole29C23DD8) Resource creation Initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 0/8 | 3:56:15 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role          | DiagnosticsPackLambdaRole (DiagnosticsPackLambdaRole5CC68755) Resource creation Initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 1/8 | 3:56:32 PM | CREATE_COMPLETE      | AWS::IAM::Role          | DiagnosticsProject/Role (DiagnosticsProjectRole29C23DD8) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 2/8 | 3:56:33 PM | CREATE_COMPLETE      | AWS::IAM::Role          | DiagnosticsPackLambdaRole (DiagnosticsPackLambdaRole5CC68755) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 2/8 | 3:56:34 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy        | DiagnosticsPackLambdaRole/DefaultPolicy (DiagnosticsPackLambdaRoleDefaultPolicy93B3F548) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 2/8 | 3:56:34 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy        | DiagnosticsPackLambdaRole/DefaultPolicy (DiagnosticsPackLambdaRoleDefaultPolicy93B3F548) Resource creation Initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 3/8 | 3:56:50 PM | CREATE_COMPLETE      | AWS::IAM::Policy        | DiagnosticsPackLambdaRole/DefaultPolicy (DiagnosticsPackLambdaRoleDefaultPolicy93B3F548) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 3/8 | 3:56:51 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function   | DiagnosticsFunction (DiagnosticsFunctionF6482E72) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 3/8 | 3:56:53 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function   | DiagnosticsFunction (DiagnosticsFunctionF6482E72) Resource creation Initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 3/8 | 3:56:53 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function   | DiagnosticsFunction (DiagnosticsFunctionF6482E72) Eventual consistency check initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 3/8 | 3:56:54 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup     | DiagnosticsFunctionLogGroup (DiagnosticsFunctionLogGroup65B6B182) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 3/8 | 3:56:55 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup     | DiagnosticsFunctionLogGroup (DiagnosticsFunctionLogGroup65B6B182) Resource creation Initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 4/8 | 3:56:59 PM | CREATE_COMPLETE      | AWS::Lambda::Function   | DiagnosticsFunction (DiagnosticsFunctionF6482E72) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 4/8 | 3:57:00 PM | CREATE_IN_PROGRESS   | AWS::CodeBuild::Project | DiagnosticsProject (DiagnosticsProject5D286B2E) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 4/8 | 3:57:01 PM | CREATE_IN_PROGRESS   | AWS::CodeBuild::Project | DiagnosticsProject (DiagnosticsProject5D286B2E) Resource creation Initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 5/8 | 3:57:02 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup     | DiagnosticsFunctionLogGroup (DiagnosticsFunctionLogGroup65B6B182) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 6/8 | 3:57:02 PM | CREATE_COMPLETE      | AWS::CodeBuild::Project | DiagnosticsProject (DiagnosticsProject5D286B2E) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 6/8 | 3:57:02 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy        | DiagnosticsProject/Role/DefaultPolicy (DiagnosticsProjectRoleDefaultPolicyEA9CD8D1) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 6/8 | 3:57:03 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy        | DiagnosticsProject/Role/DefaultPolicy (DiagnosticsProjectRoleDefaultPolicyEA9CD8D1) Resource creation Initiated
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 7/8 | 3:57:19 PM | CREATE_COMPLETE      | AWS::IAM::Policy        | DiagnosticsProject/Role/DefaultPolicy (DiagnosticsProjectRoleDefaultPolicyEA9CD8D1) 
+AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 | 8/8 | 3:57:19 PM | CREATE_COMPLETE      | AWS::CloudFormation::Stack | AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1 
+
+ ✅  AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1
+
+✨  Deployment time: 76.73s
+
+Stack ARN:
+arn:aws:cloudformation:us-east-1:614886374079:stack/AWSAccelerator-DiagnosticsPackStack-614886374079-us-east-1/e4aca330-d67d-11ef-b9f7-12f3af50b399
+
+✨  Total time: 80.1s
+
+Done in 82.17s.
+
+[Container] 2025/01/19 15:57:23.390474 Running command set -e && yarn run ts-node --transpile-only cdk.ts deploy --require-approval never --stage pipeline --account 614886374079 --region us-east-1 --partition aws
+yarn run v1.22.22
+$ /codebuild/output/src3754501672/src/source/packages/@aws-accelerator/accelerator/node_modules/.bin/ts-node --transpile-only cdk.ts deploy --require-approval never --stage pipeline --account 614886374079 --region us-east-1 --partition aws
+2025-01-19 15:57:24.838 | info | toolkit | Executing cdk deploy pipeline for aws://614886374079/us-east-1
+2025-01-19 15:57:27.597 | info | app | Begin Accelerator CDK App
+2025-01-19 15:57:28.400 | info | app | End Accelerator CDK App
+[Warning at /AWSAccelerator-PipelineStack-614886374079-us-east-1/Pipeline/SecureBucket/Resource] Unable to add necessary logging permissions to imported target bucket: AWSAccelerator-PipelineStack-614886374079-us-east-1/Pipeline/SecureBucket/TokenToken_52-S3LogsBucket [ack: @aws-cdk/aws-s3:accessLogsPolicyNotAdded]
+[Warning at /AWSAccelerator-PipelineStack-614886374079-us-east-1/Pipeline/Resource] V1 pipeline type is implicitly selected when `pipelineType` is not set. If you want to use V2 type, set `PipelineType.V2`. [ack: @aws-cdk/aws-codepipeline:unspecifiedPipelineType]
+[Warning at /AWSAccelerator-PipelineStack-614886374079-us-east-1/Pipeline/ConfigRepository/SecureBucket/Resource] Unable to add necessary logging permissions to imported target bucket: AWSAccelerator-PipelineStack-614886374079-us-east-1/Pipeline/ConfigRepository/SecureBucket/TokenToken_52-S3LogsBucket [ack: @aws-cdk/aws-s3:accessLogsPolicyNotAdded]
+
+✨  Synthesis time: 3.96s
+
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Building a0ea9d2b8e999826c40e06645a39aca710e93abb4c9d6c2a1ee2f9295325decc:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Built a0ea9d2b8e999826c40e06645a39aca710e93abb4c9d6c2a1ee2f9295325decc:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Building 0158f40002a8c211635388a87874fd4dcc3d68f525fe08a0fe0f014069ae539c:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Built 0158f40002a8c211635388a87874fd4dcc3d68f525fe08a0fe0f014069ae539c:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Publishing a0ea9d2b8e999826c40e06645a39aca710e93abb4c9d6c2a1ee2f9295325decc:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Building 99fb039e183f7f88bee1cf197cf29f7ec83c6eda12e32564d0adaca2d90c86c6:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Built 99fb039e183f7f88bee1cf197cf29f7ec83c6eda12e32564d0adaca2d90c86c6:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Publishing 0158f40002a8c211635388a87874fd4dcc3d68f525fe08a0fe0f014069ae539c:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Building deb4d277dc3ca8391450569ceaa71d71adb8d508625d072332ef8bfd05f5cab6:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Built deb4d277dc3ca8391450569ceaa71d71adb8d508625d072332ef8bfd05f5cab6:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Publishing 99fb039e183f7f88bee1cf197cf29f7ec83c6eda12e32564d0adaca2d90c86c6:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Building 4dc48ffba382f93077a1e6824599bbd4ceb6f91eb3d9442eca3b85bdb1a20b1e:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Built 4dc48ffba382f93077a1e6824599bbd4ceb6f91eb3d9442eca3b85bdb1a20b1e:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Publishing deb4d277dc3ca8391450569ceaa71d71adb8d508625d072332ef8bfd05f5cab6:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Building 8f06da5f8aafa46406c7907a0e26d54574d32280c80adb802a2a6121275af792:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Built 8f06da5f8aafa46406c7907a0e26d54574d32280c80adb802a2a6121275af792:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Publishing 4dc48ffba382f93077a1e6824599bbd4ceb6f91eb3d9442eca3b85bdb1a20b1e:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  start: Publishing 8f06da5f8aafa46406c7907a0e26d54574d32280c80adb802a2a6121275af792:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Published 8f06da5f8aafa46406c7907a0e26d54574d32280c80adb802a2a6121275af792:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Published 0158f40002a8c211635388a87874fd4dcc3d68f525fe08a0fe0f014069ae539c:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Published 4dc48ffba382f93077a1e6824599bbd4ceb6f91eb3d9442eca3b85bdb1a20b1e:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Published 99fb039e183f7f88bee1cf197cf29f7ec83c6eda12e32564d0adaca2d90c86c6:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Published deb4d277dc3ca8391450569ceaa71d71adb8d508625d072332ef8bfd05f5cab6:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1:  success: Published a0ea9d2b8e999826c40e06645a39aca710e93abb4c9d6c2a1ee2f9295325decc:614886374079-us-east-1
+AWSAccelerator-PipelineStack-614886374079-us-east-1: deploying... [1/1]
+AWSAccelerator-PipelineStack-614886374079-us-east-1: creating CloudFormation changeset...
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::SNS::Topic                              | Pipeline/AcceleratorFailedStatusTopic (PipelineAcceleratorFailedStatusTopic614002B3) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::SNS::Topic                              | Pipeline/ManualApprovalActionTopic (PipelineManualApprovalActionTopicB55612D2) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/PipelineRole (PipelinePipelineRole6D983AD5) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:30 PM | REVIEW_IN_PROGRESS   | AWS::CloudFormation::Stack                   | AWSAccelerator-PipelineStack-614886374079-us-east-1 User Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:40 PM | CREATE_IN_PROGRESS   | AWS::CloudFormation::Stack                   | AWSAccelerator-PipelineStack-614886374079-us-east-1 User Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:44 PM | CREATE_IN_PROGRESS   | AWS::SNS::Topic                              | Pipeline/AcceleratorStatusTopic (PipelineAcceleratorStatusTopic2BD5793F) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:44 PM | CREATE_IN_PROGRESS   | AWS::SNS::Topic                              | Pipeline/ManualApprovalActionTopic (PipelineManualApprovalActionTopicB55612D2) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:44 PM | CREATE_IN_PROGRESS   | AWS::IAM::ManagedPolicy                      | Pipeline/ValidateConfigPolicyDocument (PipelineValidateConfigPolicyDocument5A45073D) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:44 PM | CREATE_IN_PROGRESS   | AWS::SNS::Topic                              | Pipeline/AcceleratorFailedStatusTopic (PipelineAcceleratorFailedStatusTopic614002B3) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:44 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/PipelineRole (PipelinePipelineRole6D983AD5) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:44 PM | CREATE_IN_PROGRESS   | AWS::S3::Bucket                              | Pipeline/ConfigRepository/SecureBucket/Resource (PipelineConfigRepositorySecureBucket87451DF5) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:44 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                          | SsmParamStackId (SsmParamStackId521A78D3) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction/ServiceRole (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionServiceRoleD177D2D7) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                          | SsmParamAcceleratorVersion (SsmParamAcceleratorVersionFF83282D) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent/ServiceRole (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEventServiceRole4961EAEB) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::Lambda::LayerVersion                    | Pipeline/ConfigRepository/UploadDefaultZipFileToS3/AwsCliLayer (PipelineConfigRepositoryUploadDefaultZipFileToS3AwsCliLayer3150079E) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | AdminCdkToolkitRole (AdminCdkToolkitRole292E163A) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::S3::Bucket                              | Pipeline/SecureBucket/Resource (PipelineSecureBucketB3EEB324) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::ManagedPolicy                      | Pipeline/ValidateConfigPolicyDocument (PipelineValidateConfigPolicyDocument5A45073D) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction/ServiceRole (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionServiceRoleD177D2D7) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent/ServiceRole (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEventServiceRole4961EAEB) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | AdminCdkToolkitRole (AdminCdkToolkitRole292E163A) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                          | SsmParamStackId (SsmParamStackId521A78D3) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:45 PM | CREATE_IN_PROGRESS   | AWS::SSM::Parameter                          | SsmParamAcceleratorVersion (SsmParamAcceleratorVersionFF83282D) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:46 PM | CREATE_IN_PROGRESS   | AWS::SNS::Topic                              | Pipeline/AcceleratorStatusTopic (PipelineAcceleratorStatusTopic2BD5793F) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:46 PM | CREATE_IN_PROGRESS   | AWS::S3::Bucket                              | Pipeline/SecureBucket/Resource (PipelineSecureBucketB3EEB324) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  0/44 | 3:57:46 PM | CREATE_IN_PROGRESS   | AWS::S3::Bucket                              | Pipeline/ConfigRepository/SecureBucket/Resource (PipelineConfigRepositorySecureBucket87451DF5) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  1/44 | 3:57:46 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                          | SsmParamAcceleratorVersion (SsmParamAcceleratorVersionFF83282D) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  2/44 | 3:57:46 PM | CREATE_COMPLETE      | AWS::SSM::Parameter                          | SsmParamStackId (SsmParamStackId521A78D3) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  2/44 | 3:57:46 PM | CREATE_IN_PROGRESS   | AWS::IAM::ManagedPolicy                      | Pipeline/ValidateConfigPolicyDocument (PipelineValidateConfigPolicyDocument5A45073D) Eventual consistency check initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  3/44 | 3:57:46 PM | CREATE_COMPLETE      | AWS::SNS::Topic                              | Pipeline/ManualApprovalActionTopic (PipelineManualApprovalActionTopicB55612D2) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  4/44 | 3:57:46 PM | CREATE_COMPLETE      | AWS::SNS::Topic                              | Pipeline/AcceleratorStatusTopic (PipelineAcceleratorStatusTopic2BD5793F) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  5/44 | 3:57:47 PM | CREATE_COMPLETE      | AWS::SNS::Topic                              | Pipeline/AcceleratorFailedStatusTopic (PipelineAcceleratorFailedStatusTopic614002B3) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  5/44 | 3:57:47 PM | CREATE_IN_PROGRESS   | AWS::SNS::TopicPolicy                        | Pipeline/AcceleratorStatusTopic/Policy (PipelineAcceleratorStatusTopicPolicy30BCED97) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  5/44 | 3:57:47 PM | CREATE_IN_PROGRESS   | AWS::SNS::TopicPolicy                        | Pipeline/AcceleratorFailedStatusTopic/Policy (PipelineAcceleratorFailedStatusTopicPolicy903B57F7) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  5/44 | 3:57:48 PM | CREATE_IN_PROGRESS   | AWS::SNS::TopicPolicy                        | Pipeline/AcceleratorStatusTopic/Policy (PipelineAcceleratorStatusTopicPolicy30BCED97) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  5/44 | 3:57:48 PM | CREATE_IN_PROGRESS   | AWS::CloudWatch::Alarm                       | Pipeline/AcceleratorPipelineFailureAlarm (PipelineAcceleratorPipelineFailureAlarm479BDCEA) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  5/44 | 3:57:48 PM | CREATE_IN_PROGRESS   | AWS::SNS::TopicPolicy                        | Pipeline/AcceleratorFailedStatusTopic/Policy (PipelineAcceleratorFailedStatusTopicPolicy903B57F7) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  6/44 | 3:57:48 PM | CREATE_COMPLETE      | AWS::SNS::TopicPolicy                        | Pipeline/AcceleratorStatusTopic/Policy (PipelineAcceleratorStatusTopicPolicy30BCED97) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  7/44 | 3:57:48 PM | CREATE_COMPLETE      | AWS::SNS::TopicPolicy                        | Pipeline/AcceleratorFailedStatusTopic/Policy (PipelineAcceleratorFailedStatusTopicPolicy903B57F7) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  7/44 | 3:57:48 PM | CREATE_IN_PROGRESS   | AWS::CloudWatch::Alarm                       | Pipeline/AcceleratorPipelineFailureAlarm (PipelineAcceleratorPipelineFailureAlarm479BDCEA) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  7/44 | 3:57:49 PM | CREATE_IN_PROGRESS   | AWS::Lambda::LayerVersion                    | Pipeline/ConfigRepository/UploadDefaultZipFileToS3/AwsCliLayer (PipelineConfigRepositoryUploadDefaultZipFileToS3AwsCliLayer3150079E) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  8/44 | 3:57:49 PM | CREATE_COMPLETE      | AWS::Lambda::LayerVersion                    | Pipeline/ConfigRepository/UploadDefaultZipFileToS3/AwsCliLayer (PipelineConfigRepositoryUploadDefaultZipFileToS3AwsCliLayer3150079E) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 |  9/44 | 3:57:50 PM | CREATE_COMPLETE      | AWS::CloudWatch::Alarm                       | Pipeline/AcceleratorPipelineFailureAlarm (PipelineAcceleratorPipelineFailureAlarm479BDCEA) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 10/44 | 3:57:59 PM | CREATE_COMPLETE      | AWS::S3::Bucket                              | Pipeline/SecureBucket/Resource (PipelineSecureBucketB3EEB324) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 11/44 | 3:57:59 PM | CREATE_COMPLETE      | AWS::S3::Bucket                              | Pipeline/ConfigRepository/SecureBucket/Resource (PipelineConfigRepositorySecureBucket87451DF5) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 11/44 | 3:58:00 PM | CREATE_IN_PROGRESS   | AWS::S3::BucketPolicy                        | Pipeline/SecureBucket/Resource/Policy (PipelineSecureBucketPolicy1BD98DDB) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 11/44 | 3:58:00 PM | CREATE_IN_PROGRESS   | AWS::S3::BucketPolicy                        | Pipeline/ConfigRepository/SecureBucket/Resource/Policy (PipelineConfigRepositorySecureBucketPolicyD3A8A242) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 11/44 | 3:58:01 PM | CREATE_IN_PROGRESS   | AWS::S3::BucketPolicy                        | Pipeline/SecureBucket/Resource/Policy (PipelineSecureBucketPolicy1BD98DDB) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 12/44 | 3:58:01 PM | CREATE_COMPLETE      | AWS::IAM::ManagedPolicy                      | Pipeline/ValidateConfigPolicyDocument (PipelineValidateConfigPolicyDocument5A45073D) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 12/44 | 3:58:02 PM | CREATE_IN_PROGRESS   | AWS::S3::BucketPolicy                        | Pipeline/ConfigRepository/SecureBucket/Resource/Policy (PipelineConfigRepositorySecureBucketPolicyD3A8A242) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 13/44 | 3:58:02 PM | CREATE_COMPLETE      | AWS::IAM::Role                               | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent/ServiceRole (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEventServiceRole4961EAEB) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 14/44 | 3:58:02 PM | CREATE_COMPLETE      | AWS::S3::BucketPolicy                        | Pipeline/SecureBucket/Resource/Policy (PipelineSecureBucketPolicy1BD98DDB) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 15/44 | 3:58:02 PM | CREATE_COMPLETE      | AWS::IAM::Role                               | AdminCdkToolkitRole (AdminCdkToolkitRole292E163A) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 16/44 | 3:58:02 PM | CREATE_COMPLETE      | AWS::IAM::Role                               | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 17/44 | 3:58:02 PM | CREATE_COMPLETE      | AWS::IAM::Role                               | Pipeline/PipelineRole (PipelinePipelineRole6D983AD5) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 18/44 | 3:58:02 PM | CREATE_COMPLETE      | AWS::IAM::Role                               | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction/ServiceRole (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionServiceRoleD177D2D7) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 18/44 | 3:58:02 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/BuildRole (PipelineBuildRoleDC686070) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 19/44 | 3:58:02 PM | CREATE_COMPLETE      | AWS::S3::BucketPolicy                        | Pipeline/ConfigRepository/SecureBucket/Resource/Policy (PipelineConfigRepositorySecureBucketPolicyD3A8A242) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 19/44 | 3:58:02 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 19/44 | 3:58:02 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction/ServiceRole/DefaultPolicy (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionServiceRoleDefaultPolicy28F66406) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 19/44 | 3:58:03 PM | CREATE_IN_PROGRESS   | AWS::CodeBuild::Project                      | Pipeline/ToolkitProject (PipelineToolkitProjectBCBD6910) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 19/44 | 3:58:03 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/BuildRole (PipelineBuildRoleDC686070) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 19/44 | 3:58:03 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 19/44 | 3:58:03 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction/ServiceRole/DefaultPolicy (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionServiceRoleDefaultPolicy28F66406) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 19/44 | 3:58:04 PM | CREATE_IN_PROGRESS   | AWS::CodeBuild::Project                      | Pipeline/ToolkitProject (PipelineToolkitProjectBCBD6910) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 20/44 | 3:58:05 PM | CREATE_COMPLETE      | AWS::CodeBuild::Project                      | Pipeline/ToolkitProject (PipelineToolkitProjectBCBD6910) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 20/44 | 3:58:05 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | AdminCdkToolkitRole/DefaultPolicy (AdminCdkToolkitRoleDefaultPolicy2A6A4DB7) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 20/44 | 3:58:06 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | AdminCdkToolkitRole/DefaultPolicy (AdminCdkToolkitRoleDefaultPolicy2A6A4DB7) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 21/44 | 3:58:19 PM | CREATE_COMPLETE      | AWS::IAM::Policy                             | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 22/44 | 3:58:19 PM | CREATE_COMPLETE      | AWS::IAM::Policy                             | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction/ServiceRole/DefaultPolicy (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionServiceRoleDefaultPolicy28F66406) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 23/44 | 3:58:19 PM | CREATE_COMPLETE      | AWS::IAM::Role                               | Pipeline/BuildRole (PipelineBuildRoleDC686070) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 23/44 | 3:58:20 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                        | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionB3FFD974) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 23/44 | 3:58:20 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                        | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 23/44 | 3:58:20 PM | CREATE_IN_PROGRESS   | AWS::CodeBuild::Project                      | Pipeline/BuildProject (PipelineBuildProject9D447FA8) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 23/44 | 3:58:21 PM | CREATE_IN_PROGRESS   | AWS::CodeBuild::Project                      | Pipeline/BuildProject (PipelineBuildProject9D447FA8) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 24/44 | 3:58:22 PM | CREATE_COMPLETE      | AWS::IAM::Policy                             | AdminCdkToolkitRole/DefaultPolicy (AdminCdkToolkitRoleDefaultPolicy2A6A4DB7) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 24/44 | 3:58:22 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                        | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionB3FFD974) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 24/44 | 3:58:22 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                        | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 25/44 | 3:58:22 PM | CREATE_COMPLETE      | AWS::CodeBuild::Project                      | Pipeline/BuildProject (PipelineBuildProject9D447FA8) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 25/44 | 3:58:22 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                        | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionB3FFD974) Eventual consistency check initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 25/44 | 3:58:23 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/BuildRole/DefaultPolicy (PipelineBuildRoleDefaultPolicy3DAB973E) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 25/44 | 3:58:23 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                        | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536) Eventual consistency check initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 25/44 | 3:58:23 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                          | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunctionLogGroup (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionLogGroup28940852) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 25/44 | 3:58:23 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent/ServiceRole/DefaultPolicy (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEventServiceRoleDefaultPolicyD8319C53) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 25/44 | 3:58:23 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/BuildRole/DefaultPolicy (PipelineBuildRoleDefaultPolicy3DAB973E) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 25/44 | 3:58:24 PM | CREATE_IN_PROGRESS   | AWS::Logs::LogGroup                          | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunctionLogGroup (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionLogGroup28940852) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 25/44 | 3:58:24 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent/ServiceRole/DefaultPolicy (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEventServiceRoleDefaultPolicyD8319C53) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 26/44 | 3:58:28 PM | CREATE_COMPLETE      | AWS::Lambda::Function                        | Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C (CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 27/44 | 3:58:28 PM | CREATE_COMPLETE      | AWS::Lambda::Function                        | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunction (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionB3FFD974) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 27/44 | 3:58:29 PM | CREATE_IN_PROGRESS   | Custom::CDKBucketDeployment                  | Pipeline/ConfigRepository/UploadDefaultZipFileToS3/CustomResource/Default (PipelineConfigRepositoryUploadDefaultZipFileToS3CustomResource041E8241) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 28/44 | 3:58:31 PM | CREATE_COMPLETE      | AWS::Logs::LogGroup                          | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleFunctionLogGroup (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleFunctionLogGroup28940852) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 29/44 | 3:58:39 PM | CREATE_COMPLETE      | AWS::IAM::Policy                             | Pipeline/BuildRole/DefaultPolicy (PipelineBuildRoleDefaultPolicy3DAB973E) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 30/44 | 3:58:39 PM | CREATE_COMPLETE      | AWS::IAM::Policy                             | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent/ServiceRole/DefaultPolicy (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEventServiceRoleDefaultPolicyD8319C53) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 30/44 | 3:58:40 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                        | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEvent8BAA45B0) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 30/44 | 3:58:40 PM | CREATE_IN_PROGRESS   | Custom::CDKBucketDeployment                  | Pipeline/ConfigRepository/UploadDefaultZipFileToS3/CustomResource/Default (PipelineConfigRepositoryUploadDefaultZipFileToS3CustomResource041E8241) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 31/44 | 3:58:40 PM | CREATE_COMPLETE      | Custom::CDKBucketDeployment                  | Pipeline/ConfigRepository/UploadDefaultZipFileToS3/CustomResource/Default (PipelineConfigRepositoryUploadDefaultZipFileToS3CustomResource041E8241) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 31/44 | 3:58:41 PM | CREATE_IN_PROGRESS   | AWS::Lambda::LayerVersion                    | Pipeline/ConfigRepository/CopyDefaultZipToTarget/AwsCliLayer (PipelineConfigRepositoryCopyDefaultZipToTargetAwsCliLayer3849CB8F) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 31/44 | 3:58:41 PM | CREATE_IN_PROGRESS   | Custom::CDKBucketDeployment                  | Pipeline/ConfigRepository/CopyDefaultZipToTarget/CustomResource/Default (PipelineConfigRepositoryCopyDefaultZipToTargetCustomResource62DB39E0) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 31/44 | 3:58:42 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                        | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEvent8BAA45B0) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 31/44 | 3:58:43 PM | CREATE_IN_PROGRESS   | AWS::Lambda::Function                        | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEvent8BAA45B0) Eventual consistency check initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 31/44 | 3:58:46 PM | CREATE_IN_PROGRESS   | AWS::Lambda::LayerVersion                    | Pipeline/ConfigRepository/CopyDefaultZipToTarget/AwsCliLayer (PipelineConfigRepositoryCopyDefaultZipToTargetAwsCliLayer3849CB8F) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 32/44 | 3:58:47 PM | CREATE_COMPLETE      | AWS::Lambda::LayerVersion                    | Pipeline/ConfigRepository/CopyDefaultZipToTarget/AwsCliLayer (PipelineConfigRepositoryCopyDefaultZipToTargetAwsCliLayer3849CB8F) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 33/44 | 3:58:48 PM | CREATE_COMPLETE      | AWS::Lambda::Function                        | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleProvider/framework-onEvent (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleProviderframeworkonEvent8BAA45B0) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 33/44 | 3:58:49 PM | CREATE_IN_PROGRESS   | Custom::CreateServiceLinkedRole              | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleResource/Default (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleResource12D935F1) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 33/44 | 3:58:52 PM | CREATE_IN_PROGRESS   | Custom::CDKBucketDeployment                  | Pipeline/ConfigRepository/CopyDefaultZipToTarget/CustomResource/Default (PipelineConfigRepositoryCopyDefaultZipToTargetCustomResource62DB39E0) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 34/44 | 3:58:53 PM | CREATE_COMPLETE      | Custom::CDKBucketDeployment                  | Pipeline/ConfigRepository/CopyDefaultZipToTarget/CustomResource/Default (PipelineConfigRepositoryCopyDefaultZipToTargetCustomResource62DB39E0) 
+34/44 Currently in progress: AWSAccelerator-PipelineStack-614886374079-us-east-1, PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleResource12D935F1
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 34/44 | 4:00:09 PM | CREATE_IN_PROGRESS   | Custom::CreateServiceLinkedRole              | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleResource/Default (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleResource12D935F1) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 35/44 | 4:00:10 PM | CREATE_COMPLETE      | Custom::CreateServiceLinkedRole              | Pipeline/AWSServiceRoleForCodeStarNotifications/CreateServiceLinkedRoleResource/Default (PipelineAWSServiceRoleForCodeStarNotificationsCreateServiceLinkedRoleResource12D935F1) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 35/44 | 4:00:10 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/Resource/Source/Configuration/CodePipelineActionRole (PipelineSourceConfigurationCodePipelineActionRoleA2807B19) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 35/44 | 4:00:10 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/Resource/Review/Approve/CodePipelineActionRole (PipelineReviewApproveCodePipelineActionRole3122ED42) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 35/44 | 4:00:11 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/Resource/Source/Configuration/CodePipelineActionRole (PipelineSourceConfigurationCodePipelineActionRoleA2807B19) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 35/44 | 4:00:11 PM | CREATE_IN_PROGRESS   | AWS::IAM::Role                               | Pipeline/Resource/Review/Approve/CodePipelineActionRole (PipelineReviewApproveCodePipelineActionRole3122ED42) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 36/44 | 4:00:28 PM | CREATE_COMPLETE      | AWS::IAM::Role                               | Pipeline/Resource/Source/Configuration/CodePipelineActionRole (PipelineSourceConfigurationCodePipelineActionRoleA2807B19) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 37/44 | 4:00:28 PM | CREATE_COMPLETE      | AWS::IAM::Role                               | Pipeline/Resource/Review/Approve/CodePipelineActionRole (PipelineReviewApproveCodePipelineActionRole3122ED42) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 37/44 | 4:00:28 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/Resource/Source/Configuration/CodePipelineActionRole/DefaultPolicy (PipelineSourceConfigurationCodePipelineActionRoleDefaultPolicy5FE1A228) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 37/44 | 4:00:28 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/Resource/Review/Approve/CodePipelineActionRole/DefaultPolicy (PipelineReviewApproveCodePipelineActionRoleDefaultPolicyD445B059) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 37/44 | 4:00:29 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/Resource/Source/Configuration/CodePipelineActionRole/DefaultPolicy (PipelineSourceConfigurationCodePipelineActionRoleDefaultPolicy5FE1A228) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 37/44 | 4:00:29 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/Resource/Review/Approve/CodePipelineActionRole/DefaultPolicy (PipelineReviewApproveCodePipelineActionRoleDefaultPolicyD445B059) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 37/44 | 4:00:30 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/PipelineRole/DefaultPolicy (PipelinePipelineRoleDefaultPolicy7D262A22) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 37/44 | 4:00:30 PM | CREATE_IN_PROGRESS   | AWS::IAM::Policy                             | Pipeline/PipelineRole/DefaultPolicy (PipelinePipelineRoleDefaultPolicy7D262A22) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 38/44 | 4:00:44 PM | CREATE_COMPLETE      | AWS::IAM::Policy                             | Pipeline/Resource/Source/Configuration/CodePipelineActionRole/DefaultPolicy (PipelineSourceConfigurationCodePipelineActionRoleDefaultPolicy5FE1A228) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 39/44 | 4:00:45 PM | CREATE_COMPLETE      | AWS::IAM::Policy                             | Pipeline/Resource/Review/Approve/CodePipelineActionRole/DefaultPolicy (PipelineReviewApproveCodePipelineActionRoleDefaultPolicyD445B059) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 40/44 | 4:00:46 PM | CREATE_COMPLETE      | AWS::IAM::Policy                             | Pipeline/PipelineRole/DefaultPolicy (PipelinePipelineRoleDefaultPolicy7D262A22) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 40/44 | 4:00:47 PM | CREATE_IN_PROGRESS   | AWS::CodePipeline::Pipeline                  | Pipeline/Resource (Pipeline8E4BFAC9) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 40/44 | 4:00:50 PM | CREATE_IN_PROGRESS   | AWS::CodePipeline::Pipeline                  | Pipeline/Resource (Pipeline8E4BFAC9) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 41/44 | 4:00:51 PM | CREATE_COMPLETE      | AWS::CodePipeline::Pipeline                  | Pipeline/Resource (Pipeline8E4BFAC9) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 41/44 | 4:00:52 PM | CREATE_IN_PROGRESS   | AWS::CodeStarNotifications::NotificationRule | Pipeline/Resource/AcceleratorPipelineFailureNotification (PipelineAcceleratorPipelineFailureNotification5BE0EB21) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 41/44 | 4:00:52 PM | CREATE_IN_PROGRESS   | AWS::CodeStarNotifications::NotificationRule | Pipeline/Resource/AcceleratorPipelineStatusNotification (PipelineAcceleratorPipelineStatusNotification0FCF4387) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 41/44 | 4:00:53 PM | CREATE_IN_PROGRESS   | AWS::CodeStarNotifications::NotificationRule | Pipeline/Resource/AcceleratorPipelineStatusNotification (PipelineAcceleratorPipelineStatusNotification0FCF4387) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 41/44 | 4:00:53 PM | CREATE_IN_PROGRESS   | AWS::CodeStarNotifications::NotificationRule | Pipeline/Resource/AcceleratorPipelineFailureNotification (PipelineAcceleratorPipelineFailureNotification5BE0EB21) Resource creation Initiated
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 42/44 | 4:00:54 PM | CREATE_COMPLETE      | AWS::CodeStarNotifications::NotificationRule | Pipeline/Resource/AcceleratorPipelineStatusNotification (PipelineAcceleratorPipelineStatusNotification0FCF4387) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 43/44 | 4:00:54 PM | CREATE_COMPLETE      | AWS::CodeStarNotifications::NotificationRule | Pipeline/Resource/AcceleratorPipelineFailureNotification (PipelineAcceleratorPipelineFailureNotification5BE0EB21) 
+AWSAccelerator-PipelineStack-614886374079-us-east-1 | 44/44 | 4:00:55 PM | CREATE_COMPLETE      | AWS::CloudFormation::Stack                   | AWSAccelerator-PipelineStack-614886374079-us-east-1 
+
+ ✅  AWSAccelerator-PipelineStack-614886374079-us-east-1
+
+✨  Deployment time: 208.63s
+
+Stack ARN:
+arn:aws:cloudformation:us-east-1:614886374079:stack/AWSAccelerator-PipelineStack-614886374079-us-east-1/164308d0-d67e-11ef-9dea-0affe3a56809
+
+✨  Total time: 212.58s
+
+Done in 214.89s.
+
+[Container] 2025/01/19 16:00:58.457761 Running command set -e && if [ "$ENABLE_TESTER" = "true" ]; then yarn run ts-node --transpile-only cdk.ts deploy --require-approval never --stage tester-pipeline --account 614886374079 --region us-east-1; fi
+
+[Container] 2025/01/19 16:00:58.462350 Phase complete: BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:00:58.462366 Phase context status code:  Message: 
+[Container] 2025/01/19 16:00:58.505905 Entering phase POST_BUILD
+[Container] 2025/01/19 16:00:58.506735 Running command if [ $CODEBUILD_BUILD_SUCCEEDING -eq 1 ]; then
+                inprogress_status_count=$(aws codepipeline get-pipeline-state --name "AWSAccelerator-Pipeline" | grep '"status": "InProgress"' | grep -v grep | wc -l) &&
+                if [ $inprogress_status_count -eq 0 ]; then
+                set -e && aws codepipeline start-pipeline-execution --name "AWSAccelerator-Pipeline";
+                  fi
+               fi
+
+[Container] 2025/01/19 16:00:59.256490 Phase complete: POST_BUILD State: SUCCEEDED
+[Container] 2025/01/19 16:00:59.256507 Phase context status code:  Message: 
+[Container] 2025/01/19 16:00:59.309095 Set report auto-discover timeout to 5 seconds
+[Container] 2025/01/19 16:00:59.309136 Expanding base directory path:  .
+[Container] 2025/01/19 16:00:59.310694 Assembling file list
+[Container] 2025/01/19 16:00:59.310707 Expanding .
+[Container] 2025/01/19 16:00:59.312265 Expanding file paths for base directory .
+[Container] 2025/01/19 16:00:59.312274 Assembling file list
+[Container] 2025/01/19 16:00:59.312277 Expanding **/*
+[Container] 2025/01/19 16:00:59.613587 Found 7 file(s)
+[Container] 2025/01/19 16:00:59.613636 Report auto-discover file discovery took 0.304542 seconds
+[Container] 2025/01/19 16:00:59.614211 Phase complete: UPLOAD_ARTIFACTS State: SUCCEEDED
+[Container] 2025/01/19 16:00:59.614227 Phase context status code:  Message: 
+

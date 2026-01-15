@@ -1,0 +1,14 @@
+---
+Metadata:
+  AWSToolsMetrics:
+    IaC_Generator: "arn:aws:cloudformation:us-east-1:614886374079:generatedTemplate/5f3d8987-7641-43d3-ab54-e7c7b18d8ba0"
+Resources:
+  SecretsManagerSecret00secretacceleratorgithubtokenJJdrJ300nsPXw:
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::SecretsManager::Secret"
+    DeletionPolicy: "Delete"
+    Properties:
+      ReplicaRegions: []
+      Description: "Landing Zone github access token public repo"
+      Tags: []
+      Name: "accelerator/github-token"
